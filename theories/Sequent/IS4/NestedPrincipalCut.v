@@ -40,17 +40,17 @@ Qed.
     recursive call removes this retained occurrence at smaller height. *)
 Theorem cut_retained_principal_and : forall A B h ha hb k,
   (forall i j, AlignedCut A i j) -> (forall i j, AlignedCut B i j) ->
-  AlignedCutBelow (And A B) (h + S k) -> forall c Gamma o ts,
-  provable_height h (cut_left (And A B) c Gamma ts) ->
+  AlignedCutBelow (A ∧ B) (h + S k) -> forall c Gamma o ts,
+  provable_height h (cut_left (A ∧ B) c Gamma ts) ->
   provable_height ha (cut_left A c Gamma ts) ->
   provable_height hb (cut_left B c Gamma ts) ->
-  provable_height k (fill c (Node (A :: B :: And A B :: Gamma) o ts)) ->
+  provable_height k (fill c (Node (A :: B :: (A ∧ B) :: Gamma) o ts)) ->
   provable (fill c (Node Gamma o ts)).
 Proof.
   intros A B h ha hb k HA HB HI c Gamma o ts d da db e.
-  assert (dw : provable_height h (cut_left (And A B) c (A :: B :: Gamma) ts)).
+  assert (dw : provable_height h (cut_left (A ∧ B) c (A :: B :: Gamma) ts)).
   { eapply proof_cut_left_inclusion; [|exact d]. intros X HX. right. now right. }
-  pose proof (proof_cut_right_prefix (And A B) [A; B] c Gamma o ts k e) as ew.
+  pose proof (proof_cut_right_prefix (A ∧ B) [A; B] c Gamma o ts k e) as ew.
   assert (PAB : provable (fill c (Node (A :: B :: Gamma) o ts))).
   { destruct dw as [dw], ew as [ew].
     exact (cut_below_at _ _ h k HI ltac:(lia) c (A :: B :: Gamma) o ts dw ew). }
@@ -63,16 +63,16 @@ Qed.
 
 Theorem cut_retained_principal_or_left : forall A B h ha k,
   (forall i j, AlignedCut A i j) ->
-  AlignedCutBelow (Or A B) (h + S k) -> forall c Gamma o ts,
-  provable_height h (cut_left (Or A B) c Gamma ts) ->
+  AlignedCutBelow (A ∨ B) (h + S k) -> forall c Gamma o ts,
+  provable_height h (cut_left (A ∨ B) c Gamma ts) ->
   provable_height ha (cut_left A c Gamma ts) ->
-  provable_height k (fill c (Node (A :: Or A B :: Gamma) o ts)) ->
+  provable_height k (fill c (Node (A :: (A ∨ B) :: Gamma) o ts)) ->
   provable (fill c (Node Gamma o ts)).
 Proof.
   intros A B h ha k HA HI c Gamma o ts d da e.
-  assert (dw : provable_height h (cut_left (Or A B) c (A :: Gamma) ts)).
+  assert (dw : provable_height h (cut_left (A ∨ B) c (A :: Gamma) ts)).
   { eapply proof_cut_left_inclusion; [|exact d]. intros X HX. now right. }
-  pose proof (proof_cut_right_prefix (Or A B) [A] c Gamma o ts k e) as ew.
+  pose proof (proof_cut_right_prefix (A ∨ B) [A] c Gamma o ts k e) as ew.
   assert (PA : provable (fill c (Node (A :: Gamma) o ts))).
   { destruct dw as [dw], ew as [ew].
     exact (cut_below_at _ _ h k HI ltac:(lia) c (A :: Gamma) o ts dw ew). }
@@ -81,16 +81,16 @@ Qed.
 
 Theorem cut_retained_principal_or_right : forall A B h hb k,
   (forall i j, AlignedCut B i j) ->
-  AlignedCutBelow (Or A B) (h + S k) -> forall c Gamma o ts,
-  provable_height h (cut_left (Or A B) c Gamma ts) ->
+  AlignedCutBelow (A ∨ B) (h + S k) -> forall c Gamma o ts,
+  provable_height h (cut_left (A ∨ B) c Gamma ts) ->
   provable_height hb (cut_left B c Gamma ts) ->
-  provable_height k (fill c (Node (B :: Or A B :: Gamma) o ts)) ->
+  provable_height k (fill c (Node (B :: (A ∨ B) :: Gamma) o ts)) ->
   provable (fill c (Node Gamma o ts)).
 Proof.
   intros A B h hb k HB HI c Gamma o ts d db e.
-  assert (dw : provable_height h (cut_left (Or A B) c (B :: Gamma) ts)).
+  assert (dw : provable_height h (cut_left (A ∨ B) c (B :: Gamma) ts)).
   { eapply proof_cut_left_inclusion; [|exact d]. intros X HX. now right. }
-  pose proof (proof_cut_right_prefix (Or A B) [B] c Gamma o ts k e) as ew.
+  pose proof (proof_cut_right_prefix (A ∨ B) [B] c Gamma o ts k e) as ew.
   assert (PB : provable (fill c (Node (B :: Gamma) o ts))).
   { destruct dw as [dw], ew as [ew].
     exact (cut_below_at _ _ h k HI ltac:(lia) c (B :: Gamma) o ts dw ew). }
@@ -99,11 +99,11 @@ Qed.
 
 Theorem cut_retained_principal_imp : forall A B h hab k l,
   (forall i j, AlignedCut A i j) -> (forall i j, AlignedCut B i j) ->
-  AlignedCutBelow (Imp A B) (h + S (Nat.max k l)) -> forall c Gamma o ts,
-  provable_height h (cut_left (Imp A B) c Gamma ts) ->
+  AlignedCutBelow (A → B) (h + S (Nat.max k l)) -> forall c Gamma o ts,
+  provable_height h (cut_left (A → B) c Gamma ts) ->
   provable_height hab (cut_left B c (A :: Gamma) ts) ->
-  provable_height k (cut_left A c (Imp A B :: Gamma) ts) ->
-  provable_height l (fill c (Node (B :: Imp A B :: Gamma) o ts)) ->
+  provable_height k (cut_left A c ((A → B) :: Gamma) ts) ->
+  provable_height l (fill c (Node (B :: (A → B) :: Gamma) o ts)) ->
   provable (fill c (Node Gamma o ts)).
 Proof.
   intros A B h hab k l HA HB HI c Gamma o ts d dab e f.
@@ -116,9 +116,9 @@ Proof.
   { apply (cut_hypothesis_provable A HA (erase_context c) Gamma (Some B) (map erase ts)).
     - rewrite cut_left_twice. exact PA.
     - exists hab. exact dab. }
-  assert (dw : provable_height h (cut_left (Imp A B) c (B :: Gamma) ts)).
+  assert (dw : provable_height h (cut_left (A → B) c (B :: Gamma) ts)).
   { eapply proof_cut_left_inclusion; [|exact d]. intros X HX. now right. }
-  pose proof (proof_cut_right_prefix (Imp A B) [B] c Gamma o ts l f) as fw.
+  pose proof (proof_cut_right_prefix (A → B) [B] c Gamma o ts l f) as fw.
   assert (PC : provable (fill c (Node (B :: Gamma) o ts))).
   { destruct dw as [dw], fw as [fw].
     exact (cut_below_at _ _ h l HI ltac:(lia) c (B :: Gamma) o ts dw fw). }

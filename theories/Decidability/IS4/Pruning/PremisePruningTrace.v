@@ -98,19 +98,19 @@ Lemma raw_inherited_premise_pruning : forall r C Ps,
   exists sites, premise_trace_support r C Ps sites (repeat inherited_origin (length Ps)).
 Proof.
   intros r C Ps HR Hdiamond Hbox. destruct HR.
-  - exists [(context_address c,Some (Atom p))]. split; [simpl; lia|]. split.
+  - exists [(context_address c,Some (# p))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM,HK.
       eexists; eexists. split; [apply trace_id; assumption|].
       apply pp_nil.
-  - exists [(context_address c,Some (Bot))]. split; [simpl; lia|]. split.
+  - exists [(context_address c,Some (⊥))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM,HK.
       eexists; eexists. split; [apply trace_bot; assumption|].
       apply pp_nil.
-  - exists [(context_address c,Some (And A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c,Some (A ∧ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM,HK.
@@ -124,7 +124,7 @@ Proof.
       eexists; eexists. split; [apply trace_and_output; assumption|].
       apply pp_cons; [|apply pp_cons; [|apply pp_nil]];
         rewrite origin_mark_inherited, trace_inputs_all; now apply prune_local_all.
-  - exists [(context_address c,Some (Or A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c,Some (A ∨ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM,HK.
@@ -152,7 +152,7 @@ Proof.
       eexists; eexists. split; [apply trace_imp_output; assumption|].
       apply pp_cons; [|apply pp_nil].
       rewrite origin_mark_inherited, trace_inputs_all. now apply prune_local_all.
-  - exists [(context_address c,Some (Imp A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c,Some (A → B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM,HK.
@@ -180,7 +180,7 @@ Proof.
         rewrite context_select_all.
         apply prune_propagation_output_all; [exact HP|].
         rewrite !context_select_all in Hu. exact Hu.
-  - exists [(context_address outer,Some (Box A));
+  - exists [(context_address outer,Some (□ A));
       (context_address outer ++ context_address path,None)].
     split; [simpl; lia|]. split.
     + constructor; [now apply input_hole_rule_site|].
@@ -214,7 +214,7 @@ Proof.
     try solve [destruct (raw_inherited_premise_pruning _ _ _ HR0
       ltac:(discriminate) ltac:(discriminate)) as [sites HS];
       eexists; eexists; exact HS].
-  - exists [(context_address c,Some (Diamond A))], [fresh_origin c].
+  - exists [(context_address c,Some (◊ A))], [fresh_origin c].
     split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + split; [reflexivity|]. intros mark HS. rewrite Forall_cons_iff in HS.

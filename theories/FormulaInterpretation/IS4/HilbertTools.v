@@ -6,7 +6,7 @@ Import ListNotations.
 
 (** A syntactic implication calculus.  Every modal lifting below applies
     necessitation only to a theorem whose assumptions have been discharged. *)
-Definition himpl (A B : formula) : Prop := hilbert (Imp A B).
+Definition himpl (A B : formula) : Prop := hilbert (A → B).
 Definition hequiv (A B : formula) : Prop := himpl A B /\ himpl B A.
 
 Lemma himpl_intro : forall A B,
@@ -42,20 +42,20 @@ Proof. intros A B C [HAB HBA] [HBC HCB]. split; eauto using himpl_trans. Qed.
 Lemma himpl_theorem : forall A B, hilbert B -> himpl A B.
 Proof. intros A B H. apply himpl_intro. now apply c_theorem. Qed.
 
-Lemma himpl_top : forall A, himpl A Top.
+Lemma himpl_top : forall A, himpl A ⊤.
 Proof. intro A. apply himpl_theorem, h_identity. Qed.
 
-Lemma himpl_bot : forall A, himpl Bot A.
+Lemma himpl_bot : forall A, himpl ⊥ A.
 Proof. intro A. apply h_axiom, ax_bot. Qed.
 
-Lemma himpl_and_left : forall A B, himpl (And A B) A.
+Lemma himpl_and_left : forall A B, himpl (A ∧ B) A.
 Proof. intros. apply h_axiom, ax_and_left. Qed.
 
-Lemma himpl_and_right : forall A B, himpl (And A B) B.
+Lemma himpl_and_right : forall A B, himpl (A ∧ B) B.
 Proof. intros. apply h_axiom, ax_and_right. Qed.
 
 Lemma himpl_and_intro : forall A B C,
-  himpl A B -> himpl A C -> himpl A (And B C).
+  himpl A B -> himpl A C -> himpl A (B ∧ C).
 Proof.
   intros A B C HB HC. apply himpl_intro, c_and_intro.
   - eapply himpl_use; [exact HB|apply c_assume; reflexivity].
@@ -63,7 +63,7 @@ Proof.
 Qed.
 
 Lemma himpl_and : forall A A' B B',
-  himpl A A' -> himpl B B' -> himpl (And A B) (And A' B').
+  himpl A A' -> himpl B B' -> himpl (A ∧ B) (A' ∧ B').
 Proof.
   intros A A' B B' HA HB. apply himpl_and_intro.
   - eapply himpl_trans; [apply himpl_and_left|exact HA].
@@ -71,17 +71,17 @@ Proof.
 Qed.
 
 Lemma hequiv_and : forall A A' B B',
-  hequiv A A' -> hequiv B B' -> hequiv (And A B) (And A' B').
+  hequiv A A' -> hequiv B B' -> hequiv (A ∧ B) (A' ∧ B').
 Proof. intros A A' B B' [HA HA'] [HB HB']. split; now apply himpl_and. Qed.
 
-Lemma himpl_or_left : forall A B, himpl A (Or A B).
+Lemma himpl_or_left : forall A B, himpl A (A ∨ B).
 Proof. intros. apply h_axiom, ax_or_left. Qed.
 
-Lemma himpl_or_right : forall A B, himpl B (Or A B).
+Lemma himpl_or_right : forall A B, himpl B (A ∨ B).
 Proof. intros. apply h_axiom, ax_or_right. Qed.
 
 Lemma himpl_or_elim : forall A B C,
-  himpl A C -> himpl B C -> himpl (Or A B) C.
+  himpl A C -> himpl B C -> himpl (A ∨ B) C.
 Proof.
   intros A B C HA HB. apply himpl_intro.
   eapply c_or_elim; [apply c_assume; reflexivity| |].
@@ -90,7 +90,7 @@ Proof.
 Qed.
 
 Lemma himpl_or : forall A A' B B',
-  himpl A A' -> himpl B B' -> himpl (Or A B) (Or A' B').
+  himpl A A' -> himpl B B' -> himpl (A ∨ B) (A' ∨ B').
 Proof.
   intros A A' B B' HA HB. apply himpl_or_elim.
   - eapply himpl_trans; [exact HA|apply himpl_or_left].
@@ -98,11 +98,11 @@ Proof.
 Qed.
 
 Lemma hequiv_or : forall A A' B B',
-  hequiv A A' -> hequiv B B' -> hequiv (Or A B) (Or A' B').
+  hequiv A A' -> hequiv B B' -> hequiv (A ∨ B) (A' ∨ B').
 Proof. intros A A' B B' [HA HA'] [HB HB']. split; now apply himpl_or. Qed.
 
 Lemma himpl_imp : forall A A' B B',
-  himpl A' A -> himpl B B' -> himpl (Imp A B) (Imp A' B').
+  himpl A' A -> himpl B B' -> himpl (A → B) (A' → B').
 Proof.
   intros A A' B B' HA HB. apply himpl_intro, consequence_deduction.
   eapply himpl_use; [exact HB|]. eapply c_mp.
@@ -111,32 +111,32 @@ Proof.
 Qed.
 
 Lemma hequiv_imp : forall A A' B B',
-  hequiv A A' -> hequiv B B' -> hequiv (Imp A B) (Imp A' B').
+  hequiv A A' -> hequiv B B' -> hequiv (A → B) (A' → B').
 Proof. intros A A' B B' [HA HA'] [HB HB']. split; now apply himpl_imp. Qed.
 
-Lemma himpl_box : forall A B, himpl A B -> himpl (Box A) (Box B).
+Lemma himpl_box : forall A B, himpl A B -> himpl (□ A) (□ B).
 Proof.
   intros A B H. apply himpl_intro. eapply c_box_monotone; [exact H|].
   apply c_assume. reflexivity.
 Qed.
 
-Lemma himpl_diamond : forall A B, himpl A B -> himpl (Diamond A) (Diamond B).
+Lemma himpl_diamond : forall A B, himpl A B -> himpl (◊ A) (◊ B).
 Proof.
   intros A B H. apply himpl_intro. eapply c_diamond_monotone; [exact H|].
   apply c_assume. reflexivity.
 Qed.
 
-Lemma hequiv_box : forall A B, hequiv A B -> hequiv (Box A) (Box B).
+Lemma hequiv_box : forall A B, hequiv A B -> hequiv (□ A) (□ B).
 Proof. intros A B [H1 H2]. split; now apply himpl_box. Qed.
 
-Lemma hequiv_diamond : forall A B, hequiv A B -> hequiv (Diamond A) (Diamond B).
+Lemma hequiv_diamond : forall A B, hequiv A B -> hequiv (◊ A) (◊ B).
 Proof. intros A B [H1 H2]. split; now apply himpl_diamond. Qed.
 
-Lemma hequiv_and_comm : forall A B, hequiv (And A B) (And B A).
+Lemma hequiv_and_comm : forall A B, hequiv (A ∧ B) (B ∧ A).
 Proof. intros. split; apply himpl_and_intro; [apply himpl_and_right|apply himpl_and_left|apply himpl_and_right|apply himpl_and_left]. Qed.
 
 Lemma hequiv_and_assoc : forall A B C,
-  hequiv (And (And A B) C) (And A (And B C)).
+  hequiv ((A ∧ B) ∧ C) (A ∧ B ∧ C).
 Proof.
   intros A B C. split; apply himpl_intro; apply c_and_intro.
   - eapply c_and_left. eapply c_and_left. apply c_assume. reflexivity.
@@ -149,7 +149,7 @@ Proof.
   - eapply c_and_right. eapply c_and_right. apply c_assume. reflexivity.
 Qed.
 
-Lemma hequiv_and_top : forall A, hequiv (And A Top) A.
+Lemma hequiv_and_top : forall A, hequiv (A ∧ ⊤) A.
 Proof. intro A. split; [apply himpl_and_left|apply himpl_and_intro; [apply himpl_refl|apply himpl_top]]. Qed.
 
 Lemma himpl_conj_member : forall xs A, In A xs -> himpl (conj xs) A.
@@ -208,7 +208,7 @@ Proof.
 Qed.
 
 Lemma hequiv_conj_app : forall xs ys,
-  hequiv (conj (xs ++ ys)) (And (conj xs) (conj ys)).
+  hequiv (conj (xs ++ ys)) (conj xs ∧ conj ys).
 Proof.
   intros xs ys. split.
   - apply himpl_and_intro; apply himpl_conj_incl; intros A HA;
@@ -219,14 +219,14 @@ Proof.
 Qed.
 
 Lemma himpl_diamond_and : forall A B,
-  himpl (Diamond (And A B)) (And (Diamond A) (Diamond B)).
+  himpl (◊ (A ∧ B)) (◊ A ∧ ◊ B).
 Proof.
   intros A B. apply himpl_and_intro; apply himpl_diamond;
     [apply himpl_and_left|apply himpl_and_right].
 Qed.
 
 Lemma hequiv_diamond_or : forall A B,
-  hequiv (Diamond (Or A B)) (Or (Diamond A) (Diamond B)).
+  hequiv (◊ (A ∨ B)) (◊ A ∨ ◊ B).
 Proof.
   intros A B. split.
   - apply h_axiom, ax_diamond_or.
@@ -235,7 +235,7 @@ Proof.
 Qed.
 
 Lemma hequiv_box_and : forall A B,
-  hequiv (Box (And A B)) (And (Box A) (Box B)).
+  hequiv (□ (A ∧ B)) (□ A ∧ □ B).
 Proof.
   intros A B. split.
   - apply himpl_and_intro; apply himpl_box;
@@ -248,7 +248,7 @@ Proof.
 Qed.
 
 Lemma hequiv_box_conj : forall xs,
-  hequiv (Box (conj xs)) (conj (map Box xs)).
+  hequiv (□ (conj xs)) (conj (map Box xs)).
 Proof.
   induction xs as [|A xs IH]; simpl.
   - split; [apply himpl_top|apply himpl_theorem, h_nec, h_identity].
@@ -257,16 +257,16 @@ Proof.
 Qed.
 
 Lemma himpl_diamond_conj : forall xs,
-  himpl (Diamond (conj xs)) (conj (map Diamond xs)).
+  himpl (◊ (conj xs)) (conj (map Diamond xs)).
 Proof. intro xs. apply himpl_intro, c_diamond_conj, c_assume. reflexivity. Qed.
 
-Lemma himpl_box_four : forall A, himpl (Box A) (Box (Box A)).
+Lemma himpl_box_four : forall A, himpl (□ A) (□ □ A).
 Proof. intro A. apply h_axiom, ax_box_four. Qed.
 
-Lemma himpl_diamond_four : forall A, himpl (Diamond (Diamond A)) (Diamond A).
+Lemma himpl_diamond_four : forall A, himpl (◊ ◊ A) (◊ A).
 Proof. intro A. apply h_axiom, ax_diamond_four. Qed.
 
-Lemma himpl_contract : forall A B, himpl (Imp A (Imp A B)) (Imp A B).
+Lemma himpl_contract : forall A B, himpl (A → A → B) (A → B).
 Proof.
   intros A B. apply himpl_intro, consequence_deduction.
   eapply c_mp; [|apply c_assume; now right]. eapply c_mp.
@@ -277,7 +277,7 @@ Qed.
 (** Fischer--Servi discharges a diamond guard.  Repeated intuitionistic
     assumptions contract before modal monotonicity is applied. *)
 Lemma himpl_guarded_box_imp : forall E F,
-  himpl (Imp (Diamond E) (Box (Imp E F))) (Box (Imp E F)).
+  himpl (◊ E → □ (E → F)) (□ (E → F)).
 Proof.
   intros E F. eapply himpl_trans.
   - apply h_axiom, ax_fischer_servi.

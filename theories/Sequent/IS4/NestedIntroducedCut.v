@@ -31,7 +31,7 @@ Proof.
       destruct (ca_focus_right A c (Node Gamma o ts) L C Hal)
         as [lc [cc [l [ct [EL [EC [Hctx Hfocus]]]]]]].
       inversion Hfocus as [Lambda G Xi lo po ls rs cs Hi Hchildren]; subst.
-      destruct (aligned_input_principal A lo Lambda Gamma Xi (And A0 B) Hi H2)
+      destruct (aligned_input_principal A lo Lambda Gamma Xi (A0 ∧ B) Hi H2)
         as [Hin |[EA Eo]].
       * eapply aligned_cut_right_and_input; eassumption.
       * subst A lo. inversion Hintro; subst.
@@ -44,7 +44,7 @@ Proof.
       destruct (ca_focus_right A c (Node Gamma o ts) L C Hal)
         as [lc [cc [l [ct [EL [EC [Hctx Hfocus]]]]]]].
       inversion Hfocus as [Lambda G Xi lo po ls rs cs Hi Hchildren]; subst.
-      destruct (aligned_input_principal A lo Lambda Gamma Xi (Diamond A0) Hi H2)
+      destruct (aligned_input_principal A lo Lambda Gamma Xi (◊ A0) Hi H2)
         as [Hin |[EA Eo]].
       * eapply aligned_cut_right_diamond_input; eassumption.
       * subst A lo. inversion Hintro; subst.
@@ -58,7 +58,7 @@ Proof.
       destruct (fill path t) as [Gamma o ts] eqn:Epath.
       inversion Hfocus as [Lambda G Xi lo po ls rs cs Hi Hchildren]; subst.
       simpl in H3.
-      destruct (aligned_input_principal A lo Lambda Gamma Xi (Box A0) Hi H3)
+      destruct (aligned_input_principal A lo Lambda Gamma Xi (□ A0) Hi H3)
         as [Hin |[EA Eo]].
       * eapply aligned_cut_right_prop_box; try eassumption.
         -- rewrite Epath. exact Hfocus.
@@ -72,7 +72,7 @@ Proof.
       destruct (ca_focus_right A c (Node Gamma o ts) L C Hal)
         as [lc [cc [l [ct [EL [EC [Hctx Hfocus]]]]]]].
       inversion Hfocus as [Lambda G Xi lo po ls rs cs Hi Hchildren]; subst.
-      destruct (aligned_input_principal A lo Lambda Gamma Xi (Or A0 B) Hi H2)
+      destruct (aligned_input_principal A lo Lambda Gamma Xi (A0 ∨ B) Hi H2)
         as [Hin |[EA Eo]].
       * eapply aligned_cut_right_or_input; eassumption.
       * subst A lo. inversion Hintro; subst.
@@ -83,7 +83,7 @@ Proof.
       destruct (ca_focus_right A c (Node Gamma o ts) L C Hal)
         as [lc [cc [l [ct [EL [EC [Hctx Hfocus]]]]]]].
       inversion Hfocus as [Lambda G Xi lo po ls rs cs Hi Hchildren]; subst.
-      destruct (aligned_input_principal A lo Lambda Gamma Xi (Imp A0 B) Hi H2)
+      destruct (aligned_input_principal A lo Lambda Gamma Xi (A0 → B) Hi H2)
         as [Hin |[EA Eo]].
       * eapply aligned_cut_right_imp_input; eassumption.
       * subst A lo. inversion Hintro; subst.

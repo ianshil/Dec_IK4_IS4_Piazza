@@ -11,44 +11,44 @@ Import ListNotations.
 
 (** Reflexivity is present in the raw calculus on a single node. *)
 Example self_box_rule :
-  raw_rule PropBox (Node [Box (Atom 0)] (Some (Atom 0)) [])
-    [Node [Atom 0; Box (Atom 0)] (Some (Atom 0)) []].
+  raw_rule PropBox (Node [□ # 0] (Some (# 0)) [])
+    [Node [# 0; □ # 0] (Some (# 0)) []].
 Proof.
-  exact (r_prop_box Hole Hole (Node [Box (Atom 0)] (Some (Atom 0)) [])
-    (Atom 0) (reflexive_context_all Hole) (or_introl eq_refl)).
+  exact (r_prop_box Hole Hole (Node [□ # 0] (Some (# 0)) [])
+    (# 0) (reflexive_context_all Hole) (or_introl eq_refl)).
 Qed.
 
 Example self_diamond_rule :
-  raw_rule PropDiamond (Node [Atom 0] (Some (Diamond (Atom 0))) [])
-    [Node [Atom 0] (Some (Atom 0)) []].
+  raw_rule PropDiamond (Node [# 0] (Some (◊ # 0)) [])
+    [Node [# 0] (Some (# 0)) []].
 Proof.
-  exact (r_prop_diamond Hole Hole (input_leaf [Atom 0]) (Atom 0)
+  exact (r_prop_diamond Hole Hole (input_leaf [# 0]) (# 0)
     (reflexive_context_all Hole) eq_refl).
 Qed.
 
 (** The effective rule enumerator includes the new empty-path cases. *)
 Example self_box_enumerated :
   In (template_prop_box Hole Hole
-        (Node [Box (Atom 0)] (Some (Atom 0)) []) (Atom 0))
+        (Node [□ # 0] (Some (# 0)) []) (# 0))
     (templates_prop_box [Hole] [] [] []
-        [Node [Box (Atom 0)] (Some (Atom 0)) []] [Atom 0]).
+        [Node [□ # 0] (Some (# 0)) []] [# 0]).
 Proof. vm_compute. now left. Qed.
 
 Example self_diamond_enumerated :
-  In (template_prop_diamond Hole Hole (input_leaf [Atom 0]) (Atom 0))
-    (templates_prop_diamond [Hole] [] [] [] [input_leaf [Atom 0]] [Atom 0]).
+  In (template_prop_diamond Hole Hole (input_leaf [# 0]) (# 0))
+    (templates_prop_diamond [Hole] [] [] [] [input_leaf [# 0]] [# 0]).
 Proof. vm_compute. now left. Qed.
 
 (** In contrast, the order used by Kruskal still forbids edge collapse. *)
 Example geometric_embedding_does_not_collapse :
-  homeomorphic_embeddingb (Node [] None [formula_sequent (Atom 0)])
-    (formula_sequent (Atom 0)) = false.
+  homeomorphic_embeddingb (Node [] None [formula_sequent (# 0)])
+    (formula_sequent (# 0)) = false.
 Proof. vm_compute. reflexivity. Qed.
 
-Example direct_nested_t_box : forall A, theorem (Imp (Box A) A).
+Example direct_nested_t_box : forall A, theorem (□ A → A).
 Proof. exact nested_ax_box_t. Qed.
 
-Example direct_nested_t_diamond : forall A, theorem (Imp A (Diamond A)).
+Example direct_nested_t_diamond : forall A, theorem (A → ◊ A).
 Proof. exact nested_ax_diamond_t. Qed.
 
 (** The extra cut-reduction case can shift an entire child to its parent. *)

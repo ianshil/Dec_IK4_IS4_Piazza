@@ -11,11 +11,9 @@ Inductive formula : Type :=
 | Box : formula -> formula
 | Diamond : formula -> formula.
 
-(** Object-language notation, following CK's [im_syntax.v]. The scope is
-    bound to [formula], so formulas in theorem statements and proof goals
-    print symbolically. Use [%formula] to disambiguate standalone expressions.
-    The propositional precedences agree with [Stdlib.Utf8], also imported
-    by the Kruskal libraries; ASCII metatheoretic connectives are unchanged. *)
+(** CK notation for formulas. With both logics imported, use [%formula]
+    for IK4 and [%is4formula] for IS4. A formula-typed argument selects
+    the scope bound to its type. *)
 Declare Scope formula_scope.
 Delimit Scope formula_scope with formula.
 Bind Scope formula_scope with formula.
@@ -27,17 +25,23 @@ Infix "∨" := Or (at level 85, right associativity) : formula_scope.
 Notation "A → B" := (Imp A B)
   (at level 99, B at level 200, right associativity) : formula_scope.
 Notation "□ A" := (Box A) (at level 75, right associativity) : formula_scope.
-Notation "◊ A" := (Diamond A) (at level 75, right associativity) : formula_scope.
-(** Accept the alternative diamond glyph while printing consistently as [◊]. *)
-Notation "◇ A" := (Diamond A)
-  (at level 75, right associativity, only parsing) : formula_scope.
+Notation "◊ A" := (Diamond A) (at level 42, right associativity) : formula_scope.
+Notation "◇ A" := (Diamond A) (at level 42, right associativity, only parsing) : formula_scope.
 
 Global Open Scope formula_scope.
 
 Definition Neg (A : formula) : formula := A → ⊥.
 Definition Top : formula := ⊥ → ⊥.
+
 Notation "⊤" := Top : formula_scope.
-Notation "¬ A" := (Neg A) (at level 75, right associativity) : formula_scope.
+(** Separate the parsing rule from both printing rules so importing this
+    module again preserves all three interpretations. *)
+Notation "¬ A" := (Imp A Bot)
+  (at level 75, right associativity, only parsing) : formula_scope.
+Notation "¬ A" := (Imp A Bot)
+  (at level 75, right associativity, only printing) : formula_scope.
+Notation "¬ A" := (Neg A)
+  (at level 75, right associativity, only printing) : formula_scope.
 
 Definition formula_eq_dec (A B : formula) : {A = B} + {A <> B}.
 Proof. decide equality; apply Nat.eq_dec. Defined.

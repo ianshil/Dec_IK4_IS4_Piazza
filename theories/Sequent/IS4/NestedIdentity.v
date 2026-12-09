@@ -77,7 +77,7 @@ Proof.
       * apply IHA2; [now left |eapply full_output_change; eassumption].
   - eapply provable_unary; [apply r_imp_output |exact HC |].
     eapply provable_display with
-      (C := fill c (Node (Imp A1 A2 :: A1 :: Gamma) (Some A2) ts)).
+      (C := fill c (Node ((A1 → A2) :: A1 :: Gamma) (Some A2) ts)).
     + apply display_input_member. right. exact HA.
     + eapply provable_binary; [apply r_imp_input | | |].
       * eapply full_output_change; eassumption.
@@ -102,7 +102,7 @@ Proof.
       * exact (r_prop_diamond c (Under Gamma None [] Hole ts) (input_leaf [A]) A
           ltac:(apply reflexive_context_all) ltac:(
             unfold full in HC; unfold output_free;
-            rewrite (outputs_fill c (Node Gamma (Some (Diamond A)) ts)) in HC;
+            rewrite (outputs_fill c (Node Gamma (Some (◊ A)) ts)) in HC;
             rewrite (outputs_fill c (fill (Under Gamma None [] Hole ts) (input_leaf [A])));
             simpl in *; lia)).
       * eapply full_replace; [|exact HC]. reflexivity.
@@ -113,7 +113,7 @@ Proof.
         rewrite fill_compose. eapply full_replace; [|exact HC]. simpl. lia.
 Qed.
 
-Corollary implication_identity : forall A, theorem (Imp A A).
+Corollary implication_identity : forall A, theorem (A → A).
 Proof.
   intro A. eapply provable_unary; [exact (r_imp_output Hole [] [] A A) |reflexivity |].
   apply (nested_identity A Hole [A] []); [now left |reflexivity].

@@ -18,86 +18,86 @@ Inductive rule_restriction_trace (mark : address -> bool)
     rule_name -> tree -> list tree -> tree -> list tree -> Prop :=
 | trace_id : forall c Gamma ts p,
     mark (context_address c)=true ->
-    keep (context_address c) (Atom p)=true ->
+    keep (context_address c) (# p)=true ->
     rule_restriction_trace mark keep Id
-      (fill c (Node (Atom p :: Gamma) (Some (Atom p)) ts))
+      (fill c (Node (# p :: Gamma) (Some (# p)) ts))
       []
-      (fill (trace_context c mark keep) (Node (Atom p :: (trace_inputs c keep Gamma)) (Some (Atom p)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node (# p :: (trace_inputs c keep Gamma)) (Some (# p)) (restricted_children c mark keep ts)))
       []
 | trace_bot : forall c Gamma o ts,
     mark (context_address c)=true ->
-    keep (context_address c) (Bot)=true ->
+    keep (context_address c) (⊥)=true ->
     rule_restriction_trace mark keep BotInput
-      (fill c (Node (Bot :: Gamma) (o) ts))
+      (fill c (Node (⊥ :: Gamma) (o) ts))
       []
-      (fill (trace_context c mark keep) (Node (Bot :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node (⊥ :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
       []
 | trace_and_input : forall c Gamma o ts A B,
     mark (context_address c)=true ->
-    keep (context_address c) (And A B)=true ->
+    keep (context_address c) (A ∧ B)=true ->
     rule_restriction_trace mark keep AndInput
-      (fill c (Node (And A B :: Gamma) (o) ts))
+      (fill c (Node ((A ∧ B) :: Gamma) (o) ts))
       [fill c (Node (A :: B :: Gamma) o ts)]
-      (fill (trace_context c mark keep) (Node (And A B :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((A ∧ B) :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (A :: B :: (trace_inputs c keep Gamma)) o (restricted_children c mark keep ts))]
 | trace_and_output : forall c Gamma ts A B,
     mark (context_address c)=true ->
     rule_restriction_trace mark keep AndOutput
-      (fill c (Node (Gamma) (Some (And A B)) ts))
+      (fill c (Node (Gamma) (Some (A ∧ B)) ts))
       [fill c (Node Gamma (Some A) ts); fill c (Node Gamma (Some B) ts)]
-      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (And A B)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (A ∧ B)) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) (Some A) (restricted_children c mark keep ts)); fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) (Some B) (restricted_children c mark keep ts))]
 | trace_or_input : forall c Gamma o ts A B,
     mark (context_address c)=true ->
-    keep (context_address c) (Or A B)=true ->
+    keep (context_address c) (A ∨ B)=true ->
     rule_restriction_trace mark keep OrInput
-      (fill c (Node (Or A B :: Gamma) (o) ts))
+      (fill c (Node ((A ∨ B) :: Gamma) (o) ts))
       [fill c (Node (A :: Gamma) o ts); fill c (Node (B :: Gamma) o ts)]
-      (fill (trace_context c mark keep) (Node (Or A B :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((A ∨ B) :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (A :: (trace_inputs c keep Gamma)) o (restricted_children c mark keep ts)); fill (trace_context c mark keep) (Node (B :: (trace_inputs c keep Gamma)) o (restricted_children c mark keep ts))]
 | trace_or_output_left : forall c Gamma ts A B,
     mark (context_address c)=true ->
     rule_restriction_trace mark keep OrOutputLeft
-      (fill c (Node (Gamma) (Some (Or A B)) ts))
+      (fill c (Node (Gamma) (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some A) ts)]
-      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (Or A B)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (A ∨ B)) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) (Some A) (restricted_children c mark keep ts))]
 | trace_or_output_right : forall c Gamma ts A B,
     mark (context_address c)=true ->
     rule_restriction_trace mark keep OrOutputRight
-      (fill c (Node (Gamma) (Some (Or A B)) ts))
+      (fill c (Node (Gamma) (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some B) ts)]
-      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (Or A B)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (A ∨ B)) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) (Some B) (restricted_children c mark keep ts))]
 | trace_imp_output : forall c Gamma ts A B,
     mark (context_address c)=true ->
     rule_restriction_trace mark keep ImpOutput
-      (fill c (Node (Gamma) (Some (Imp A B)) ts))
+      (fill c (Node (Gamma) (Some (A → B)) ts))
       [fill c (Node (A :: Gamma) (Some B) ts)]
-      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (Imp A B)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (A → B)) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (A :: (trace_inputs c keep Gamma)) (Some B) (restricted_children c mark keep ts))]
 | trace_imp_input : forall c Gamma o ts A B,
     mark (context_address c)=true ->
-    keep (context_address c) (Imp A B)=true ->
+    keep (context_address c) (A → B)=true ->
     rule_restriction_trace mark keep ImpInput
-      (fill c (Node (Imp A B :: Gamma) (o) ts))
-      [fill (erase_context c) (Node (Imp A B :: Gamma) (Some A) (map erase ts)); fill c (Node (B :: Gamma) o ts)]
-      (fill (trace_context c mark keep) (Node (Imp A B :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
-      [fill (erase_context (trace_context c mark keep)) (Node (Imp A B :: (trace_inputs c keep Gamma)) (Some A) (map erase (restricted_children c mark keep ts))); fill (trace_context c mark keep) (Node (B :: (trace_inputs c keep Gamma)) o (restricted_children c mark keep ts))]
+      (fill c (Node ((A → B) :: Gamma) (o) ts))
+      [fill (erase_context c) (Node ((A → B) :: Gamma) (Some A) (map erase ts)); fill c (Node (B :: Gamma) o ts)]
+      (fill (trace_context c mark keep) (Node ((A → B) :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
+      [fill (erase_context (trace_context c mark keep)) (Node ((A → B) :: (trace_inputs c keep Gamma)) (Some A) (map erase (restricted_children c mark keep ts))); fill (trace_context c mark keep) (Node (B :: (trace_inputs c keep Gamma)) o (restricted_children c mark keep ts))]
 | trace_diamond_input : forall c Gamma o ts A,
     mark (context_address c)=true ->
-    keep (context_address c) (Diamond A)=true ->
+    keep (context_address c) (◊ A)=true ->
     rule_restriction_trace mark keep DiamondInput
-      (fill c (Node (Diamond A :: Gamma) (o) ts))
+      (fill c (Node (◊ A :: Gamma) (o) ts))
       [fill c (Node Gamma o (input_leaf [A] :: ts))]
-      (fill (trace_context c mark keep) (Node (Diamond A :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node (◊ A :: (trace_inputs c keep Gamma)) (o) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) o (input_leaf [A] :: (restricted_children c mark keep ts)))]
 | trace_box_output : forall c Gamma ts A,
     mark (context_address c)=true ->
     rule_restriction_trace mark keep BoxOutput
-      (fill c (Node (Gamma) (Some (Box A)) ts))
+      (fill c (Node (Gamma) (Some (□ A)) ts))
       [fill c (Node Gamma None (formula_sequent A :: ts))]
-      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (Box A)) (restricted_children c mark keep ts)))
+      (fill (trace_context c mark keep) (Node ((trace_inputs c keep Gamma)) (Some (□ A)) (restricted_children c mark keep ts)))
       [fill (trace_context c mark keep) (Node (trace_inputs c keep Gamma) None (formula_sequent A :: (restricted_children c mark keep ts)))]
 | trace_prop_diamond : forall outer path t u A,
     reflexive_context path -> output_free (fill outer (fill path t)) ->
@@ -106,19 +106,19 @@ Inductive rule_restriction_trace (mark : address -> bool)
     prune_marked (context_mark path (context_mark outer mark))
       (context_select path (context_select outer (select_inputs keep))) t=Some u ->
     rule_restriction_trace mark keep PropDiamond
-      (fill outer (put_output (Diamond A) (fill path t)))
+      (fill outer (put_output (◊ A) (fill path t)))
       [fill outer (fill path (put_output A t))]
       (fill (trace_context outer mark keep)
-        (put_output (Diamond A)
+        (put_output (◊ A)
           (fill (prune_context (context_mark outer mark)
             (context_select outer (select_inputs keep)) path) u)))
       [fill (trace_context outer mark keep)
         (fill (prune_context (context_mark outer mark)
           (context_select outer (select_inputs keep)) path) (put_output A u))]
 | trace_prop_box : forall outer path t u A,
-    reflexive_context path -> root_has (Box A) (fill path t) ->
+    reflexive_context path -> root_has (□ A) (fill path t) ->
     mark (context_address outer)=true ->
-    keep (context_address outer) (Box A)=true ->
+    keep (context_address outer) (□ A)=true ->
     mark (context_address outer ++ context_address path)=true ->
     prune_marked (context_mark path (context_mark outer mark))
       (context_select path (context_select outer (select_inputs keep))) t=Some u ->
@@ -196,17 +196,17 @@ Theorem raw_rule_restriction_trace_sites : forall r C Ps,
   raw_rule r C Ps -> exists sites, rule_trace_support r C Ps sites.
 Proof.
   intros r C Ps HR. destruct HR.
-  - exists [(context_address c, Some (Atom p))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (# p))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       eexists; eexists. apply trace_id; assumption.
-  - exists [(context_address c, Some (Bot))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (⊥))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       eexists; eexists. apply trace_bot; assumption.
-  - exists [(context_address c, Some (And A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A ∧ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -216,7 +216,7 @@ Proof.
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       eexists; eexists. apply trace_and_output; assumption.
-  - exists [(context_address c, Some (Or A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A ∨ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -236,12 +236,12 @@ Proof.
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       eexists; eexists. apply trace_imp_output; assumption.
-  - exists [(context_address c, Some (Imp A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A → B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       eexists; eexists. apply trace_imp_input; assumption.
-  - exists [(context_address c, Some (Diamond A))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (◊ A))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -263,7 +263,7 @@ Proof.
       destruct (prune_marked_root_exists _
         (context_select path (context_select outer (select_inputs keep))) t Hp) as [u Hu].
       eexists; eexists. eapply trace_prop_diamond with (u:=u); eassumption.
-  - exists [(context_address outer,Some (Box A));
+  - exists [(context_address outer,Some (□ A));
       (context_address outer ++ context_address path,None)].
     split; [simpl; lia|]. split.
     + constructor; [now apply input_hole_rule_site|].

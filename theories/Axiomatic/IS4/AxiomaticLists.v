@@ -5,8 +5,8 @@ Import ListNotations.
 
 (** Finite conjunctions used by the nested-sequent formula interpretation. *)
 Fixpoint conj (xs : list formula) : formula :=
-  match xs with [] => Top | A::ys => And A (conj ys) end.
-Lemma c_top : forall Gamma, consequence Gamma Top.
+  match xs with [] => ⊤ | A::ys => A ∧ conj ys end.
+Lemma c_top : forall Gamma, consequence Gamma ⊤.
 Proof. intro Gamma. apply c_theorem, h_identity. Qed.
 
 Lemma c_conj_intro : forall Gamma xs,
@@ -25,7 +25,7 @@ Proof.
 Qed.
 
 Lemma hilbert_conj_member : forall xs A,
-  In A xs -> hilbert (Imp (conj xs) A).
+  In A xs -> hilbert (conj xs → A).
 Proof.
   intros xs A H. apply consequence_empty, consequence_deduction.
   eapply c_conj_member; [exact H|apply c_assume; now right].

@@ -173,9 +173,9 @@ Proof.
   - destruct c; [apply (r_imp_output Hole) |]. rewrite !extend_fill by discriminate. apply r_imp_output.
   - destruct c.
     + change (raw_rule ImpInput
-        (fill Hole (Node (Imp A B :: (Gamma ++ Delta)) o (ts ++ us)))
+        (fill Hole (Node ((A → B) :: (Gamma ++ Delta)) o (ts ++ us)))
         [fill (erase_context Hole)
-          (Node (Imp A B :: (Gamma ++ Delta)) (Some A) (map erase ts ++ us));
+          (Node ((A → B) :: (Gamma ++ Delta)) (Some A) (map erase ts ++ us));
          fill Hole (Node (B :: (Gamma ++ Delta)) o (ts ++ us))]).
       rewrite <- (erased_children_free us Hus) at 2.
       rewrite <- map_app. apply r_imp_input.

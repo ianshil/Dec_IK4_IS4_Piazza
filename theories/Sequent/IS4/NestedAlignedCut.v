@@ -31,7 +31,7 @@ Proof. intros. apply cut_at_aligned, cut_initial_left. Qed.
 Lemma aligned_cut_initial_right : forall A h, AlignedCut A h 0.
 Proof. intros. apply cut_at_aligned, cut_initial_right. Qed.
 
-Lemma aligned_cut_bottom : forall h k, AlignedCut Bot h k.
+Lemma aligned_cut_bottom : forall h k, AlignedCut ⊥ h k.
 Proof. intros. apply cut_at_aligned, cut_bottom_admissible. Qed.
 
 Lemma aligned_cut_left_display : forall A L L', display L L' ->
@@ -49,9 +49,9 @@ Qed.
     original proof certificates as the final statement. *)
 Fixpoint cut_formula_size (A : formula) : nat :=
   match A with
-  | Atom _ | Bot => 1
-  | And B C | Or B C | Imp B C => S (cut_formula_size B + cut_formula_size C)
-  | Box B | Diamond B => S (cut_formula_size B)
+  | # _ | ⊥ => 1
+  | B ∧ C | B ∨ C | B → C => S (cut_formula_size B + cut_formula_size C)
+  | □ B | ◊ B => S (cut_formula_size B)
   end.
 
 Definition SmallerFormulaCuts A := forall B,

@@ -110,7 +110,7 @@ Proof.
   intros r C Ps Hr. destruct Hr; intros HC T Hsim HT.
   - destruct (simulation_focus c _ _ Hsim) as [d [u [-> [Hu Hd]]]].
     destruct u as [Delta q us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Atom p) eq_refl). subst q.
+    specialize (Ho (# p) eq_refl). subst q.
     exists []. split; [apply rule_id_member; [apply Hi; now left |exact HT] |constructor].
   - destruct (simulation_focus c _ _ Hsim) as [d [u [-> [Hu Hd]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
@@ -129,7 +129,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (And A B) eq_refl). subst p.
+    specialize (Ho (A ∧ B) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HC) as EC.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
     exists [fill d (Node Delta (Some A) us); fill d (Node Delta (Some B) us)]. split.
@@ -158,7 +158,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Or A B) eq_refl). subst p.
+    specialize (Ho (A ∨ B) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HC) as EC.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
     exists [fill d (Node Delta (Some A) us)]. split.
@@ -170,7 +170,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Or A B) eq_refl). subst p.
+    specialize (Ho (A ∨ B) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HC) as EC.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
     exists [fill d (Node Delta (Some B) us)]. split.
@@ -182,7 +182,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Imp A B) eq_refl). subst p.
+    specialize (Ho (A → B) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HC) as EC.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
     exists [fill d (Node (A :: Delta) (Some B) us)]. split.
@@ -195,7 +195,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    exists [fill (erase_context d) (Node (Imp A B :: Delta) (Some A) (map erase us));
+    exists [fill (erase_context d) (Node ((A → B) :: Delta) (Some A) (map erase us));
       fill d (Node (B :: Delta) p us)]. split.
     + eapply rule_retained_input; [apply r_imp_input |apply Hi; now left |exact HT].
     + constructor.
@@ -225,7 +225,7 @@ Proof.
   - destruct (simulation_focus_both c _ _ Hsim)
       as [d [u [-> [Hu [Hd [Hupdate Hrepaint]]]]]].
     destruct u as [Delta p us]. inversion Hu as [G D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Box A) eq_refl). subst p.
+    specialize (Ho (□ A) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HC) as EC.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
     exists [fill d (Node Delta None (us ++ [formula_sequent A]))]. split.
@@ -250,9 +250,9 @@ Proof.
     destruct u as [Delta p us].
     destruct (fill path t) as [G o ts] eqn:Esource.
     simpl in Hu. inversion Hu as [G' D oo p' ts' us' Hi Ho Hts]; subst.
-    specialize (Ho (Diamond A) eq_refl). subst p.
+    specialize (Ho (◊ A) eq_refl). subst p.
     pose proof (full_output_erase_context _ _ _ _ HT) as ED.
-    assert (HFu : full (Node Delta (Some (Diamond A)) us)).
+    assert (HFu : full (Node Delta (Some (◊ A)) us)).
     { unfold full in *. rewrite outputs_fill in HT. simpl in *. lia. }
     rewrite <- Esource in HS.
     destruct (simulation_focus_both path t _ HS)
@@ -260,7 +260,7 @@ Proof.
     assert (Hestrict : reflexive_context e) by now apply He.
     exists [fill d (fill (erase_context e) (put_output A (erase v)))]. split.
     + assert (HR : rule PropDiamond
-        (fill d (put_output (Diamond A) (fill (erase_context e) (erase v))))
+        (fill d (put_output (◊ A) (fill (erase_context e) (erase v))))
         [fill d (fill (erase_context e) (put_output A (erase v)))]).
       { apply rule_of_raw.
         - apply r_prop_diamond.

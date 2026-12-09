@@ -23,4 +23,4 @@ opam install rocq-core.9.2.0 rocq-stdlib.9.2.0 coq-kruskal-theorems.2.2
 
 ### Instructions
 
-Run `make all` to compile both developments. Optionally, run `make check` to check all compiled proofs independently with the Rocq kernel.
+Run `make all` to compile both developments and check their proofs.

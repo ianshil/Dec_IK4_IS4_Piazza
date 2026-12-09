@@ -40,11 +40,11 @@ Theorem aligned_cut_right_and_output : forall A h k l rc Gamma ts B D L C,
   provable_height h L ->
   provable_height k (fill rc (Node Gamma (Some B) ts)) ->
   provable_height l (fill rc (Node Gamma (Some D) ts)) ->
-  full (fill rc (Node Gamma (Some (And B D)) ts)) ->
-  cut_alignment A L (fill rc (Node Gamma (Some (And B D)) ts)) C -> provable C.
+  full (fill rc (Node Gamma (Some (B ∧ D)) ts)) ->
+  cut_alignment A L (fill rc (Node Gamma (Some (B ∧ D)) ts)) C -> provable C.
 Proof.
   intros A h k l rc Gamma ts B D L C IH HL HB HD HF Ha.
-  destruct (ca_focus_right A rc (Node Gamma (Some (And B D)) ts) L C Ha)
+  destruct (ca_focus_right A rc (Node Gamma (Some (B ∧ D)) ts) L C Ha)
     as [lc [cc [ll [c [EL [EC [Hctx Hfocus]]]]]]].
   inversion Hfocus as [Lambda Gamma0 Xi o p ls rs cs Hi Hchildren]; subst.
   eapply provable_binary; [apply r_and_output | | |].
@@ -60,11 +60,11 @@ Qed.
 Theorem aligned_cut_right_or_output_left : forall A h k rc Gamma ts B D L C,
   AlignedCutBelow A (h + S k) -> provable_height h L ->
   provable_height k (fill rc (Node Gamma (Some B) ts)) ->
-  full (fill rc (Node Gamma (Some (Or B D)) ts)) ->
-  cut_alignment A L (fill rc (Node Gamma (Some (Or B D)) ts)) C -> provable C.
+  full (fill rc (Node Gamma (Some (B ∨ D)) ts)) ->
+  cut_alignment A L (fill rc (Node Gamma (Some (B ∨ D)) ts)) C -> provable C.
 Proof.
   intros A h k rc Gamma ts B D L C IH HL HB HF Ha.
-  destruct (ca_focus_right A rc (Node Gamma (Some (Or B D)) ts) L C Ha)
+  destruct (ca_focus_right A rc (Node Gamma (Some (B ∨ D)) ts) L C Ha)
     as [lc [cc [ll [c [EL [EC [Hctx Hfocus]]]]]]].
   inversion Hfocus as [Lambda Gamma0 Xi o p ls rs cs Hi Hchildren]; subst.
   eapply provable_unary; [apply r_or_output_left | |].
@@ -77,11 +77,11 @@ Qed.
 Theorem aligned_cut_right_or_output_right : forall A h k rc Gamma ts B D L C,
   AlignedCutBelow A (h + S k) -> provable_height h L ->
   provable_height k (fill rc (Node Gamma (Some D) ts)) ->
-  full (fill rc (Node Gamma (Some (Or B D)) ts)) ->
-  cut_alignment A L (fill rc (Node Gamma (Some (Or B D)) ts)) C -> provable C.
+  full (fill rc (Node Gamma (Some (B ∨ D)) ts)) ->
+  cut_alignment A L (fill rc (Node Gamma (Some (B ∨ D)) ts)) C -> provable C.
 Proof.
   intros A h k rc Gamma ts B D L C IH HL HD HF Ha.
-  destruct (ca_focus_right A rc (Node Gamma (Some (Or B D)) ts) L C Ha)
+  destruct (ca_focus_right A rc (Node Gamma (Some (B ∨ D)) ts) L C Ha)
     as [lc [cc [ll [c [EL [EC [Hctx Hfocus]]]]]]].
   inversion Hfocus as [Lambda Gamma0 Xi o p ls rs cs Hi Hchildren]; subst.
   eapply provable_unary; [apply r_or_output_right | |].
@@ -94,11 +94,11 @@ Qed.
 Theorem aligned_cut_right_imp_output : forall A h k rc Gamma ts B D L C,
   AlignedCutBelow A (h + S k) -> provable_height h L ->
   provable_height k (fill rc (Node (B :: Gamma) (Some D) ts)) ->
-  full (fill rc (Node Gamma (Some (Imp B D)) ts)) ->
-  cut_alignment A L (fill rc (Node Gamma (Some (Imp B D)) ts)) C -> provable C.
+  full (fill rc (Node Gamma (Some (B → D)) ts)) ->
+  cut_alignment A L (fill rc (Node Gamma (Some (B → D)) ts)) C -> provable C.
 Proof.
   intros A h k rc Gamma ts B D L C IH HL HD HF Ha.
-  destruct (ca_focus_right A rc (Node Gamma (Some (Imp B D)) ts) L C Ha)
+  destruct (ca_focus_right A rc (Node Gamma (Some (B → D)) ts) L C Ha)
     as [lc [cc [ll [c [EL [EC [Hctx Hfocus]]]]]]].
   inversion Hfocus as [Lambda Gamma0 Xi o p ls rs cs Hi Hchildren]; subst.
   eapply provable_unary; [apply r_imp_output | |].
@@ -113,11 +113,11 @@ Qed.
 Theorem aligned_cut_right_box_output : forall A h k rc Gamma ts B L C,
   AlignedCutBelow A (h + S k) -> provable_height h L ->
   provable_height k (fill rc (Node Gamma None (formula_sequent B :: ts))) ->
-  full (fill rc (Node Gamma (Some (Box B)) ts)) ->
-  cut_alignment A L (fill rc (Node Gamma (Some (Box B)) ts)) C -> provable C.
+  full (fill rc (Node Gamma (Some (□ B)) ts)) ->
+  cut_alignment A L (fill rc (Node Gamma (Some (□ B)) ts)) C -> provable C.
 Proof.
   intros A h k rc Gamma ts B L C IH HL HB HF Ha.
-  destruct (ca_focus_right A rc (Node Gamma (Some (Box B)) ts) L C Ha)
+  destruct (ca_focus_right A rc (Node Gamma (Some (□ B)) ts) L C Ha)
     as [lc [cc [ll [c [EL [EC [Hctx Hfocus]]]]]]].
   inversion Hfocus as [Lambda Gamma0 Xi o p ls rs cs Hi Hchildren]; subst.
   eapply provable_unary; [apply r_box_output | |].
@@ -153,15 +153,15 @@ Theorem aligned_cut_right_prop_diamond : forall A h k outer path t B L C,
   AlignedCutBelow A (h + S k) -> provable_height h L ->
   provable_height k (fill outer (fill path (put_output B t))) ->
   reflexive_context path -> output_free (fill outer (fill path t)) ->
-  full (fill outer (put_output (Diamond B) (fill path t))) ->
-  cut_alignment A L (fill outer (put_output (Diamond B) (fill path t))) C -> provable C.
+  full (fill outer (put_output (◊ B) (fill path t))) ->
+  cut_alignment A L (fill outer (put_output (◊ B) (fill path t))) C -> provable C.
 Proof.
   intros A h k outer path t B L C IH HL HB Hpath Hfree HF Ha.
-  destruct (ca_focus_right A outer (put_output (Diamond B) (fill path t)) L C Ha)
+  destruct (ca_focus_right A outer (put_output (◊ B) (fill path t)) L C Ha)
     as [lo [co [l [c [EL [EC [Houter Hfocus]]]]]]]. subst L C.
   assert (Hpathfree : output_free (fill path t)).
   { unfold output_free in *. rewrite outputs_fill in Hfree. lia. }
-  destruct (ca_unput_right A l (fill path t) c (Diamond B) Hpathfree Hfocus)
+  destruct (ca_unput_right A l (fill path t) c (◊ B) Hpathfree Hfocus)
     as [c0 [Ec Hbase]]. subst c.
   destruct (ca_focus_right A path t l c0 Hbase)
     as [lp [cp [ll [ct [El [Ec0 [Hinner Hpoint]]]]]]]. subst l c0.

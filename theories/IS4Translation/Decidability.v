@@ -2,6 +2,7 @@ From Stdlib Require Import Bool.Bool.
 From IK4 Require Import Foundations.Syntax Axiomatic.Axiomatic
   Decidability.AxiomaticDecision.
 From IS4Translation Require Import Translation Axiomatic Embedding.
+Export (notations) Syntax.
 
 (** The embedding transfers any decision procedure for axiomatic IK4 to
     axiomatic IS4. Both the positive and the negative answers are certified. *)

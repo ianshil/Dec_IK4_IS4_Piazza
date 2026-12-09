@@ -9,7 +9,7 @@ Inductive consequence (Gamma : formula -> Prop) : formula -> Prop :=
 | c_assume : forall A, Gamma A -> consequence Gamma A
 | c_theorem : forall A, hilbert A -> consequence Gamma A
 | c_mp : forall A B,
-    consequence Gamma (Imp A B) -> consequence Gamma A -> consequence Gamma B.
+    consequence Gamma (A → B) -> consequence Gamma A -> consequence Gamma B.
 
 Definition add_assumption (Gamma : formula -> Prop) (A : formula) : formula -> Prop :=
   fun X => Gamma X \/ X = A.
@@ -22,7 +22,7 @@ Proof.
 Qed.
 
 Theorem consequence_deduction : forall Gamma A B,
-  consequence (fun X => Gamma X \/ X = A) B -> consequence Gamma (Imp A B).
+  consequence (fun X => Gamma X \/ X = A) B -> consequence Gamma (A → B).
 Proof.
   intros Gamma A B H. induction H.
   - destruct H as [HB | ->].
@@ -41,30 +41,30 @@ Proof.
 Qed.
 
 Lemma c_and_intro : forall Gamma A B,
-  consequence Gamma A -> consequence Gamma B -> consequence Gamma (And A B).
+  consequence Gamma A -> consequence Gamma B -> consequence Gamma (A ∧ B).
 Proof.
   intros Gamma A B HA HB. eapply c_mp; [|exact HB].
   eapply c_mp; [apply c_theorem, h_axiom, ax_and_intro |exact HA].
 Qed.
 
 Lemma c_and_left : forall Gamma A B,
-  consequence Gamma (And A B) -> consequence Gamma A.
+  consequence Gamma (A ∧ B) -> consequence Gamma A.
 Proof. intros. eapply c_mp; [apply c_theorem, h_axiom, ax_and_left |eassumption]. Qed.
 
 Lemma c_and_right : forall Gamma A B,
-  consequence Gamma (And A B) -> consequence Gamma B.
+  consequence Gamma (A ∧ B) -> consequence Gamma B.
 Proof. intros. eapply c_mp; [apply c_theorem, h_axiom, ax_and_right |eassumption]. Qed.
 
 Lemma c_or_left : forall Gamma A B,
-  consequence Gamma A -> consequence Gamma (Or A B).
+  consequence Gamma A -> consequence Gamma (A ∨ B).
 Proof. intros. eapply c_mp; [apply c_theorem, h_axiom, ax_or_left |eassumption]. Qed.
 
 Lemma c_or_right : forall Gamma A B,
-  consequence Gamma B -> consequence Gamma (Or A B).
+  consequence Gamma B -> consequence Gamma (A ∨ B).
 Proof. intros. eapply c_mp; [apply c_theorem, h_axiom, ax_or_right |eassumption]. Qed.
 
 Lemma c_or_elim : forall Gamma A B C,
-  consequence Gamma (Or A B) -> consequence (add_assumption Gamma A) C ->
+  consequence Gamma (A ∨ B) -> consequence (add_assumption Gamma A) C ->
   consequence (add_assumption Gamma B) C -> consequence Gamma C.
 Proof.
   intros Gamma A B C HD HA HB. eapply c_mp; [|exact HD].
@@ -74,5 +74,5 @@ Proof.
 Qed.
 
 Lemma c_ex_falso : forall Gamma A,
-  consequence Gamma Bot -> consequence Gamma A.
+  consequence Gamma ⊥ -> consequence Gamma A.
 Proof. intros. eapply c_mp; [apply c_theorem, h_axiom, ax_bot |eassumption]. Qed.

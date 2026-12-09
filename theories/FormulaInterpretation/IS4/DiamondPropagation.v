@@ -4,19 +4,19 @@ From IS4 Require Import FormulaTranslation.InterpretationProperties
 Import ListNotations.
 
 Definition propagated_output (path : context) (A : formula) : formula :=
-  match path with Hole => A | Under _ _ _ _ _ => Diamond A end.
+  match path with Hole => A | Under _ _ _ _ _ => ◊ A end.
 
 (** One edge turns the local output into a diamond.  Further edges collapse
     the iterated diamonds by the transitivity axiom. *)
 Lemma diamond_path_output : forall path t A,
   himpl (formula_reading (fill path (put_output A t)))
-    (Imp (input_reading (fill path t)) (propagated_output path A)).
+    (input_reading (fill path t) → propagated_output path A).
 Proof.
   induction path as [|Gamma o before path IH after]; intros t A.
   - destruct t. simpl. hpropositional.
   - change (himpl
       (formula_reading (Node Gamma o (before ++ fill path (put_output A t) :: after)))
-      (Imp (input_reading (Node Gamma o (before ++ fill path t :: after))) (Diamond A))).
+      (input_reading (Node Gamma o (before ++ fill path t :: after)) → ◊ A)).
     apply himpl_intro, consequence_deduction.
     set (G := fun X =>
       X = formula_reading (Node Gamma o (before ++ fill path (put_output A t) :: after)) \/
@@ -27,15 +27,15 @@ Proof.
     assert (HE : consequence G
       (input_reading (Node Gamma o (before ++ fill path t :: after))))
       by (apply c_assume; now right).
-    assert (HB : consequence G (Box (formula_reading (fill path (put_output A t))))).
+    assert (HB : consequence G (□ (formula_reading (fill path (put_output A t))))).
     { eapply c_reading_child; [exact HF|exact HE]. }
-    assert (HD : consequence G (Diamond (input_reading (fill path t)))).
+    assert (HD : consequence G (◊ (input_reading (fill path t)))).
     { eapply c_conj_member with
-        (xs := map (fun s => Diamond (input_reading s)) (before ++ fill path t :: after)).
+        (xs := map (fun s => ◊ (input_reading s)) (before ++ fill path t :: after)).
       - apply in_map_iff. exists (fill path t). split; [reflexivity|].
         apply in_or_app. right. now left.
       - eapply c_and_right. exact HE. }
-    assert (HO : consequence G (Diamond (propagated_output path A))).
+    assert (HO : consequence G (◊ (propagated_output path A))).
     { eapply c_diamond_mp; [|exact HD].
       eapply c_box_monotone; [apply IH|exact HB]. }
     destruct path; simpl in HO; [exact HO|].
@@ -43,21 +43,21 @@ Proof.
 Qed.
 
 Lemma reading_put_output_obligation : forall t A,
-  himpl (And (formula_reading t) (Imp (input_reading t) A))
+  himpl (formula_reading t ∧ (input_reading t → A))
         (formula_reading (put_output A t)).
 Proof. intros [Gamma o ts] A. simpl. hpropositional. Qed.
 
 Lemma diamond_propagation_reading : forall path t A,
   reflexive_context path -> output_free (fill path t) ->
   himpl (formula_reading (fill path (put_output A t)))
-        (formula_reading (put_output (Diamond A) (fill path t))).
+        (formula_reading (put_output (◊ A) (fill path t))).
 Proof.
   intros path t A Hstrict Hfree.
   pose proof (diamond_path_output path t A) as Hpath.
-  assert (Hout : himpl (propagated_output path A) (Diamond A)).
+  assert (Hout : himpl (propagated_output path A) (◊ A)).
   { destruct path; simpl; [apply h_axiom, ax_diamond_t|apply himpl_refl]. }
   assert (Hpath' : himpl (formula_reading (fill path (put_output A t)))
-      (Imp (input_reading (fill path t)) (Diamond A))).
+      ((input_reading (fill path t)) → ◊ A)).
   { eapply himpl_trans; [exact Hpath|].
     apply himpl_imp; [apply himpl_refl|exact Hout]. }
   eapply himpl_trans; [|apply reading_put_output_obligation].
@@ -76,7 +76,7 @@ Qed.
 Theorem prop_diamond_formula_sound : forall outer path t A,
   reflexive_context path -> output_free (fill outer (fill path t)) ->
   hilbert (formula_reading (fill outer (fill path (put_output A t)))) ->
-  hilbert (formula_reading (fill outer (put_output (Diamond A) (fill path t)))).
+  hilbert (formula_reading (fill outer (put_output (◊ A) (fill path t)))).
 Proof.
   intros outer path t A Hstrict Hfree HP.
   assert (Hpath : output_free (fill path t)).

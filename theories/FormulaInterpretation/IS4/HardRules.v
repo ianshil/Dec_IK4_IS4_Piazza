@@ -7,12 +7,12 @@ Import ListNotations.
 (** A replacement has two directions: its input requirement grows, while
     its sequent formula becomes strong enough to imply the original one. *)
 Definition reading_transition (s t : tree) : formula :=
-  And (Imp (input_reading s) (input_reading t))
-      (Imp (formula_reading t) (formula_reading s)).
+  (input_reading s → input_reading t) ∧
+      (formula_reading t → formula_reading s).
 
 Lemma hard_box_mp : forall G A B,
-  consequence G (Box (Imp A B)) -> consequence G (Box A) ->
-  consequence G (Box B).
+  consequence G (□ (A → B)) -> consequence G (□ A) ->
+  consequence G (□ B).
 Proof.
   intros G A B HAB HA. eapply c_mp; [|exact HA].
   eapply c_mp; [apply c_theorem, h_axiom, ax_box_k|exact HAB].
@@ -26,7 +26,7 @@ Proof.
 Qed.
 
 Lemma hard_conj_replace : forall G xs A B ys,
-  consequence G (Imp A B) -> consequence G (conj (xs ++ A :: ys)) ->
+  consequence G (A → B) -> consequence G (conj (xs ++ A :: ys)) ->
   consequence G (conj (xs ++ B :: ys)).
 Proof.
   intros G xs. induction xs as [|X xs IH]; intros A B ys HAB H; simpl in *.
@@ -39,8 +39,8 @@ Proof.
 Qed.
 
 Lemma hard_erased_inputs : forall ts,
-  map (fun t => Diamond (input_reading t)) (map erase ts) =
-  map (fun t => Diamond (input_reading t)) ts.
+  map (fun t => ◊ (input_reading t)) (map erase ts) =
+  map (fun t => ◊ (input_reading t)) ts.
 Proof.
   intro ts. rewrite map_map. apply map_ext. intro t.
   now rewrite input_reading_erase.
@@ -60,7 +60,7 @@ Lemma hard_evidence_under : forall G Gamma o before after u s,
   consequence G (formula_reading
     (Node Gamma None (map erase before ++ u :: map erase after))) ->
   consequence G (input_reading (Node Gamma o (before ++ s :: after))) ->
-  consequence G (Box (formula_reading u)).
+  consequence G (□ (formula_reading u)).
 Proof.
   intros G Gamma o before after u s HE HU HS.
   assert (HE' : input_reading (Node Gamma None
@@ -74,7 +74,7 @@ Proof.
 Qed.
 
 Lemma hard_transition_under : forall G Gamma o before after s t,
-  consequence G (Box (reading_transition s t)) ->
+  consequence G (□ (reading_transition s t)) ->
   consequence G (input_reading (Node Gamma o (before ++ s :: after))) ->
   consequence G (input_reading (Node Gamma o (before ++ t :: after))).
 Proof.
@@ -89,12 +89,12 @@ Proof.
 Qed.
 
 Lemma hard_formula_transition_under : forall G Gamma o before after s t,
-  consequence G (Box (reading_transition s t)) ->
+  consequence G (□ (reading_transition s t)) ->
   consequence G (input_reading (Node Gamma o (before ++ s :: after))) ->
   consequence G (formula_reading (Node Gamma o (before ++ t :: after))) ->
   consequence G
-    (And (output_formula o)
-       (conj (map (fun v => Box (formula_reading v)) (before ++ s :: after)))).
+    (output_formula o ∧
+       conj (map (fun v => □ (formula_reading v)) (before ++ s :: after))).
 Proof.
   intros G Gamma o before after s t HT HE HF.
   pose proof (hard_transition_under _ _ _ _ _ _ _ HT HE) as HE'.
@@ -141,9 +141,9 @@ Qed.
 
 Lemma imp_input_local_transition : forall Gamma o ts A B,
   himpl
-    (formula_reading (Node (Imp A B :: Gamma) (Some A) (map erase ts)))
+    (formula_reading (Node ((A → B) :: Gamma) (Some A) (map erase ts)))
     (reading_transition
-      (Node (Imp A B :: Gamma) o ts) (Node (B :: Gamma) o ts)).
+      (Node ((A → B) :: Gamma) o ts) (Node (B :: Gamma) o ts)).
 Proof.
   intros Gamma o ts A B. unfold reading_transition.
   cbn [formula_reading input_reading output_formula conj].
@@ -154,9 +154,9 @@ Theorem imp_input_reading_transition : forall c Gamma o ts A B,
   himpl
     (formula_reading
       (fill (erase_context c)
-        (Node (Imp A B :: Gamma) (Some A) (map erase ts))))
+        (Node ((A → B) :: Gamma) (Some A) (map erase ts))))
     (reading_transition
-      (fill c (Node (Imp A B :: Gamma) o ts))
+      (fill c (Node ((A → B) :: Gamma) o ts))
       (fill c (Node (B :: Gamma) o ts))).
 Proof.
   intros c Gamma o ts A B. apply erased_evidence_context.
@@ -168,9 +168,9 @@ Theorem imp_input_formula_sound : forall c Gamma o ts A B,
   hilbert
     (formula_reading
       (fill (erase_context c)
-        (Node (Imp A B :: Gamma) (Some A) (map erase ts)))) ->
+        (Node ((A → B) :: Gamma) (Some A) (map erase ts)))) ->
   hilbert (formula_reading (fill c (Node (B :: Gamma) o ts))) ->
-  hilbert (formula_reading (fill c (Node (Imp A B :: Gamma) o ts))).
+  hilbert (formula_reading (fill c (Node ((A → B) :: Gamma) o ts))).
 Proof.
   intros c Gamma o ts A B Hfirst Hsecond.
   pose proof (h_mp _ _ (imp_input_reading_transition c Gamma o ts A B) Hfirst)

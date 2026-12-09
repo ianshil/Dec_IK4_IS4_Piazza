@@ -7,7 +7,7 @@ Import ListNotations.
 Definition DiamondIntroduced B n L := exists outer path t,
   reflexive_context path /\ output_free (fill outer (fill path t)) /\
   provable_height n (fill outer (fill path (put_output B t))) /\
-  display (fill outer (put_output (Diamond B) (fill path t))) L.
+  display (fill outer (put_output (◊ B) (fill path t))) L.
 
 Lemma diamond_introduced_display : forall B n L L',
   display L L' -> DiamondIntroduced B n L -> DiamondIntroduced B n L'.
@@ -22,22 +22,22 @@ Qed.
 Inductive LeftIntroduced : formula -> nat -> tree -> Prop :=
 | li_and : forall A B h ha hb L,
     provable_height h L -> provable_height ha (output_replace A L) ->
-    provable_height hb (output_replace B L) -> LeftIntroduced (And A B) h L
+    provable_height hb (output_replace B L) -> LeftIntroduced (A ∧ B) h L
 | li_or_left : forall A B h ha L,
     provable_height h L -> provable_height ha (output_replace A L) ->
-    LeftIntroduced (Or A B) h L
+    LeftIntroduced (A ∨ B) h L
 | li_or_right : forall A B h hb L,
     provable_height h L -> provable_height hb (output_replace B L) ->
-    LeftIntroduced (Or A B) h L
+    LeftIntroduced (A ∨ B) h L
 | li_imp : forall A B h hab L,
     provable_height h L -> provable_height hab (output_imp A B L) ->
-    LeftIntroduced (Imp A B) h L
+    LeftIntroduced (A → B) h L
 | li_box : forall A h ha L,
     provable_height h L -> provable_height ha (output_box A L) ->
-    LeftIntroduced (Box A) h L
+    LeftIntroduced (□ A) h L
 | li_diamond : forall A h ha L,
     provable_height h L -> DiamondIntroduced A ha L ->
-    LeftIntroduced (Diamond A) h L.
+    LeftIntroduced (◊ A) h L.
 
 Lemma left_introduced_height : forall A h L,
   LeftIntroduced A h L -> provable_height h L.
@@ -69,10 +69,10 @@ Proof.
 Qed.
 
 Lemma left_introduced_and : forall c Gamma ts A B h k,
-  full (fill c (Node Gamma (Some (And A B)) ts)) ->
+  full (fill c (Node Gamma (Some (A ∧ B)) ts)) ->
   provable_height h (fill c (Node Gamma (Some A) ts)) ->
   provable_height k (fill c (Node Gamma (Some B) ts)) ->
-  LeftIntroduced (And A B) (S (Nat.max h k)) (fill c (Node Gamma (Some (And A B)) ts)).
+  LeftIntroduced (A ∧ B) (S (Nat.max h k)) (fill c (Node Gamma (Some (A ∧ B)) ts)).
 Proof.
   intros c Gamma ts A B h k HF HA HB. eapply li_and.
   - eapply provable_height_binary; [apply r_and_output |exact HF |exact HA |exact HB].
@@ -81,9 +81,9 @@ Proof.
 Qed.
 
 Lemma left_introduced_or_left : forall c Gamma ts A B h,
-  full (fill c (Node Gamma (Some (Or A B)) ts)) ->
+  full (fill c (Node Gamma (Some (A ∨ B)) ts)) ->
   provable_height h (fill c (Node Gamma (Some A) ts)) ->
-  LeftIntroduced (Or A B) (S h) (fill c (Node Gamma (Some (Or A B)) ts)).
+  LeftIntroduced (A ∨ B) (S h) (fill c (Node Gamma (Some (A ∨ B)) ts)).
 Proof.
   intros c Gamma ts A B h HF HA. eapply li_or_left.
   - eapply provable_height_unary; [apply r_or_output_left |exact HF |exact HA].
@@ -91,9 +91,9 @@ Proof.
 Qed.
 
 Lemma left_introduced_or_right : forall c Gamma ts A B h,
-  full (fill c (Node Gamma (Some (Or A B)) ts)) ->
+  full (fill c (Node Gamma (Some (A ∨ B)) ts)) ->
   provable_height h (fill c (Node Gamma (Some B) ts)) ->
-  LeftIntroduced (Or A B) (S h) (fill c (Node Gamma (Some (Or A B)) ts)).
+  LeftIntroduced (A ∨ B) (S h) (fill c (Node Gamma (Some (A ∨ B)) ts)).
 Proof.
   intros c Gamma ts A B h HF HB. eapply li_or_right.
   - eapply provable_height_unary; [apply r_or_output_right |exact HF |exact HB].
@@ -101,9 +101,9 @@ Proof.
 Qed.
 
 Lemma left_introduced_imp : forall c Gamma ts A B h,
-  full (fill c (Node Gamma (Some (Imp A B)) ts)) ->
+  full (fill c (Node Gamma (Some (A → B)) ts)) ->
   provable_height h (fill c (Node (A :: Gamma) (Some B) ts)) ->
-  LeftIntroduced (Imp A B) (S h) (fill c (Node Gamma (Some (Imp A B)) ts)).
+  LeftIntroduced (A → B) (S h) (fill c (Node Gamma (Some (A → B)) ts)).
 Proof.
   intros c Gamma ts A B h HF HAB. eapply li_imp.
   - eapply provable_height_unary; [apply r_imp_output |exact HF |exact HAB].
@@ -111,9 +111,9 @@ Proof.
 Qed.
 
 Lemma left_introduced_box : forall c Gamma ts A h,
-  full (fill c (Node Gamma (Some (Box A)) ts)) ->
+  full (fill c (Node Gamma (Some (□ A)) ts)) ->
   provable_height h (fill c (Node Gamma None (formula_sequent A :: ts))) ->
-  LeftIntroduced (Box A) (S h) (fill c (Node Gamma (Some (Box A)) ts)).
+  LeftIntroduced (□ A) (S h) (fill c (Node Gamma (Some (□ A)) ts)).
 Proof.
   intros c Gamma ts A h HF HA. eapply li_box.
   - eapply provable_height_unary; [apply r_box_output |exact HF |exact HA].
@@ -122,10 +122,10 @@ Qed.
 
 Lemma left_introduced_diamond : forall outer path t A h,
   reflexive_context path -> output_free (fill outer (fill path t)) ->
-  full (fill outer (put_output (Diamond A) (fill path t))) ->
+  full (fill outer (put_output (◊ A) (fill path t))) ->
   provable_height h (fill outer (fill path (put_output A t))) ->
-  LeftIntroduced (Diamond A) (S h)
-    (fill outer (put_output (Diamond A) (fill path t))).
+  LeftIntroduced (◊ A) (S h)
+    (fill outer (put_output (◊ A) (fill path t))).
 Proof.
   intros outer path t A h Hp Hf HF HA. eapply li_diamond.
   - eapply provable_height_unary; [now apply r_prop_diamond |exact HF |exact HA].

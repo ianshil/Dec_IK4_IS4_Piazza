@@ -143,19 +143,19 @@ Lemma raw_rule_restriction_sites : forall r C Ps,
   raw_rule r C Ps -> exists sites, rule_restriction_support r C sites.
 Proof.
   intros r C Ps HR. destruct HR.
-  - exists [(context_address c, Some (Atom p))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (# p))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       rewrite prune_at_rule_site by exact HM.
       eexists; eexists; split; [reflexivity|]. cbn [filter]. rewrite HK. apply r_id.
-  - exists [(context_address c, Some Bot)]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some ⊥)]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       rewrite prune_at_rule_site by exact HM.
       eexists; eexists; split; [reflexivity|]. cbn [filter]. rewrite HK. apply r_bot.
-  - exists [(context_address c, Some (And A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A ∧ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -167,7 +167,7 @@ Proof.
       destruct HS as [[HM _] _]. cbn in HM.
       rewrite prune_at_rule_site by exact HM.
       eexists; eexists; split; [reflexivity|]. apply r_and_output.
-  - exists [(context_address c, Some (Or A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A ∨ B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -191,13 +191,13 @@ Proof.
       destruct HS as [[HM _] _]. cbn in HM.
       rewrite prune_at_rule_site by exact HM.
       eexists; eexists; split; [reflexivity|]. apply r_imp_output.
-  - exists [(context_address c, Some (Imp A B))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (A → B))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
       rewrite prune_at_rule_site by exact HM.
       eexists; eexists; split; [reflexivity|]. cbn [filter]. rewrite HK. apply r_imp_input.
-  - exists [(context_address c, Some (Diamond A))]. split; [simpl; lia|]. split.
+  - exists [(context_address c, Some (◊ A))]. split; [simpl; lia|]. split.
     + constructor; [apply local_rule_site; simpl; auto|constructor].
     + intros mark keep HS. rewrite Forall_cons_iff in HS.
       destruct HS as [[HM HK] _]. cbn in HM, HK.
@@ -228,19 +228,19 @@ Proof.
       set (d := prune_context mark (select_inputs keep) outer).
       set (e := prune_context m sel path).
       assert (HC : prune_marked mark (select_inputs keep)
-        (fill outer (put_output (Diamond A) (fill path t))) =
-        Some (fill d (put_output (Diamond A) (fill e u)))).
+        (fill outer (put_output (◊ A) (fill path t))) =
+        Some (fill d (put_output (◊ A) (fill e u)))).
       { unfold d, e. apply prune_marked_fill.
         fold m sel.
         rewrite prune_marked_put_output by exact Hm.
         rewrite HE. reflexivity. }
-      exists (fill d (put_output (Diamond A) (fill e u))),
+      exists (fill d (put_output (◊ A) (fill e u))),
         [fill d (fill e (put_output A u))]. split; [exact HC|].
       apply r_prop_diamond.
       * apply reflexive_context_all.
       * eapply prune_marked_free; [exact H0|].
         unfold d, e. now apply prune_marked_fill.
-  - exists [(context_address outer, Some (Box A));
+  - exists [(context_address outer, Some (□ A));
       (context_address outer ++ context_address path, None)].
     split; [simpl; lia|]. split.
     + constructor; [now apply input_hole_rule_site|].

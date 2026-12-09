@@ -18,7 +18,7 @@ Qed.
 
 Lemma h_and_readings : forall s t,
   hilbert (formula_reading s) -> hilbert (formula_reading t) ->
-  hilbert (And (formula_reading s) (formula_reading t)).
+  hilbert (formula_reading s ∧ formula_reading t).
 Proof.
   intros. apply consequence_empty, c_and_intro; now apply c_theorem.
 Qed.
@@ -31,7 +31,7 @@ Theorem raw_rule_formula_sound : forall r C Ps,
   hilbert (formula_reading C).
 Proof.
   intros r C Ps HR. destruct HR; intros HC HP.
-  - destruct (full_output_context c (Atom p :: Gamma) (Atom p) ts HC) as [Hc Hts].
+  - destruct (full_output_context c (# p :: Gamma) (# p) ts HC) as [Hc Hts].
     apply reading_positive_context_theorem; [exact Hc|now apply reading_id].
   - apply reading_context_bot.
   - inversion HP as [|P Ps Hprem Hnil]; subst.
@@ -41,7 +41,7 @@ Proof.
     inversion Htail as [|Q Qs HB Hnil]; subst.
     eapply h_mp; [apply (reading_binary_context c
       (Node Gamma (Some A) ts) (Node Gamma (Some B) ts)
-      (Node Gamma (Some (And A B)) ts))|apply h_and_readings; eassumption].
+      (Node Gamma (Some (A ∧ B)) ts))|apply h_and_readings; eassumption].
     + eapply himpl_trans; [apply himpl_refl|apply himpl_or_left].
     + apply reading_and_output.
   - inversion HP as [|P Ps HA Htail]; subst.
@@ -58,7 +58,7 @@ Proof.
     + apply himpl_refl.
     + apply reading_or_output_right.
   - inversion HP as [|P Ps Hprem Hnil]; subst.
-    destruct (full_output_context c Gamma (Imp A B) ts HC) as [Hc Hts].
+    destruct (full_output_context c Gamma (A → B) ts HC) as [Hc Hts].
     eapply h_mp; [apply reading_positive_context; [exact Hc|now apply reading_imp_output]|exact Hprem].
   - inversion HP as [|P Ps HA Htail]; subst.
     inversion Htail as [|Q Qs HB Hnil]; subst.
@@ -67,7 +67,7 @@ Proof.
     destruct (reading_diamond_input Gamma o ts A) as [[HE _] [_ HF]].
     eapply h_mp; [eapply reading_context_implication; [exact HE|exact HF]|exact Hprem].
   - inversion HP as [|P Ps Hprem Hnil]; subst.
-    destruct (full_output_context c Gamma (Box A) ts HC) as [Hc Hts].
+    destruct (full_output_context c Gamma (□ A) ts HC) as [Hc Hts].
     eapply h_mp; [apply reading_positive_context; [exact Hc|now apply reading_box_output]|exact Hprem].
   - inversion HP as [|P Ps Hprem Hnil]; subst.
     eapply prop_diamond_formula_sound; eassumption.

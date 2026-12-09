@@ -2,6 +2,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
 From IS4 Require Import Foundations.Syntax.
 From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
+Export (notations) Syntax.
 
 Inductive rule_name : Type :=
 | Id | BotInput | AndInput | AndOutput | OrInput
@@ -17,56 +18,56 @@ Inductive rule_name : Type :=
     independent of the chosen list presentation. *)
 Inductive raw_rule : rule_name -> tree -> list tree -> Prop :=
 | r_id : forall c Gamma ts p,
-    raw_rule Id (fill c (Node (Atom p :: Gamma) (Some (Atom p)) ts)) []
+    raw_rule Id (fill c (Node (# p :: Gamma) (Some (# p)) ts)) []
 | r_bot : forall c Gamma o ts,
-    raw_rule BotInput (fill c (Node (Bot :: Gamma) o ts)) []
+    raw_rule BotInput (fill c (Node (⊥ :: Gamma) o ts)) []
 | r_and_input : forall c Gamma o ts A B,
     raw_rule AndInput
-      (fill c (Node (And A B :: Gamma) o ts))
+      (fill c (Node ((A ∧ B) :: Gamma) o ts))
       [fill c (Node (A :: B :: Gamma) o ts)]
 | r_and_output : forall c Gamma ts A B,
     raw_rule AndOutput
-      (fill c (Node Gamma (Some (And A B)) ts))
+      (fill c (Node Gamma (Some (A ∧ B)) ts))
       [fill c (Node Gamma (Some A) ts); fill c (Node Gamma (Some B) ts)]
 | r_or_input : forall c Gamma o ts A B,
     raw_rule OrInput
-      (fill c (Node (Or A B :: Gamma) o ts))
+      (fill c (Node ((A ∨ B) :: Gamma) o ts))
       [fill c (Node (A :: Gamma) o ts); fill c (Node (B :: Gamma) o ts)]
 | r_or_output_left : forall c Gamma ts A B,
     raw_rule OrOutputLeft
-      (fill c (Node Gamma (Some (Or A B)) ts))
+      (fill c (Node Gamma (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some A) ts)]
 | r_or_output_right : forall c Gamma ts A B,
     raw_rule OrOutputRight
-      (fill c (Node Gamma (Some (Or A B)) ts))
+      (fill c (Node Gamma (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some B) ts)]
 | r_imp_output : forall c Gamma ts A B,
     raw_rule ImpOutput
-      (fill c (Node Gamma (Some (Imp A B)) ts))
+      (fill c (Node Gamma (Some (A → B)) ts))
       [fill c (Node (A :: Gamma) (Some B) ts)]
 | r_imp_input : forall c Gamma o ts A B,
     raw_rule ImpInput
-      (fill c (Node (Imp A B :: Gamma) o ts))
+      (fill c (Node ((A → B) :: Gamma) o ts))
       [fill (erase_context c)
-         (Node (Imp A B :: Gamma) (Some A) (map erase ts));
+         (Node ((A → B) :: Gamma) (Some A) (map erase ts));
        fill c (Node (B :: Gamma) o ts)]
 | r_diamond_input : forall c Gamma o ts A,
     raw_rule DiamondInput
-      (fill c (Node (Diamond A :: Gamma) o ts))
+      (fill c (Node (◊ A :: Gamma) o ts))
       [fill c (Node Gamma o (input_leaf [A] :: ts))]
 | r_box_output : forall c Gamma ts A,
     raw_rule BoxOutput
-      (fill c (Node Gamma (Some (Box A)) ts))
+      (fill c (Node Gamma (Some (□ A)) ts))
       [fill c (Node Gamma None (formula_sequent A :: ts))]
 | r_prop_diamond : forall outer path t A,
     reflexive_context path ->
     output_free (fill outer (fill path t)) ->
     raw_rule PropDiamond
-      (fill outer (put_output (Diamond A) (fill path t)))
+      (fill outer (put_output (◊ A) (fill path t)))
       [fill outer (fill path (put_output A t))]
 | r_prop_box : forall outer path t A,
     reflexive_context path ->
-    root_has (Box A) (fill path t) ->
+    root_has (□ A) (fill path t) ->
     raw_rule PropBox
       (fill outer (fill path t))
       [fill outer (fill path (add_input A t))].
@@ -146,12 +147,12 @@ Proof.
 Qed.
 
 Lemma rule_id_member : forall c Gamma ts p,
-  In (Atom p) Gamma -> full (fill c (Node Gamma (Some (Atom p)) ts)) ->
-  rule Id (fill c (Node Gamma (Some (Atom p)) ts)) [].
+  In (# p) Gamma -> full (fill c (Node Gamma (Some (# p)) ts)) ->
+  rule Id (fill c (Node Gamma (Some (# p)) ts)) [].
 Proof.
   intros c Gamma ts p Hp HC.
   eapply rule_display with
-    (C0 := fill c (Node (Atom p :: Gamma) (Some (Atom p)) ts)) (Ps0 := []).
+    (C0 := fill c (Node (# p :: Gamma) (Some (# p)) ts)) (Ps0 := []).
   - apply r_id.
   - apply display_inside, display_inputs. intro A. simpl. intuition congruence.
   - constructor.

@@ -107,7 +107,7 @@ Qed.
 
 (** All right-initial cases except a principal bottom input. That remaining
     case requires replacing a bottom output at an arbitrary other node. *)
-Theorem cut_initial_right_nonbottom : forall A h, A <> Bot -> CutAt A h 0.
+Theorem cut_initial_right_nonbottom : forall A h, A <> ⊥ -> CutAt A h 0.
 Proof.
   intros A h HA c Gamma o ts d e.
   assert (HF : full (fill c (Node Gamma o ts))).
@@ -164,15 +164,15 @@ Proof. intros A B h k l HB c Gamma o ts d e f. exact (HB h l c Gamma o ts d f). 
     subsequent calls cut on A and B and may have arbitrary heights. *)
 Theorem cut_principal_imp : forall A B h k l,
   CutAdmissible A -> CutAdmissible B ->
-  (forall i j, i + j < S h + S (Nat.max k l) -> CutAt (Imp A B) i j) ->
+  (forall i j, i + j < S h + S (Nat.max k l) -> CutAt (A → B) i j) ->
   forall c Gamma o ts,
   derivation (cut_left B c (A :: Gamma) ts) h ->
-  derivation (cut_left A c (Imp A B :: Gamma) ts) k ->
+  derivation (cut_left A c ((A → B) :: Gamma) ts) k ->
   derivation (fill c (Node (B :: Gamma) o ts)) l ->
   provable (fill c (Node Gamma o ts)).
 Proof.
   intros A B h k l HA HB HI c Gamma o ts d e f.
-  assert (dimp : derivation (cut_left (Imp A B) c Gamma ts) (S h)).
+  assert (dimp : derivation (cut_left (A → B) c Gamma ts) (S h)).
   { eapply d_unary; [|exact d]. apply rule_of_raw; [apply r_imp_output |apply cut_left_full]. }
   assert (PA : provable (cut_left A c Gamma ts)).
   { apply (HI (S h) k ltac:(lia) (erase_context c) Gamma (Some A) (map erase ts)).
@@ -212,11 +212,11 @@ Qed.
     nonempty even when [path = Hole]. *)
 Theorem cut_principal_box_prepared : forall A h k,
   CutAdmissible A ->
-  (forall i j, i + j < S h + S k -> CutAt (Box A) i j) ->
+  (forall i j, i + j < S h + S k -> CutAt (□ A) i j) ->
   forall c Gamma o before path after Delta ot ts,
-  derivation (cut_left (Box A) c Gamma
+  derivation (cut_left (□ A) c Gamma
     (before ++ fill path (Node (A :: Delta) ot ts) :: after)) (S h) ->
-  derivation (fill c (Node (Box A :: Gamma) o
+  derivation (fill c (Node ((□ A) :: Gamma) o
     (before ++ fill path (Node (A :: Delta) ot ts) :: after))) k ->
   derivation (cut_left A (compose c (Under Gamma o before path after)) Delta ts) h ->
   provable (fill c (Node Gamma o

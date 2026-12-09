@@ -129,34 +129,34 @@ Qed.
 
 (** Immediate components of a principal formula stay in a closed vocabulary. *)
 Lemma closed_and : forall Phi A B, subformula_closed Phi ->
-  In (And A B) Phi -> In A Phi /\ In B Phi.
+  In (A ∧ B) Phi -> In A Phi /\ In B Phi.
 Proof.
   intros Phi A B HC H. split; eapply HC; [exact H| |exact H|];
     unfold subformula; simpl; right; apply in_app_iff;
     [left|right]; apply subformula_refl.
 Qed.
 Lemma closed_or : forall Phi A B, subformula_closed Phi ->
-  In (Or A B) Phi -> In A Phi /\ In B Phi.
+  In (A ∨ B) Phi -> In A Phi /\ In B Phi.
 Proof.
   intros Phi A B HC H. split; eapply HC; [exact H| |exact H|];
     unfold subformula; simpl; right; apply in_app_iff;
     [left|right]; apply subformula_refl.
 Qed.
 Lemma closed_imp : forall Phi A B, subformula_closed Phi ->
-  In (Imp A B) Phi -> In A Phi /\ In B Phi.
+  In (A → B) Phi -> In A Phi /\ In B Phi.
 Proof.
   intros Phi A B HC H. split; eapply HC; [exact H| |exact H|];
     unfold subformula; simpl; right; apply in_app_iff;
     [left|right]; apply subformula_refl.
 Qed.
 Lemma closed_box : forall Phi A, subformula_closed Phi ->
-  In (Box A) Phi -> In A Phi.
+  In (□ A) Phi -> In A Phi.
 Proof.
   intros Phi A HC H. eapply HC; [exact H|].
   unfold subformula; simpl; right; apply subformula_refl.
 Qed.
 Lemma closed_diamond : forall Phi A, subformula_closed Phi ->
-  In (Diamond A) Phi -> In A Phi.
+  In (◊ A) Phi -> In A Phi.
 Proof.
   intros Phi A HC H. eapply HC; [exact H|].
   unfold subformula; simpl; right; apply subformula_refl.

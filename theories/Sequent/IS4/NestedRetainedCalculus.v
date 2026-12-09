@@ -8,50 +8,50 @@ Import ListNotations.
     Membership tests express the set-valued interpretation of inputs. *)
 Inductive retained_raw_rule : rule_name -> tree -> list tree -> Prop :=
 | rr_id : forall c Gamma ts p,
-    In (Atom p) Gamma ->
-    retained_raw_rule Id (fill c (Node Gamma (Some (Atom p)) ts)) []
+    In (# p) Gamma ->
+    retained_raw_rule Id (fill c (Node Gamma (Some (# p)) ts)) []
 | rr_bot : forall c Gamma o ts,
-    In Bot Gamma ->
+    In ⊥ Gamma ->
     retained_raw_rule BotInput (fill c (Node Gamma o ts)) []
 | rr_and_input : forall c Gamma o ts A B,
-    In (And A B) Gamma ->
+    In (A ∧ B) Gamma ->
     retained_raw_rule AndInput (fill c (Node Gamma o ts))
       [fill c (Node (A :: B :: Gamma) o ts)]
 | rr_and_output : forall c Gamma ts A B,
-    retained_raw_rule AndOutput (fill c (Node Gamma (Some (And A B)) ts))
+    retained_raw_rule AndOutput (fill c (Node Gamma (Some (A ∧ B)) ts))
       [fill c (Node Gamma (Some A) ts); fill c (Node Gamma (Some B) ts)]
 | rr_or_input : forall c Gamma o ts A B,
-    In (Or A B) Gamma ->
+    In (A ∨ B) Gamma ->
     retained_raw_rule OrInput (fill c (Node Gamma o ts))
       [fill c (Node (A :: Gamma) o ts); fill c (Node (B :: Gamma) o ts)]
 | rr_or_output_left : forall c Gamma ts A B,
-    retained_raw_rule OrOutputLeft (fill c (Node Gamma (Some (Or A B)) ts))
+    retained_raw_rule OrOutputLeft (fill c (Node Gamma (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some A) ts)]
 | rr_or_output_right : forall c Gamma ts A B,
-    retained_raw_rule OrOutputRight (fill c (Node Gamma (Some (Or A B)) ts))
+    retained_raw_rule OrOutputRight (fill c (Node Gamma (Some (A ∨ B)) ts))
       [fill c (Node Gamma (Some B) ts)]
 | rr_imp_output : forall c Gamma ts A B,
-    retained_raw_rule ImpOutput (fill c (Node Gamma (Some (Imp A B)) ts))
+    retained_raw_rule ImpOutput (fill c (Node Gamma (Some (A → B)) ts))
       [fill c (Node (A :: Gamma) (Some B) ts)]
 | rr_imp_input : forall c Gamma o ts A B,
-    In (Imp A B) Gamma ->
+    In (A → B) Gamma ->
     retained_raw_rule ImpInput (fill c (Node Gamma o ts))
       [fill (erase_context c) (Node Gamma (Some A) (map erase ts));
        fill c (Node (B :: Gamma) o ts)]
 | rr_diamond_input : forall c Gamma o ts A,
-    In (Diamond A) Gamma ->
+    In (◊ A) Gamma ->
     retained_raw_rule DiamondInput (fill c (Node Gamma o ts))
       [fill c (Node Gamma o (input_leaf [A] :: ts))]
 | rr_box_output : forall c Gamma ts A,
-    retained_raw_rule BoxOutput (fill c (Node Gamma (Some (Box A)) ts))
+    retained_raw_rule BoxOutput (fill c (Node Gamma (Some (□ A)) ts))
       [fill c (Node Gamma None (formula_sequent A :: ts))]
 | rr_prop_diamond : forall outer path t A,
     reflexive_context path -> output_free (fill outer (fill path t)) ->
     retained_raw_rule PropDiamond
-      (fill outer (put_output (Diamond A) (fill path t)))
+      (fill outer (put_output (◊ A) (fill path t)))
       [fill outer (fill path (put_output A t))]
 | rr_prop_box : forall outer path t A,
-    reflexive_context path -> root_has (Box A) (fill path t) ->
+    reflexive_context path -> root_has (□ A) (fill path t) ->
     retained_raw_rule PropBox (fill outer (fill path t))
       [fill outer (fill path (add_input A t))].
 
@@ -60,7 +60,7 @@ Lemma retained_raw_original : forall r C Ps,
 Proof.
   intros r C Ps H HF. destruct H.
   - now apply rule_id_member.
-  - apply rule_change_conclusion with (C := fill c (Node (Bot :: Gamma) o ts)).
+  - apply rule_change_conclusion with (C := fill c (Node (⊥ :: Gamma) o ts)).
     + apply rule_of_raw; [apply r_bot |].
       eapply full_replace; [|exact HF]. reflexivity.
     + now apply display_input_member.
@@ -216,7 +216,7 @@ Proof.
       as [d [v [-> [Hod Hv]]]].
     assert (Hfree : output_free (fill path t)).
     { unfold output_free in *. rewrite outputs_fill in H0. lia. }
-    destruct (extension_unput _ _ (Diamond A) Hfree Hv)
+    destruct (extension_unput _ _ (◊ A) Hfree Hv)
       as [u [-> Hu]].
     destruct (extension_focus path t u Hu)
       as [e [w [-> [Hpe Htw]]]].

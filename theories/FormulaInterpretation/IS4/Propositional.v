@@ -22,12 +22,12 @@ Ltac c_add_fact A p :=
 
 Ltac c_saturate :=
   repeat first
-  [ match goal with H : consequence ?G (And ?A ?B) |- _ =>
+  [ match goal with H : consequence ?G (?A ∧ ?B) |- _ =>
       c_add_fact A ltac:(exact (c_and_left G A B H));
       c_add_fact B ltac:(exact (c_and_right G A B H)); clear H
     end
   | match goal with
-    | H : consequence ?G (Imp ?A ?B), K : consequence ?G ?A |- _ =>
+    | H : consequence ?G (?A → ?B), K : consequence ?G ?A |- _ =>
       first [match goal with L : consequence G B |- _ => fail 2 end |
         let L := fresh "fact" in
         pose proof (c_mp G A B H K) as L]
@@ -44,26 +44,26 @@ Ltac c_introduce :=
 Ltac c_search n :=
   c_saturate;
   first [assumption | apply c_top | apply c_assume; intuition congruence |
-    match goal with H : consequence ?G Bot |- consequence ?G ?A =>
+    match goal with H : consequence ?G ⊥ |- consequence ?G ?A =>
       exact (c_ex_falso G A H)
     end |
     lazymatch n with S ?k =>
       first [
-        match goal with |- consequence _ (And _ _) =>
+        match goal with |- consequence _ (_ ∧ _) =>
           apply c_and_intro; c_search k
         end |
-        match goal with |- consequence _ (Imp _ _) =>
+        match goal with |- consequence _ (_ → _) =>
           c_introduce; c_search k
         end |
-        match goal with H : consequence ?G (Or ?A ?B) |- consequence ?G ?C =>
+        match goal with H : consequence ?G (?A ∨ ?B) |- consequence ?G ?C =>
           eapply (c_or_elim G A B C H); clear H; c_lift_facts;
           [c_add_fact A ltac:(apply c_assume; now right)|
            c_add_fact B ltac:(apply c_assume; now right)]; c_search k
         end |
-        match goal with |- consequence _ (Or _ _) =>
+        match goal with |- consequence _ (_ ∨ _) =>
           first [apply c_or_left; c_search k|apply c_or_right; c_search k]
         end |
-        match goal with H : consequence ?G (Imp ?A ?B) |- consequence ?G ?C =>
+        match goal with H : consequence ?G (?A → ?B) |- consequence ?G ?C =>
           let K := fresh "antecedent" in
           assert (K : consequence G A) by (clear H; c_search k);
           let L := fresh "fact" in pose proof (c_mp G A B H K) as L;
@@ -80,9 +80,9 @@ Ltac hpropositional :=
   end; c_search 12.
 
 Lemma himpl_uncurry : forall A B C,
-  himpl (Imp A (Imp B C)) (Imp (And A B) C).
+  himpl (A → B → C) (A ∧ B → C).
 Proof. intros. hpropositional. Qed.
 
 Lemma hequiv_and_or_distribute : forall A B C,
-  hequiv (And A (Or B C)) (Or (And A B) (And A C)).
+  hequiv (A ∧ (B ∨ C)) (A ∧ B ∨ A ∧ C).
 Proof. intros. split; hpropositional. Qed.

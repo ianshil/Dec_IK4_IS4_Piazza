@@ -5,11 +5,11 @@ Import ListNotations.
 
 (** Box guards are propagated using 4 before the endpoint input is inserted.
     All implications used by modal lifting are discharged Hilbert theorems. *)
-Definition guarded_implication G A B := himpl G (Imp A B).
+Definition guarded_implication G A B := himpl G (A → B).
 
 Lemma guarded_and_left : forall G A B C,
   guarded_implication G A B ->
-  guarded_implication G (And C A) (And C B).
+  guarded_implication G (C ∧ A) (C ∧ B).
 Proof.
   intros G A B C H. unfold guarded_implication in *.
   eapply himpl_trans; [exact H|]. hpropositional.
@@ -17,7 +17,7 @@ Qed.
 
 Lemma guarded_and_right : forall G A B C,
   guarded_implication G A B ->
-  guarded_implication G (And A C) (And B C).
+  guarded_implication G (A ∧ C) (B ∧ C).
 Proof.
   intros G A B C H. unfold guarded_implication in *.
   eapply himpl_trans; [exact H|]. hpropositional.
@@ -35,7 +35,7 @@ Qed.
 
 Lemma guarded_imp : forall G E0 E1 Q0 Q1,
   guarded_implication G E0 E1 -> guarded_implication G Q1 Q0 ->
-  guarded_implication G (Imp E1 Q1) (Imp E0 Q0).
+  guarded_implication G (E1 → Q1) (E0 → Q0).
 Proof.
   intros G E0 E1 Q0 Q1 HE HQ. unfold guarded_implication in *.
   eapply himpl_trans; [apply himpl_and_intro; [exact HE|exact HQ]|].
@@ -44,7 +44,7 @@ Qed.
 
 Lemma guarded_box : forall G A B,
   guarded_implication G A B ->
-  guarded_implication (Box G) (Box A) (Box B).
+  guarded_implication (□ G) (□ A) (□ B).
 Proof.
   intros G A B H. unfold guarded_implication in *.
   eapply himpl_trans; [apply himpl_box; exact H|].
@@ -53,7 +53,7 @@ Qed.
 
 Lemma guarded_diamond : forall G A B,
   guarded_implication G A B ->
-  guarded_implication (Box G) (Diamond A) (Diamond B).
+  guarded_implication (□ G) (◊ A) (◊ B).
 Proof.
   intros G A B H. unfold guarded_implication in *.
   eapply himpl_trans; [apply himpl_box; exact H|].
@@ -61,15 +61,15 @@ Proof.
 Qed.
 
 Definition propagation_guard (c : context) (A : formula) : formula :=
-  match c with Hole => And A (Box A) | _ => Box A end.
+  match c with Hole => A ∧ □ A | _ => □ A end.
 
 Lemma box_propagation_guard : forall c A,
-  himpl (Box A) (Box (propagation_guard c A)).
+  himpl (□ A) (□ (propagation_guard c A)).
 Proof.
   intros [|Gamma o before c after] A; simpl.
   - eapply himpl_trans; [apply himpl_and_intro;
       [apply himpl_refl|apply himpl_box_four]|].
-    apply (proj2 (hequiv_box_and A (Box A))).
+    apply (proj2 (hequiv_box_and A (□ A))).
   - apply himpl_box_four.
 Qed.
 
@@ -83,7 +83,7 @@ Proof.
   - destruct t as [Delta p ts]. split; unfold guarded_implication; simpl;
       hpropositional.
   - destruct (IH t A) as [HE HF].
-    assert (HE' : guarded_implication (Box A)
+    assert (HE' : guarded_implication (□ A)
       (input_reading (fill (Under Gamma o before c after) t))
       (input_reading (fill (Under Gamma o before c after) (add_input A t)))).
     { simpl. rewrite !map_app. simpl.
@@ -109,7 +109,7 @@ Proof.
 Qed.
 
 Lemma box_propagation_reading : forall path t A,
-  reflexive_context path -> root_has (Box A) (fill path t) ->
+  reflexive_context path -> root_has (□ A) (fill path t) ->
   himpl (input_reading (fill path t))
         (input_reading (fill path (add_input A t))) /\
   himpl (formula_reading (fill path (add_input A t)))
@@ -120,7 +120,7 @@ Proof.
   assert (HG : himpl (input_reading (fill path t)) (propagation_guard path A)).
   { destruct path; cbn [propagation_guard fill] in *.
     - apply himpl_and_intro.
-      + eapply himpl_trans; [exact (root_input_reading (Box A) t HR)|apply h_axiom, ax_box_t].
+      + eapply himpl_trans; [exact (root_input_reading (□ A) t HR)|apply h_axiom, ax_box_t].
       + now apply root_input_reading.
     - now apply root_input_reading. }
   unfold guarded_implication in *.
@@ -132,15 +132,15 @@ Proof.
     apply himpl_intro. cbn [formula_reading].
     c_introduce.
     c_add_fact (propagation_guard path A) ltac:(eapply himpl_use; [exact HG|c_search 4]).
-    c_add_fact (Imp (formula_reading (fill path (add_input A t)))
-      (formula_reading (Node Gamma o ts))) ltac:(eapply himpl_use; [exact HF|c_search 4]).
+    c_add_fact (formula_reading (fill path (add_input A t)) →
+      formula_reading (Node Gamma o ts)) ltac:(eapply himpl_use; [exact HF|c_search 4]).
     eapply c_mp with (A := input_reading (Node Gamma o ts)).
     + eapply c_mp; [exact fact1|apply c_assume; now left].
     + exact fact.
 Qed.
 
 Theorem formula_reading_prop_box : forall outer path t A,
-  reflexive_context path -> root_has (Box A) (fill path t) ->
+  reflexive_context path -> root_has (□ A) (fill path t) ->
   himpl (formula_reading (fill outer (fill path (add_input A t))))
         (formula_reading (fill outer (fill path t))).
 Proof.
@@ -150,7 +150,7 @@ Proof.
 Qed.
 
 Theorem prop_box_formula_sound : forall outer path t A,
-  reflexive_context path -> root_has (Box A) (fill path t) ->
+  reflexive_context path -> root_has (□ A) (fill path t) ->
   hilbert (formula_reading (fill outer (fill path (add_input A t)))) ->
   hilbert (formula_reading (fill outer (fill path t))).
 Proof.

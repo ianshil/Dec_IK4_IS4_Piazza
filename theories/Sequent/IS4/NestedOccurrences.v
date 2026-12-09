@@ -67,7 +67,7 @@ Proof.
     exists (Under Gamma o before c after), Delta, o', us. simpl. now rewrite <- E.
 Qed.
 
-Definition has_bottom := some_node (fun Gamma _ => In Bot Gamma).
+Definition has_bottom := some_node (fun Gamma _ => In ⊥ Gamma).
 Definition has_identity := some_node
   (fun Gamma o => match o with None => False | Some A => In A Gamma end).
 
@@ -95,8 +95,8 @@ Lemma has_bottom_erase : forall t, has_bottom (erase t) <-> has_bottom t.
 Proof.
   induction t as [Gamma o ts IH]. unfold has_bottom in *.
   cbn [erase]. rewrite !some_node_node.
-  assert (E : Exists (some_node (fun Gamma _ => In Bot Gamma)) (map erase ts) <->
-    Exists (some_node (fun Gamma _ => In Bot Gamma)) ts).
+  assert (E : Exists (some_node (fun Gamma _ => In ⊥ Gamma)) (map erase ts) <->
+    Exists (some_node (fun Gamma _ => In ⊥ Gamma)) ts).
   { induction ts; simpl; [split; intro H; inversion H |]. inversion IH; subst.
     rewrite !Exists_cons. tauto. }
   rewrite E. reflexivity.

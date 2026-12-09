@@ -1,6 +1,7 @@
 From Stdlib Require Import Bool.Bool.
 From IS4 Require Import Foundations.Syntax Axiomatic.Axiomatic
   Completeness.SyntacticEquivalence Decidability.SaturationDecision.
+Export (notations) Syntax.
 
 (** The decision problem is theoremhood in the axiomatic system IS4.
     The executable procedure is the nested-calculus saturation procedure;

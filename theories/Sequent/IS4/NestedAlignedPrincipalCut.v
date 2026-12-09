@@ -62,18 +62,18 @@ Proof.
 Qed.
 
 Theorem aligned_principal_and : forall B D lc rc cc Gamma Delta Xi p ls rs cs h hb hd k,
-  cut_alignment_context (And B D) lc rc cc ->
-  aligned_inputs (And B D) (Some (And B D)) Gamma Delta Xi ->
-  cut_alignment_list (And B D) ls rs cs ->
-  SmallerFormulaCuts (And B D) -> AlignedCutBelow (And B D) (h + S k) ->
-  provable_height h (fill lc (Node Gamma (Some (And B D)) ls)) ->
-  provable_height hb (output_replace B (fill lc (Node Gamma (Some (And B D)) ls))) ->
-  provable_height hd (output_replace D (fill lc (Node Gamma (Some (And B D)) ls))) ->
+  cut_alignment_context (B ∧ D) lc rc cc ->
+  aligned_inputs (B ∧ D) (Some (B ∧ D)) Gamma Delta Xi ->
+  cut_alignment_list (B ∧ D) ls rs cs ->
+  SmallerFormulaCuts (B ∧ D) -> AlignedCutBelow (B ∧ D) (h + S k) ->
+  provable_height h (fill lc (Node Gamma (Some (B ∧ D)) ls)) ->
+  provable_height hb (output_replace B (fill lc (Node Gamma (Some (B ∧ D)) ls))) ->
+  provable_height hd (output_replace D (fill lc (Node Gamma (Some (B ∧ D)) ls))) ->
   provable_height k (fill rc (Node (B :: D :: Delta) p rs)) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B D lc rc cc Gamma Delta Xi p ls rs cs h hb hd k Hctx Hi Hchildren HS IH HL HB HD HR.
-  destruct (aligned_principal_focus_displays (And B D) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (B ∧ D) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren (provable_height_full _ _ HL)) as [HDleft HDright].
   eapply (cut_retained_principal_and B D h hb hd k).
   - apply HS. simpl. lia.
@@ -86,17 +86,17 @@ Proof.
 Qed.
 
 Theorem aligned_principal_or_left : forall B D lc rc cc Gamma Delta Xi p ls rs cs h hb k j,
-  cut_alignment_context (Or B D) lc rc cc ->
-  aligned_inputs (Or B D) (Some (Or B D)) Gamma Delta Xi ->
-  cut_alignment_list (Or B D) ls rs cs ->
-  SmallerFormulaCuts (Or B D) -> AlignedCutBelow (Or B D) (h + S (Nat.max k j)) ->
-  provable_height h (fill lc (Node Gamma (Some (Or B D)) ls)) ->
-  provable_height hb (output_replace B (fill lc (Node Gamma (Some (Or B D)) ls))) ->
+  cut_alignment_context (B ∨ D) lc rc cc ->
+  aligned_inputs (B ∨ D) (Some (B ∨ D)) Gamma Delta Xi ->
+  cut_alignment_list (B ∨ D) ls rs cs ->
+  SmallerFormulaCuts (B ∨ D) -> AlignedCutBelow (B ∨ D) (h + S (Nat.max k j)) ->
+  provable_height h (fill lc (Node Gamma (Some (B ∨ D)) ls)) ->
+  provable_height hb (output_replace B (fill lc (Node Gamma (Some (B ∨ D)) ls))) ->
   provable_height k (fill rc (Node (B :: Delta) p rs)) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B D lc rc cc Gamma Delta Xi p ls rs cs h hb k j Hctx Hi Hchildren HS IH HL HB HR.
-  destruct (aligned_principal_focus_displays (Or B D) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (B ∨ D) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren (provable_height_full _ _ HL)) as [HDleft HDright].
   eapply (cut_retained_principal_or_left B D h hb k).
   - apply HS. simpl. lia.
@@ -107,17 +107,17 @@ Proof.
 Qed.
 
 Theorem aligned_principal_or_right : forall B D lc rc cc Gamma Delta Xi p ls rs cs h hd k j,
-  cut_alignment_context (Or B D) lc rc cc ->
-  aligned_inputs (Or B D) (Some (Or B D)) Gamma Delta Xi ->
-  cut_alignment_list (Or B D) ls rs cs ->
-  SmallerFormulaCuts (Or B D) -> AlignedCutBelow (Or B D) (h + S (Nat.max k j)) ->
-  provable_height h (fill lc (Node Gamma (Some (Or B D)) ls)) ->
-  provable_height hd (output_replace D (fill lc (Node Gamma (Some (Or B D)) ls))) ->
+  cut_alignment_context (B ∨ D) lc rc cc ->
+  aligned_inputs (B ∨ D) (Some (B ∨ D)) Gamma Delta Xi ->
+  cut_alignment_list (B ∨ D) ls rs cs ->
+  SmallerFormulaCuts (B ∨ D) -> AlignedCutBelow (B ∨ D) (h + S (Nat.max k j)) ->
+  provable_height h (fill lc (Node Gamma (Some (B ∨ D)) ls)) ->
+  provable_height hd (output_replace D (fill lc (Node Gamma (Some (B ∨ D)) ls))) ->
   provable_height j (fill rc (Node (D :: Delta) p rs)) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B D lc rc cc Gamma Delta Xi p ls rs cs h hd k j Hctx Hi Hchildren HS IH HL HD HR.
-  destruct (aligned_principal_focus_displays (Or B D) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (B ∨ D) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren (provable_height_full _ _ HL)) as [HDleft HDright].
   eapply (cut_retained_principal_or_right B D h hd j).
   - apply HS. simpl. lia.
@@ -128,18 +128,18 @@ Proof.
 Qed.
 
 Theorem aligned_principal_imp : forall B D lc rc cc Gamma Delta Xi p ls rs cs h hbd k j,
-  cut_alignment_context (Imp B D) lc rc cc ->
-  aligned_inputs (Imp B D) (Some (Imp B D)) Gamma Delta Xi ->
-  cut_alignment_list (Imp B D) ls rs cs ->
-  SmallerFormulaCuts (Imp B D) -> AlignedCutBelow (Imp B D) (h + S (Nat.max k j)) ->
-  provable_height h (fill lc (Node Gamma (Some (Imp B D)) ls)) ->
-  provable_height hbd (output_imp B D (fill lc (Node Gamma (Some (Imp B D)) ls))) ->
+  cut_alignment_context (B → D) lc rc cc ->
+  aligned_inputs (B → D) (Some (B → D)) Gamma Delta Xi ->
+  cut_alignment_list (B → D) ls rs cs ->
+  SmallerFormulaCuts (B → D) -> AlignedCutBelow (B → D) (h + S (Nat.max k j)) ->
+  provable_height h (fill lc (Node Gamma (Some (B → D)) ls)) ->
+  provable_height hbd (output_imp B D (fill lc (Node Gamma (Some (B → D)) ls))) ->
   provable_height k (cut_left B rc Delta rs) ->
   provable_height j (fill rc (Node (D :: Delta) p rs)) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B D lc rc cc Gamma Delta Xi p ls rs cs h hbd k j Hctx Hi Hchildren HS IH HL HBD HR HD.
-  destruct (aligned_principal_focus_displays (Imp B D) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (B → D) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren (provable_height_full _ _ HL)) as [HDleft HDright].
   eapply (cut_retained_principal_imp B D h hbd k j).
   - apply HS. simpl. lia.
@@ -148,7 +148,7 @@ Proof.
   - exact (provable_height_display h _ _ HDleft HL).
   - exact (aligned_principal_left_view_imp _ _ _ _ _ _ _ _ HDleft HBD).
   - eapply provable_height_display; [|exact HR].
-    exact (aligned_principal_erased_right_display (Imp B D) lc rc cc Gamma Delta Xi ls rs cs B
+    exact (aligned_principal_erased_right_display (B → D) lc rc cc Gamma Delta Xi ls rs cs B
       Hctx Hi Hchildren (provable_height_full _ _ HL)).
   - exact (provable_height_display j _ _ (HDright [D] p) HD).
 Qed.

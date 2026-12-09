@@ -7,21 +7,21 @@ Import ListNotations.
     ignored here, so erasing outputs preserves this formula. *)
 Fixpoint input_reading (t : tree) : formula :=
   match t with Node Gamma _ ts =>
-    And (conj Gamma)
-        (conj (map (fun s => Diamond (input_reading s)) ts))
+    conj Gamma ∧
+        conj (map (fun s => ◊ (input_reading s)) ts)
   end.
 
 Definition output_formula (o : option formula) : formula :=
-  match o with None => Top | Some A => A end.
+  match o with None => ⊤ | Some A => A end.
 
 (** A uniform reading, defined even for trees with no output.  In a full
     sequent exactly one output clause is nontrivial.  Keeping the other
     clauses makes the definition independent of a choice of output path. *)
 Fixpoint formula_reading (t : tree) : formula :=
   match t with Node Gamma o ts =>
-    Imp (input_reading (Node Gamma o ts))
-        (And (output_formula o)
-             (conj (map (fun s => Box (formula_reading s)) ts)))
+    input_reading (Node Gamma o ts) →
+        output_formula o ∧
+             conj (map (fun s => □ (formula_reading s)) ts)
   end.
 
 Lemma input_reading_erase : forall t,

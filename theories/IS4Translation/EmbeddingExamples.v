@@ -7,7 +7,7 @@ From IS4Translation Require Import Axiomatic Translation
     specification, rather than running the exhaustive saturation procedure. *)
 Example translation_nested_modal_implication :
   reflexive_translation
-    (□ ◊ # 0 → ◊ □ # 1) =
+    (□ ◊ # 0 → ◊ (□ # 1)) =
   (
     (# 0 ∨ ◊ # 0) ∧
       □ (# 0 ∨ ◊ # 0) →
@@ -33,7 +33,7 @@ Proof. intro A. apply is4_hilbertb_spec, ik4_is4, h_axiom, ax_diamond_four. Qed.
 
 Example is4_decision_accepts_mixed_fischer_servi :
   is4_hilbertb
-    ((◊ □ # 0 → □ ◊ # 1) →
+    ((◊ (□ # 0) → □ ◊ # 1) →
       □ (□ # 0 → ◊ # 1)) = true.
 Proof. apply is4_hilbertb_spec, ik4_is4, h_axiom, ax_fischer_servi. Qed.
 

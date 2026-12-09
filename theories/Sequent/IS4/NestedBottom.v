@@ -98,28 +98,28 @@ Proof.
 Qed.
 
 Definition bottom_only t :=
-  ~ some_node (fun _ o => exists A, o = Some A /\ A <> Bot) t.
+  ~ some_node (fun _ o => exists A, o = Some A /\ A <> ⊥) t.
 
 Lemma bottom_only_display : forall s t,
   display s t -> (bottom_only s <-> bottom_only t).
 Proof.
-  intros s t H. unfold bottom_only. rewrite (some_node_display (fun _ o => exists A, o = Some A /\ A <> Bot)
+  intros s t H. unfold bottom_only. rewrite (some_node_display (fun _ o => exists A, o = Some A /\ A <> ⊥)
     ltac:(intros; reflexivity) s t H). reflexivity.
 Qed.
 
 Lemma bottom_only_fill : forall c t,
   bottom_only (fill c t) <->
-  ~ some_context (fun _ o => exists A, o = Some A /\ A <> Bot) c /\ bottom_only t.
+  ~ some_context (fun _ o => exists A, o = Some A /\ A <> ⊥) c /\ bottom_only t.
 Proof. intros. unfold bottom_only. rewrite some_node_fill. tauto. Qed.
 
 Lemma bottom_only_node : forall Gamma o ts,
   bottom_only (Node Gamma o ts) <->
-  (forall A, o = Some A -> A = Bot) /\ Forall bottom_only ts.
+  (forall A, o = Some A -> A = ⊥) /\ Forall bottom_only ts.
 Proof.
   intros. unfold bottom_only. rewrite some_node_node.
   rewrite Forall_forall, Exists_exists. split.
   - intros H. split.
-    + intros A E. destruct (formula_eq_dec A Bot); auto. exfalso. apply H.
+    + intros A E. destruct (formula_eq_dec A ⊥); auto. exfalso. apply H.
       left. exists A. auto.
     + intros t Ht Hbad. apply H. right. exists t. auto.
   - intros [Ho Hts] [Hbad |[t [Ht Hbad]]].
@@ -140,7 +140,7 @@ Proof.
 Qed.
 
 Lemma bottom_only_output : forall c Gamma ts A,
-  bottom_only (fill c (Node Gamma (Some A) ts)) -> A = Bot.
+  bottom_only (fill c (Node Gamma (Some A) ts)) -> A = ⊥.
 Proof.
   intros c Gamma ts A H. apply bottom_only_fill in H. destruct H as [_ H].
   apply bottom_only_node in H. now apply (proj1 H).
@@ -180,14 +180,14 @@ Lemma raw_bottom_replacement : forall r C Ps,
   bottom_only C -> forall D, erase C = erase D -> full D -> provable D.
 Proof.
   intros r C Ps Hr HP HB D HE HF. destruct Hr.
-  - pose proof (bottom_only_output c (Atom p :: Gamma) ts (Atom p) HB).
+  - pose proof (bottom_only_output c (# p :: Gamma) ts (# p) HB).
     discriminate.
-  - destruct (erase_fill_decompose c (Node (Bot :: Gamma) o ts) D HE)
+  - destruct (erase_fill_decompose c (Node (⊥ :: Gamma) o ts) D HE)
       as [c' [[Delta p us] [ED [Ec Et]]]].
     cbn [erase] in Et. injection Et as EG Ets. subst Delta D.
     eapply provable_initial; [apply r_bot |exact HF].
   - inversion HP as [|P Ps' [P0 PI] Htail]; subst.
-    destruct (erase_fill_decompose c (Node (And A B :: Gamma) o ts) D HE)
+    destruct (erase_fill_decompose c (Node ((A ∧ B) :: Gamma) o ts) D HE)
       as [c' [[Delta p us] [ED [Ec Et]]]].
     cbn [erase] in Et. injection Et as EG Ets. subst Delta D.
     eapply provable_unary; [apply r_and_input |exact HF |].
@@ -195,10 +195,10 @@ Proof.
     + eapply bottom_only_change_inputs. exact HB.
     + rewrite !erase_fill. cbn [erase map]. now rewrite Ec, Ets.
     + eapply full_replace; [|exact HF]. reflexivity.
-  - pose proof (bottom_only_output c Gamma ts (And A B) HB). discriminate.
+  - pose proof (bottom_only_output c Gamma ts (A ∧ B) HB). discriminate.
   - inversion HP as [|P Ps' [P0 PI] Htail]; subst.
     inversion Htail as [|Q Ps'' [Q0 QI] Hnil]; subst.
-    destruct (erase_fill_decompose c (Node (Or A B :: Gamma) o ts) D HE)
+    destruct (erase_fill_decompose c (Node ((A ∨ B) :: Gamma) o ts) D HE)
       as [c' [[Delta p us] [ED [Ec Et]]]].
     cbn [erase] in Et. injection Et as EG Ets. subst Delta D.
     eapply provable_binary; [apply r_or_input |exact HF | |].
@@ -210,12 +210,12 @@ Proof.
       * eapply bottom_only_change_inputs. exact HB.
       * rewrite !erase_fill. cbn [erase map]. now rewrite Ec, Ets.
       * eapply full_replace; [|exact HF]. reflexivity.
-  - pose proof (bottom_only_output c Gamma ts (Or A B) HB). discriminate.
-  - pose proof (bottom_only_output c Gamma ts (Or A B) HB). discriminate.
-  - pose proof (bottom_only_output c Gamma ts (Imp A B) HB). discriminate.
+  - pose proof (bottom_only_output c Gamma ts (A ∨ B) HB). discriminate.
+  - pose proof (bottom_only_output c Gamma ts (A ∨ B) HB). discriminate.
+  - pose proof (bottom_only_output c Gamma ts (A → B) HB). discriminate.
   - inversion HP as [|P Ps' [P0 PI] Htail]; subst.
     inversion Htail as [|Q Ps'' [Q0 QI] Hnil]; subst.
-    destruct (erase_fill_decompose c (Node (Imp A B :: Gamma) o ts) D HE)
+    destruct (erase_fill_decompose c (Node ((A → B) :: Gamma) o ts) D HE)
       as [c' [[Delta p us] [ED [Ec Et]]]].
     cbn [erase] in Et. injection Et as EG Ets. subst Delta D.
     eapply provable_binary; [apply r_imp_input |exact HF | |].
@@ -225,7 +225,7 @@ Proof.
       * rewrite !erase_fill. cbn [erase map]. now rewrite Ec, Ets.
       * eapply full_replace; [|exact HF]. reflexivity.
   - inversion HP as [|P Ps' [P0 PI] Htail]; subst.
-    destruct (erase_fill_decompose c (Node (Diamond A :: Gamma) o ts) D HE)
+    destruct (erase_fill_decompose c (Node ((◊ A) :: Gamma) o ts) D HE)
       as [c' [[Delta p us] [ED [Ec Et]]]].
     cbn [erase] in Et. injection Et as EG Ets. subst Delta D.
     eapply provable_unary; [apply r_diamond_input |exact HF |].
@@ -235,10 +235,10 @@ Proof.
       constructor; [unfold input_leaf; rewrite bottom_only_node; split; [discriminate |constructor] |exact Hts].
     + rewrite !erase_fill. cbn [erase map]. now rewrite Ec, Ets.
     + eapply full_replace; [|exact HF]. reflexivity.
-  - pose proof (bottom_only_output c Gamma ts (Box A) HB). discriminate.
+  - pose proof (bottom_only_output c Gamma ts (□ A) HB). discriminate.
   - destruct (fill path t) as [Gamma o ts] eqn:E.
     cbn [put_output] in HB.
-    pose proof (bottom_only_output outer Gamma ts (Diamond A) HB). discriminate.
+    pose proof (bottom_only_output outer Gamma ts (◊ A) HB). discriminate.
   - inversion HP as [|P Ps' [P0 PI] Htail]; subst.
     destruct (erase_fill_decompose outer (fill path t) D HE)
       as [outer' [u [ED [Eouter Eu]]]].
@@ -307,7 +307,7 @@ Proof.
 Qed.
 
 Lemma bottom_only_cut_left : forall c Gamma ts,
-  bottom_only (cut_left Bot c Gamma ts).
+  bottom_only (cut_left ⊥ c Gamma ts).
 Proof.
   intros c Gamma ts. unfold cut_left. rewrite bottom_only_fill. split.
   - pose proof (bottom_only_erase (fill c (input_leaf []))) as H.
@@ -318,7 +318,7 @@ Proof.
 Qed.
 
 Theorem bottom_output_replacement : forall c Gamma o ts h,
-  derivation (cut_left Bot c Gamma ts) h ->
+  derivation (cut_left ⊥ c Gamma ts) h ->
   full (fill c (Node Gamma o ts)) -> provable (fill c (Node Gamma o ts)).
 Proof.
   intros c Gamma o ts h d HF.
@@ -326,7 +326,7 @@ Proof.
   apply cut_left_erased.
 Qed.
 
-Theorem cut_bottom_admissible : CutAdmissible Bot.
+Theorem cut_bottom_admissible : CutAdmissible ⊥.
 Proof.
   intros h k c Gamma o ts d e. eapply bottom_output_replacement; [exact d |].
   eapply cut_conclusion_full, derivation_full. exact e.
@@ -334,7 +334,7 @@ Qed.
 
 Theorem cut_initial_right : forall A h, CutAt A h 0.
 Proof.
-  intros A h. destruct (formula_eq_dec A Bot) as [E |H].
+  intros A h. destruct (formula_eq_dec A ⊥) as [E |H].
   - subst A. apply cut_bottom_admissible.
   - now apply cut_initial_right_nonbottom.
 Qed.

@@ -2,6 +2,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
 From IK4 Require Import Foundations.Syntax.
 From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
+Export (notations) Syntax.
 
 Inductive rule_name : Type :=
 | Id | BotInput | AndInput | AndOutput | OrInput

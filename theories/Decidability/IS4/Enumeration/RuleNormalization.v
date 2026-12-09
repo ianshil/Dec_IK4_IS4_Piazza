@@ -130,80 +130,80 @@ Section NormalizedRawRule.
       tree -> list tree -> Prop :=
   | nr_id : forall c Gamma ts p,
       normalized_raw_rule Id
-        (fill c (Node (Atom p :: Gamma) (Some (Atom p)) ts)) []
-        (fill (nc c) (Node (Atom p :: ng Gamma) (Some (Atom p)) (map nt ts))) []
+        (fill c (Node (# p :: Gamma) (Some (# p)) ts)) []
+        (fill (nc c) (Node (# p :: ng Gamma) (Some (# p)) (map nt ts))) []
   | nr_bot : forall c Gamma o ts,
       normalized_raw_rule BotInput
-        (fill c (Node (Bot :: Gamma) o ts)) []
-        (fill (nc c) (Node (Bot :: ng Gamma) o (map nt ts))) []
+        (fill c (Node (⊥ :: Gamma) o ts)) []
+        (fill (nc c) (Node (⊥ :: ng Gamma) o (map nt ts))) []
   | nr_and_input : forall c Gamma o ts A B,
       normalized_raw_rule AndInput
-        (fill c (Node (And A B :: Gamma) o ts))
+        (fill c (Node ((A ∧ B) :: Gamma) o ts))
         [fill c (Node (A :: B :: Gamma) o ts)]
-        (fill (nc c) (Node (And A B :: ng Gamma) o (map nt ts)))
+        (fill (nc c) (Node ((A ∧ B) :: ng Gamma) o (map nt ts)))
         [fill (nc c) (Node (A :: B :: ng Gamma) o (map nt ts))]
   | nr_and_output : forall c Gamma ts A B,
       normalized_raw_rule AndOutput
-        (fill c (Node Gamma (Some (And A B)) ts))
+        (fill c (Node Gamma (Some (A ∧ B)) ts))
         [fill c (Node Gamma (Some A) ts); fill c (Node Gamma (Some B) ts)]
-        (fill (nc c) (Node (ng Gamma) (Some (And A B)) (map nt ts)))
+        (fill (nc c) (Node (ng Gamma) (Some (A ∧ B)) (map nt ts)))
         [fill (nc c) (Node (ng Gamma) (Some A) (map nt ts));
          fill (nc c) (Node (ng Gamma) (Some B) (map nt ts))]
   | nr_or_input : forall c Gamma o ts A B,
       normalized_raw_rule OrInput
-        (fill c (Node (Or A B :: Gamma) o ts))
+        (fill c (Node ((A ∨ B) :: Gamma) o ts))
         [fill c (Node (A :: Gamma) o ts); fill c (Node (B :: Gamma) o ts)]
-        (fill (nc c) (Node (Or A B :: ng Gamma) o (map nt ts)))
+        (fill (nc c) (Node ((A ∨ B) :: ng Gamma) o (map nt ts)))
         [fill (nc c) (Node (A :: ng Gamma) o (map nt ts));
          fill (nc c) (Node (B :: ng Gamma) o (map nt ts))]
   | nr_or_output_left : forall c Gamma ts A B,
       normalized_raw_rule OrOutputLeft
-        (fill c (Node Gamma (Some (Or A B)) ts))
+        (fill c (Node Gamma (Some (A ∨ B)) ts))
         [fill c (Node Gamma (Some A) ts)]
-        (fill (nc c) (Node (ng Gamma) (Some (Or A B)) (map nt ts)))
+        (fill (nc c) (Node (ng Gamma) (Some (A ∨ B)) (map nt ts)))
         [fill (nc c) (Node (ng Gamma) (Some A) (map nt ts))]
   | nr_or_output_right : forall c Gamma ts A B,
       normalized_raw_rule OrOutputRight
-        (fill c (Node Gamma (Some (Or A B)) ts))
+        (fill c (Node Gamma (Some (A ∨ B)) ts))
         [fill c (Node Gamma (Some B) ts)]
-        (fill (nc c) (Node (ng Gamma) (Some (Or A B)) (map nt ts)))
+        (fill (nc c) (Node (ng Gamma) (Some (A ∨ B)) (map nt ts)))
         [fill (nc c) (Node (ng Gamma) (Some B) (map nt ts))]
   | nr_imp_output : forall c Gamma ts A B,
       normalized_raw_rule ImpOutput
-        (fill c (Node Gamma (Some (Imp A B)) ts))
+        (fill c (Node Gamma (Some (A → B)) ts))
         [fill c (Node (A :: Gamma) (Some B) ts)]
-        (fill (nc c) (Node (ng Gamma) (Some (Imp A B)) (map nt ts)))
+        (fill (nc c) (Node (ng Gamma) (Some (A → B)) (map nt ts)))
         [fill (nc c) (Node (A :: ng Gamma) (Some B) (map nt ts))]
   | nr_imp_input : forall c Gamma o ts A B,
       normalized_raw_rule ImpInput
-        (fill c (Node (Imp A B :: Gamma) o ts))
-        [fill (erase_context c) (Node (Imp A B :: Gamma) (Some A) (map erase ts));
+        (fill c (Node ((A → B) :: Gamma) o ts))
+        [fill (erase_context c) (Node ((A → B) :: Gamma) (Some A) (map erase ts));
          fill c (Node (B :: Gamma) o ts)]
-        (fill (nc c) (Node (Imp A B :: ng Gamma) o (map nt ts)))
+        (fill (nc c) (Node ((A → B) :: ng Gamma) o (map nt ts)))
         [fill (erase_context (nc c))
-           (Node (Imp A B :: ng Gamma) (Some A) (map erase (map nt ts)));
+           (Node ((A → B) :: ng Gamma) (Some A) (map erase (map nt ts)));
          fill (nc c) (Node (B :: ng Gamma) o (map nt ts))]
   | nr_diamond_input : forall c Gamma o ts A,
       normalized_raw_rule DiamondInput
-        (fill c (Node (Diamond A :: Gamma) o ts))
+        (fill c (Node (◊ A :: Gamma) o ts))
         [fill c (Node Gamma o (input_leaf [A] :: ts))]
-        (fill (nc c) (Node (Diamond A :: ng Gamma) o (map nt ts)))
+        (fill (nc c) (Node (◊ A :: ng Gamma) o (map nt ts)))
         [fill (nc c) (Node (ng Gamma) o (input_leaf [A] :: map nt ts))]
   | nr_box_output : forall c Gamma ts A,
       normalized_raw_rule BoxOutput
-        (fill c (Node Gamma (Some (Box A)) ts))
+        (fill c (Node Gamma (Some (□ A)) ts))
         [fill c (Node Gamma None (formula_sequent A :: ts))]
-        (fill (nc c) (Node (ng Gamma) (Some (Box A)) (map nt ts)))
+        (fill (nc c) (Node (ng Gamma) (Some (□ A)) (map nt ts)))
         [fill (nc c) (Node (ng Gamma) None (formula_sequent A :: map nt ts))]
   | nr_prop_diamond : forall outer path t A,
       reflexive_context path -> output_free (fill outer (fill path t)) ->
       normalized_raw_rule PropDiamond
-        (fill outer (put_output (Diamond A) (fill path t)))
+        (fill outer (put_output (◊ A) (fill path t)))
         [fill outer (fill path (put_output A t))]
-        (fill (nc outer) (put_output (Diamond A) (fill (nc path) (nt t))))
+        (fill (nc outer) (put_output (◊ A) (fill (nc path) (nt t))))
         [fill (nc outer) (fill (nc path) (put_output A (nt t)))]
   | nr_prop_box : forall outer path t A,
-      reflexive_context path -> root_has (Box A) (fill path t) ->
+      reflexive_context path -> root_has (□ A) (fill path t) ->
       normalized_raw_rule PropBox
         (fill outer (fill path t))
         [fill outer (fill path (add_input A t))]

@@ -36,8 +36,8 @@ Proof.
 Qed.
 
 Lemma c_reading_guarded_box : forall G s,
-  consequence G (Imp (Diamond (input_reading s)) (Box (formula_reading s))) ->
-  consequence G (Box (formula_reading s)).
+  consequence G (◊ (input_reading s) → □ (formula_reading s)) ->
+  consequence G (□ (formula_reading s)).
 Proof.
   intros G [Gamma o ts] H. eapply himpl_use; [apply himpl_guarded_box_imp|exact H].
 Qed.
@@ -47,10 +47,10 @@ Qed.
 Lemma c_reading_child_without : forall G Gamma o before after s,
   consequence G (formula_reading (Node Gamma o (before ++ s :: after))) ->
   consequence G (input_reading (Node Gamma o (before ++ after))) ->
-  consequence G (Box (formula_reading s)).
+  consequence G (□ (formula_reading s)).
 Proof.
   intros G Gamma o before after s HF HE. apply c_reading_guarded_box, consequence_deduction.
-  set (D := fun X => G X \/ X = Diamond (input_reading s)).
+  set (D := fun X => G X \/ X = (◊ (input_reading s))).
   assert (HF' : consequence D (formula_reading (Node Gamma o (before ++ s :: after)))).
   { eapply consequence_monotone; [|exact HF]. intros X HX. now left. }
   assert (HE' : consequence D (input_reading (Node Gamma o (before ++ after)))).
@@ -61,7 +61,7 @@ Proof.
     - rewrite <- map_app. eapply c_and_right; exact HE'.
     - apply c_assume. now right. }
   pose proof (c_mp D _ _ HF' HP) as HO.
-  eapply c_conj_member with (xs := map (fun r => Box (formula_reading r)) (before ++ s :: after)).
+  eapply c_conj_member with (xs := map (fun r => □ (formula_reading r)) (before ++ s :: after)).
   - apply in_map_iff. exists s. split; [reflexivity|]. apply in_or_app. right. now left.
   - eapply c_and_right; exact HO.
 Qed.
@@ -69,11 +69,11 @@ Qed.
 Lemma c_reading_child : forall G Gamma o before after s t,
   consequence G (formula_reading (Node Gamma o (before ++ s :: after))) ->
   consequence G (input_reading (Node Gamma o (before ++ t :: after))) ->
-  consequence G (Box (formula_reading s)).
+  consequence G (□ (formula_reading s)).
 Proof.
   intros G Gamma o before after s t HF HE. eapply c_reading_child_without; [exact HF|].
   simpl in *. apply c_and_intro; [eapply c_and_left; exact HE|].
-  rewrite map_app. eapply c_conj_remove_fact with (A := Diamond (input_reading t)).
+  rewrite map_app. eapply c_conj_remove_fact with (A := ◊ (input_reading t)).
   pose proof (c_and_right _ _ _ HE) as HC. rewrite map_app in HC. exact HC.
 Qed.
 
@@ -159,7 +159,7 @@ Qed.
 
 Lemma c_box_readings_output_free : forall G ts,
   Forall output_free ts ->
-  consequence G (conj (map (fun s => Box (formula_reading s)) ts)).
+  consequence G (conj (map (fun s => □ (formula_reading s)) ts)).
 Proof.
   intros G ts HF. apply c_conj_intro. induction HF; simpl; constructor; auto.
   apply c_theorem, h_nec, formula_reading_output_free, H.
@@ -179,7 +179,7 @@ Proof.
     by (apply c_assume; left; reflexivity).
   assert (HE : consequence G (input_reading (Node Gamma None (before ++ t :: after))))
     by (apply c_assume; right; reflexivity).
-  assert (HF : consequence G (Box (formula_reading t))).
+  assert (HF : consequence G (□ (formula_reading t))).
   { eapply c_box_monotone; [exact H|]. eapply c_reading_child; [exact HS|exact HE]. }
   apply c_and_intro; [apply c_top|]. rewrite map_app. simpl.
   apply c_conj_insert_fact; [|exact HF]. rewrite <- map_app.

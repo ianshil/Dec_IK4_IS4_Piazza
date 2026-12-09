@@ -20,7 +20,7 @@ Lemma modal_strict_erase : forall c,
 Proof. intros; apply reflexive_context_all. Qed.
 
 Lemma aligned_principal_left_view_box : forall A c Gamma ts L h,
-  display L (cut_left (Box A) c Gamma ts) -> provable_height h (output_box A L) ->
+  display L (cut_left (□ A) c Gamma ts) -> provable_height h (output_box A L) ->
   provable_height h
     (fill (erase_context c) (Node Gamma None (formula_sequent A :: map erase ts))).
 Proof.
@@ -31,32 +31,32 @@ Qed.
 
 Theorem aligned_principal_box : forall B lc rc cc Gamma Delta Xi p ls rs cs
     path t h hb k,
-  cut_alignment_context (Box B) lc rc cc ->
-  aligned_inputs (Box B) (Some (Box B)) Gamma Delta Xi ->
-  cut_alignment_list (Box B) ls rs cs ->
+  cut_alignment_context (□ B) lc rc cc ->
+  aligned_inputs (□ B) (Some (□ B)) Gamma Delta Xi ->
+  cut_alignment_list (□ B) ls rs cs ->
   reflexive_context path -> Node Delta p rs = fill path t ->
-  SmallerFormulaCuts (Box B) -> AlignedCutBelow (Box B) (h + S k) ->
-  provable_height h (fill lc (Node Gamma (Some (Box B)) ls)) ->
-  provable_height hb (output_box B (fill lc (Node Gamma (Some (Box B)) ls))) ->
+  SmallerFormulaCuts (□ B) -> AlignedCutBelow (□ B) (h + S k) ->
+  provable_height h (fill lc (Node Gamma (Some (□ B)) ls)) ->
+  provable_height hb (output_box B (fill lc (Node Gamma (Some (□ B)) ls))) ->
   provable_height k (fill rc (fill path (add_input B t))) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B lc rc cc Gamma Delta Xi p ls rs cs path t h hb k
     Hctx Hi Hchildren Hpath Epath HS IH HL HB HR.
-  destruct (aligned_principal_focus_displays (Box B) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (□ B) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren (provable_height_full _ _ HL)) as [HDleft HDright].
   pose proof (aligned_principal_left_view_box B cc Xi cs _ hb HDleft HB) as HB0.
-  assert (Hnode : cut_alignment (Box B) (Node Gamma (Some (Box B)) ls)
+  assert (Hnode : cut_alignment (□ B) (Node Gamma (Some (□ B)) ls)
       (fill path t) (Node Xi p cs)).
   { rewrite <- Epath. now constructor. }
-  destruct (ca_focus_right (Box B) path t _ _ Hnode)
+  destruct (ca_focus_right (□ B) path t _ _ Hnode)
     as [lp [cp [ll [ct [EL [EC [Hpctx Hpoint]]]]]]].
   assert (Hweak : provable_height h (fill lc (fill lp (add_input B ll)))).
   { rewrite <- fill_compose. destruct ll as [Theta q us]. cbn [add_input].
     apply proof_deep_input_prepend. rewrite fill_compose, <- EL. exact HL. }
   assert (PC : provable (fill cc (fill cp (add_input B ct)))).
   { eapply (IH h k ltac:(lia)); [exact Hweak |exact HR |].
-    apply (ca_fill (Box B) lc rc cc Hctx), (ca_fill (Box B) lp path cp Hpctx).
+    apply (ca_fill (□ B) lc rc cc Hctx), (ca_fill (□ B) lp path cp Hpctx).
     now apply modal_ca_add_all. }
   assert (Eerase : Node Xi None (map erase cs) = fill (erase_context cp) (erase ct)).
   { rewrite <- erase_fill, <- EC. reflexivity. }
@@ -79,7 +79,7 @@ Theorem diamond_introduced_normalize : forall B n L,
   DiamondIntroduced B n L -> exists outer path t,
   reflexive_context path /\ output_free (fill outer (fill path t)) /\
   provable_height n (fill outer (fill path (put_output B t))) /\
-  L = fill outer (put_output (Diamond B) (fill path t)).
+  L = fill outer (put_output (◊ B) (fill path t)).
 Proof.
   intros B n L [outer [path [t [Hp [Hfree [Hproof HD]]]]]].
   assert (Houterfree : free_context outer).
@@ -90,20 +90,20 @@ Proof.
   assert (Htfree : output_free t).
   { unfold output_free in *. rewrite outputs_fill in Hfree.
     rewrite (outputs_fill path t) in Hfree. lia. }
-  assert (HFsource : full (fill outer (put_output (Diamond B) (fill path t)))).
+  assert (HFsource : full (fill outer (put_output (◊ B) (fill path t)))).
   { apply free_context_full; [exact Houterfree |]. unfold full.
     apply outputs_put_output. now apply free_context_fill. }
   assert (HFL : full L) by (now apply (proj1 (display_full _ _ HD))).
   assert (Hsim : tree_simulation
-      (fill outer (put_output (Diamond B) (fill path t))) L).
+      (fill outer (put_output (◊ B) (fill path t))) L).
   { apply (proj2 (simulation_display_source _ _ HD L)). apply shift_simulation_refl. }
-  destruct (simulation_focus_repaint outer (put_output (Diamond B) (fill path t)) L Hsim)
+  destruct (simulation_focus_repaint outer (put_output (◊ B) (fill path t)) L Hsim)
     as [d [[Delta q us] [EL [Hs [Hd Hupdate]]]]].
-  assert (Eq : q = Some (Diamond B)).
+  assert (Eq : q = Some (◊ B)).
   { destruct (fill path t) as [Gamma o ts]. cbn [put_output] in Hs.
     inversion Hs as [G D oo pp ss vs Hi Ho Hchildren]; subst. now apply Ho. }
   subst q.
-  destruct (full_output_parts d Delta (Diamond B) us ltac:(now rewrite <- EL))
+  destruct (full_output_parts d Delta (◊ B) us ltac:(now rewrite <- EL))
     as [Hdfree Hus].
   assert (Hbasefree : output_free (Node Delta None us)).
   { unfold output_free. cbn [outputs output_weight]. exact Hus. }
@@ -130,7 +130,7 @@ Proof.
     - replace (erase (put_output B v)) with (erase v) by (destruct v; reflexivity).
       apply extension_refl.
     - apply simulation_put_output_roots; assumption. }
-  assert (HEnew : erase (Node Delta (Some (Diamond B)) us) =
+  assert (HEnew : erase (Node Delta (Some (◊ B)) us) =
       erase (fill (erase_context e) (put_output B v))).
   { rewrite erase_fill, erase_context_twice.
     replace (erase (put_output B v)) with (erase v) by (destruct v; reflexivity).
@@ -150,21 +150,21 @@ Proof.
 Qed.
 
 Theorem aligned_principal_diamond : forall B lc rc cc Gamma Delta Xi p ls rs cs h hb k,
-  cut_alignment_context (Diamond B) lc rc cc ->
-  aligned_inputs (Diamond B) (Some (Diamond B)) Gamma Delta Xi ->
-  cut_alignment_list (Diamond B) ls rs cs ->
-  SmallerFormulaCuts (Diamond B) -> AlignedCutBelow (Diamond B) (h + S k) ->
-  provable_height h (fill lc (Node Gamma (Some (Diamond B)) ls)) ->
-  DiamondIntroduced B hb (fill lc (Node Gamma (Some (Diamond B)) ls)) ->
+  cut_alignment_context (◊ B) lc rc cc ->
+  aligned_inputs (◊ B) (Some (◊ B)) Gamma Delta Xi ->
+  cut_alignment_list (◊ B) ls rs cs ->
+  SmallerFormulaCuts (◊ B) -> AlignedCutBelow (◊ B) (h + S k) ->
+  provable_height h (fill lc (Node Gamma (Some (◊ B)) ls)) ->
+  DiamondIntroduced B hb (fill lc (Node Gamma (Some (◊ B)) ls)) ->
   provable_height k (fill rc (Node Delta p (input_leaf [B] :: rs))) ->
   provable (fill cc (Node Xi p cs)).
 Proof.
   intros B lc rc cc Gamma Delta Xi p ls rs cs h hb k Hctx Hi Hchildren HS IH HL HB HR.
   pose proof (provable_height_full _ _ HL) as HFL.
-  destruct (aligned_principal_focus_displays (Diamond B) lc rc cc Gamma Delta Xi ls rs cs
+  destruct (aligned_principal_focus_displays (◊ B) lc rc cc Gamma Delta Xi ls rs cs
     Hctx Hi Hchildren HFL) as [HDleft HDright].
   pose proof (provable_height_display h _ _ HDleft HL) as HL0.
-  destruct (diamond_introduced_normalize B hb (cut_left (Diamond B) cc Xi cs)
+  destruct (diamond_introduced_normalize B hb (cut_left (◊ B) cc Xi cs)
     (diamond_introduced_display B hb _ _ HDleft HB))
     as [outer [path [t [Hpath [Hfree [HB0 Esource]]]]]].
   assert (Hbasefree : output_free (fill path t)).
@@ -175,7 +175,7 @@ Proof.
     destruct q; cbn [output_weight] in Hbasefree; congruence || lia. }
   subst q. cbn [put_output] in Esource.
   destruct (full_output_focus_unique (erase_context cc) outer Xi Xi0
-    (Diamond B) (Diamond B) (map erase cs) ts (cut_left_full (Diamond B) cc Xi cs) Esource)
+    (◊ B) (◊ B) (map erase cs) ts (cut_left_full (◊ B) cc Xi cs) Esource)
     as [Eouter [EXi [_ Ets]]]. subst outer Xi0 ts.
   assert (HEbase : erase (fill path t) = erase (Node Xi p cs)).
   { rewrite Ebase. cbn [erase]. now rewrite erase_children_twice. }
@@ -197,18 +197,18 @@ Proof.
     rewrite Ecp in HB0. rewrite <- (erase_free t Htfree), Et in HB0.
     destruct ct; exact HB0. }
   assert (HR0 : provable_height k
-      (fill cc (Node (Diamond B :: Xi) p (input_leaf [B] :: cs)))).
+      (fill cc (Node ((◊ B) :: Xi) p (input_leaf [B] :: cs)))).
   { eapply provable_height_display; [|exact HR].
     destruct (full_output_parts _ _ _ _ HFL) as [Hlc Hls].
-    destruct (ca_list_free (Diamond B) ls rs cs Hchildren Hls) as [Hleft Hright].
+    destruct (ca_list_free (◊ B) ls rs cs Hchildren Hls) as [Hleft Hright].
     eapply display_trans.
-    - exact (proj2 (ca_context_free (Diamond B) lc rc cc Hctx Hlc _)).
+    - exact (proj2 (ca_context_free (◊ B) lc rc cc Hctx Hlc _)).
     - apply display_inside. eapply display_trans.
       + apply display_inputs. destruct Hi as [_ [[E _] |[_ Hi']]]; [discriminate |exact Hi'].
       + apply ca_node_childwise. constructor; [apply display_refl |exact Hright]. }
-  assert (HLw : provable_height h (cut_left (Diamond B) cc Xi (input_leaf [B] :: cs))).
+  assert (HLw : provable_height h (cut_left (◊ B) cc Xi (input_leaf [B] :: cs))).
   { change (provable_height h
-      (fill (erase_context cc) (Node Xi (Some (Diamond B)) (input_leaf [B] :: map erase cs)))).
+      (fill (erase_context cc) (Node Xi (Some (◊ B)) (input_leaf [B] :: map erase cs)))).
     apply proof_deep_child_prepend; [reflexivity |exact HL0]. }
   assert (PCchild : provable (fill cc (Node Xi p (input_leaf [B] :: cs)))).
   { destruct HLw as [dw], HR0 as [dr].

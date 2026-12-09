@@ -289,7 +289,7 @@ Proof.
       as [d [v [-> [Hod Hv]]]].
     assert (Hfree : output_free (fill path t)).
     { unfold output_free in *. rewrite outputs_fill in H0. lia. }
-    destruct (extension_unput _ _ (Diamond A) Hfree Hv)
+    destruct (extension_unput _ _ (◊ A) Hfree Hv)
       as [u [-> Hu]].
     destruct (extension_focus path t u Hu)
       as [e [w [-> [Hpe Htw]]]].

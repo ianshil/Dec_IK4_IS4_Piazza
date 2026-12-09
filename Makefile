@@ -3,19 +3,15 @@
 .NOTPARALLEL:
 
 PROJECTS := ik4 is4
-CHECKS := $(addprefix check-,$(PROJECTS))
 CLEANS := $(addprefix clean-,$(PROJECTS))
 
-.PHONY: all check clean $(PROJECTS) $(CHECKS) $(CLEANS)
+.PHONY: all clean $(PROJECTS) $(CLEANS)
 
 Makefile.rocq: _CoqProject Makefile
 	rocq makefile -f _CoqProject -docroot Dec_IK4_IS4_Piazza -o $@
 
 all clean: Makefile.rocq
 	+$(MAKE) -f $< $@
-
-check: Makefile.rocq
-	+$(MAKE) -f $< validate
 
 # The optional per-development targets use the same manifest and build rules.
 ik4_namespaces := IK4|IS4Translation
@@ -27,9 +23,6 @@ project_sources = $(filter $(project_patterns),$(sources))
 
 $(PROJECTS): %: Makefile.rocq
 	+$(MAKE) -f $< VFILES="$(project_sources)" all
-
-$(CHECKS): check-%: Makefile.rocq
-	+$(MAKE) -f $< VFILES="$(project_sources)" validate
 
 $(CLEANS): clean-%: Makefile.rocq
 	+$(MAKE) -f $< VFILES="$(project_sources)" clean

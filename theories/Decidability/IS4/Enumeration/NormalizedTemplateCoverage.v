@@ -81,11 +81,11 @@ Proof.
   - apply tree_within_fill in HW as [HWouter HWput].
     assert (HFinner : output_free (fill path t)).
     { unfold output_free in *. rewrite outputs_fill in H0. lia. }
-    pose proof (tree_within_output_free Phi (fill path t) (Diamond A) HFinner HWput) as HWinner.
-    pose proof (tree_within_output_member Phi (fill path t) (Diamond A) HWput) as Hdiamond.
+    pose proof (tree_within_output_free Phi (fill path t) (◊ A) HFinner HWput) as HWinner.
+    pose proof (tree_within_output_member Phi (fill path t) (◊ A) HWput) as Hdiamond.
     apply tree_within_fill in HWinner as [HWpath HWt].
     assert (Hinner : nodes (fill path t)<=n).
-    { pose proof (context_depth_nodes outer (put_output (Diamond A) (fill path t))) as HP.
+    { pose proof (context_depth_nodes outer (put_output (◊ A) (fill path t))) as HP.
       rewrite nodes_put_output in HP. lia. }
     eapply template_prop_diamond_in.
     + apply contexts_at_most_complete; [exact HWouter|].
@@ -99,7 +99,7 @@ Proof.
     + rewrite <- !normalized_context_fill. unfold output_free.
       now rewrite normalized_tree_outputs.
   - apply tree_within_fill in HW as [HWouter HWinner].
-    pose proof (tree_within_root_has Phi (fill path t) (Box A) HWinner H0) as Hbox.
+    pose proof (tree_within_root_has Phi (fill path t) (□ A) HWinner H0) as Hbox.
     pose proof HWinner as HWinner'. apply tree_within_fill in HWinner' as [HWpath HWt].
     assert (Hinner : nodes (fill path t)<=n).
     { pose proof (context_depth_nodes outer (fill path t)). lia. }

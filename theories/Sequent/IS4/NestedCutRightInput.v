@@ -10,7 +10,7 @@ Import ListNotations.
     lemmas can be applied directly after [ca_focus_right]. *)
 Theorem aligned_cut_right_and_input : forall A lc rc cc Gamma Delta Xi o p ls rs cs B D h k,
   cut_alignment_context A lc rc cc -> aligned_inputs A o Gamma Delta Xi ->
-  cut_alignment_list A ls rs cs -> In (And B D) Xi ->
+  cut_alignment_list A ls rs cs -> In (B ∧ D) Xi ->
   full (fill cc (Node Xi p cs)) ->
   AlignedCutBelow A (h + S k) ->
   provable_height h (fill lc (Node Gamma o ls)) ->
@@ -30,7 +30,7 @@ Qed.
 
 Theorem aligned_cut_right_or_input : forall A lc rc cc Gamma Delta Xi o p ls rs cs B D h k j,
   cut_alignment_context A lc rc cc -> aligned_inputs A o Gamma Delta Xi ->
-  cut_alignment_list A ls rs cs -> In (Or B D) Xi ->
+  cut_alignment_list A ls rs cs -> In (B ∨ D) Xi ->
   full (fill cc (Node Xi p cs)) ->
   AlignedCutBelow A (h + S (Nat.max k j)) ->
   provable_height h (fill lc (Node Gamma o ls)) ->
@@ -78,7 +78,7 @@ Qed.
 
 Theorem aligned_cut_right_imp_input : forall A lc rc cc Gamma Delta Xi o p ls rs cs B D h k j,
   cut_alignment_context A lc rc cc -> aligned_inputs A o Gamma Delta Xi ->
-  cut_alignment_list A ls rs cs -> In (Imp B D) Xi ->
+  cut_alignment_list A ls rs cs -> In (B → D) Xi ->
   full (fill cc (Node Xi p cs)) ->
   AlignedCutBelow A (h + S (Nat.max k j)) ->
   provable_height h (fill lc (Node Gamma o ls)) ->
@@ -102,7 +102,7 @@ Qed.
 
 Theorem aligned_cut_right_diamond_input : forall A lc rc cc Gamma Delta Xi o p ls rs cs B h k,
   cut_alignment_context A lc rc cc -> aligned_inputs A o Gamma Delta Xi ->
-  cut_alignment_list A ls rs cs -> In (Diamond B) Xi ->
+  cut_alignment_list A ls rs cs -> In (◊ B) Xi ->
   full (fill cc (Node Xi p cs)) ->
   AlignedCutBelow A (h + S k) ->
   provable_height h (fill lc (Node Gamma o ls)) ->
@@ -122,7 +122,7 @@ Qed.
 Theorem aligned_cut_right_prop_box : forall A lo ro co l path t c B h k,
   cut_alignment_context A lo ro co ->
   cut_alignment A l (fill path t) c -> reflexive_context path ->
-  root_has (Box B) c -> full (fill co c) ->
+  root_has (□ B) c -> full (fill co c) ->
   AlignedCutBelow A (h + S k) ->
   provable_height h (fill lo l) ->
   provable_height k (fill ro (fill path (add_input B t))) ->

@@ -13,84 +13,84 @@ Definition raw_instance_valid (I : raw_instance) : Prop :=
   raw_rule (ri_name I) (ri_conclusion I) (ri_premises I).
 
 Definition template_id c Gamma ts p : raw_instance :=
-  RawInstance Id (fill c (Node (Atom p :: Gamma) (Some (Atom p)) ts))
+  RawInstance Id (fill c (Node (# p :: Gamma) (Some (# p)) ts))
     [].
 Lemma template_id_sound : forall c Gamma ts p,
   raw_instance_valid (template_id c Gamma ts p).
 Proof. intros. apply r_id. Qed.
 
 Definition template_bot c Gamma o ts : raw_instance :=
-  RawInstance BotInput (fill c (Node (Bot :: Gamma) (o) ts))
+  RawInstance BotInput (fill c (Node (⊥ :: Gamma) (o) ts))
     [].
 Lemma template_bot_sound : forall c Gamma o ts,
   raw_instance_valid (template_bot c Gamma o ts).
 Proof. intros. apply r_bot. Qed.
 
 Definition template_and_input c Gamma o ts A B : raw_instance :=
-  RawInstance AndInput (fill c (Node (And A B :: Gamma) (o) ts))
+  RawInstance AndInput (fill c (Node ((A ∧ B) :: Gamma) (o) ts))
     [fill c (Node (A :: B :: Gamma) o ts)].
 Lemma template_and_input_sound : forall c Gamma o ts A B,
   raw_instance_valid (template_and_input c Gamma o ts A B).
 Proof. intros. apply r_and_input. Qed.
 
 Definition template_and_output c Gamma ts A B : raw_instance :=
-  RawInstance AndOutput (fill c (Node (Gamma) (Some (And A B)) ts))
+  RawInstance AndOutput (fill c (Node (Gamma) (Some (A ∧ B)) ts))
     [fill c (Node Gamma (Some A) ts); fill c (Node Gamma (Some B) ts)].
 Lemma template_and_output_sound : forall c Gamma ts A B,
   raw_instance_valid (template_and_output c Gamma ts A B).
 Proof. intros. apply r_and_output. Qed.
 
 Definition template_or_input c Gamma o ts A B : raw_instance :=
-  RawInstance OrInput (fill c (Node (Or A B :: Gamma) (o) ts))
+  RawInstance OrInput (fill c (Node ((A ∨ B) :: Gamma) (o) ts))
     [fill c (Node (A :: Gamma) o ts); fill c (Node (B :: Gamma) o ts)].
 Lemma template_or_input_sound : forall c Gamma o ts A B,
   raw_instance_valid (template_or_input c Gamma o ts A B).
 Proof. intros. apply r_or_input. Qed.
 
 Definition template_or_output_left c Gamma ts A B : raw_instance :=
-  RawInstance OrOutputLeft (fill c (Node (Gamma) (Some (Or A B)) ts))
+  RawInstance OrOutputLeft (fill c (Node (Gamma) (Some (A ∨ B)) ts))
     [fill c (Node Gamma (Some A) ts)].
 Lemma template_or_output_left_sound : forall c Gamma ts A B,
   raw_instance_valid (template_or_output_left c Gamma ts A B).
 Proof. intros. apply r_or_output_left. Qed.
 
 Definition template_or_output_right c Gamma ts A B : raw_instance :=
-  RawInstance OrOutputRight (fill c (Node (Gamma) (Some (Or A B)) ts))
+  RawInstance OrOutputRight (fill c (Node (Gamma) (Some (A ∨ B)) ts))
     [fill c (Node Gamma (Some B) ts)].
 Lemma template_or_output_right_sound : forall c Gamma ts A B,
   raw_instance_valid (template_or_output_right c Gamma ts A B).
 Proof. intros. apply r_or_output_right. Qed.
 
 Definition template_imp_output c Gamma ts A B : raw_instance :=
-  RawInstance ImpOutput (fill c (Node (Gamma) (Some (Imp A B)) ts))
+  RawInstance ImpOutput (fill c (Node (Gamma) (Some (A → B)) ts))
     [fill c (Node (A :: Gamma) (Some B) ts)].
 Lemma template_imp_output_sound : forall c Gamma ts A B,
   raw_instance_valid (template_imp_output c Gamma ts A B).
 Proof. intros. apply r_imp_output. Qed.
 
 Definition template_imp_input c Gamma o ts A B : raw_instance :=
-  RawInstance ImpInput (fill c (Node (Imp A B :: Gamma) (o) ts))
-    [fill (erase_context c) (Node (Imp A B :: Gamma) (Some A) (map erase ts)); fill c (Node (B :: Gamma) o ts)].
+  RawInstance ImpInput (fill c (Node ((A → B) :: Gamma) (o) ts))
+    [fill (erase_context c) (Node ((A → B) :: Gamma) (Some A) (map erase ts)); fill c (Node (B :: Gamma) o ts)].
 Lemma template_imp_input_sound : forall c Gamma o ts A B,
   raw_instance_valid (template_imp_input c Gamma o ts A B).
 Proof. intros. apply r_imp_input. Qed.
 
 Definition template_diamond_input c Gamma o ts A : raw_instance :=
-  RawInstance DiamondInput (fill c (Node (Diamond A :: Gamma) (o) ts))
+  RawInstance DiamondInput (fill c (Node ((◊ A) :: Gamma) (o) ts))
     [fill c (Node Gamma o (input_leaf [A] :: ts))].
 Lemma template_diamond_input_sound : forall c Gamma o ts A,
   raw_instance_valid (template_diamond_input c Gamma o ts A).
 Proof. intros. apply r_diamond_input. Qed.
 
 Definition template_box_output c Gamma ts A : raw_instance :=
-  RawInstance BoxOutput (fill c (Node (Gamma) (Some (Box A)) ts))
+  RawInstance BoxOutput (fill c (Node (Gamma) (Some (□ A)) ts))
     [fill c (Node Gamma None (formula_sequent A :: ts))].
 Lemma template_box_output_sound : forall c Gamma ts A,
   raw_instance_valid (template_box_output c Gamma ts A).
 Proof. intros. apply r_box_output. Qed.
 
 Definition template_prop_diamond outer path t A : raw_instance :=
-  RawInstance PropDiamond (fill outer (put_output (Diamond A) (fill path t)))
+  RawInstance PropDiamond (fill outer (put_output (◊ A) (fill path t)))
     [fill outer (fill path (put_output A t))].
 Lemma template_prop_diamond_sound : forall outer path t A,
   reflexive_context path -> output_free (fill outer (fill path t)) ->
@@ -101,7 +101,7 @@ Definition template_prop_box outer path t A : raw_instance :=
   RawInstance PropBox (fill outer (fill path t))
     [fill outer (fill path (add_input A t))].
 Lemma template_prop_box_sound : forall outer path t A,
-  reflexive_context path -> root_has (Box A) (fill path t) ->
+  reflexive_context path -> root_has (□ A) (fill path t) ->
   raw_instance_valid (template_prop_box outer path t A).
 Proof. intros. now apply r_prop_box. Qed.
 
@@ -117,7 +117,7 @@ Definition templates_id (cs : list context) (gs : list (list formula)) (os : lis
     flat_map (fun Gamma =>
     flat_map (fun children =>
     flat_map (fun F =>
-    match F with Atom p => [template_id c Gamma children p] | _=>[] end) Phi) tss) gs) cs.
+    match F with # p => [template_id c Gamma children p] | _=>[] end) Phi) tss) gs) cs.
 
 Definition templates_bot (cs : list context) (gs : list (list formula)) (os : list (option formula))
     (tss : list (list tree)) (trees : list tree) (Phi : list formula) : list raw_instance :=
@@ -181,7 +181,7 @@ Definition templates_prop_box (cs : list context) (gs : list (list formula)) (os
     flat_map (fun t =>
     flat_map (fun A =>
     if template_reflexive_dec path then
-      if template_root_has_dec (Box A) (fill path t)
+      if template_root_has_dec (□ A) (fill path t)
       then [template_prop_box outer path t A] else []
     else []) Phi) trees) cs) cs.
 
@@ -228,11 +228,11 @@ Proof.
     destruct HI as [<-|[]]. now apply template_prop_diamond_sound.
   - unfold templates_prop_box in HI. unpack_template_membership HI.
     destruct (template_reflexive_dec x0) as [HS|HS]; [|contradiction].
-    destruct (template_root_has_dec (Box x2) (fill x0 x1)) as [HB|HB]; [|contradiction].
+    destruct (template_root_has_dec (□ x2) (fill x0 x1)) as [HB|HB]; [|contradiction].
     destruct HI as [<-|[]]. now apply template_prop_box_sound.
 Qed.
 Lemma template_id_in : forall cs gs os tss trees Phi c Gamma children p,
-  In (c) cs -> In (Gamma) gs -> In (children) tss -> In (Atom p) Phi ->
+  In (c) cs -> In (Gamma) gs -> In (children) tss -> In (# p) Phi ->
   In (template_id c Gamma children p) (raw_rule_templates cs gs os tss trees Phi).
 Proof.
   intros cs gs os tss trees Phi c Gamma children p Hc HG Ht HA .
@@ -242,7 +242,7 @@ Proof.
     apply in_flat_map. exists (c). split; [exact Hc|].
     apply in_flat_map. exists (Gamma). split; [exact HG|].
     apply in_flat_map. exists (children). split; [exact Ht|].
-    apply in_flat_map. exists (Atom p). split; [exact HA|].
+    apply in_flat_map. exists (# p). split; [exact HA|].
     cbn. auto.
 Qed.
 
@@ -424,7 +424,7 @@ Proof.
 Qed.
 
 Lemma template_prop_box_in : forall cs gs os tss trees Phi outer path t A,
-  In (outer) cs -> In (path) cs -> In (t) trees -> In (A) Phi -> reflexive_context path -> root_has (Box A) (fill path t) ->
+  In (outer) cs -> In (path) cs -> In (t) trees -> In (A) Phi -> reflexive_context path -> root_has (□ A) (fill path t) ->
   In (template_prop_box outer path t A) (raw_rule_templates cs gs os tss trees Phi).
 Proof.
   intros cs gs os tss trees Phi outer path t A Houter Hpath Ht HA Hs Hbox.
@@ -436,7 +436,7 @@ Proof.
     apply in_flat_map. exists (t). split; [exact Ht|].
     apply in_flat_map. exists (A). split; [exact HA|].
     destruct (template_reflexive_dec path) as [HS|HS]; [|contradiction].
-    destruct (template_root_has_dec (Box A) (fill path t)); [now left|contradiction].
+    destruct (template_root_has_dec (□ A) (fill path t)); [now left|contradiction].
 Qed.
 
 (** A parameter certificate exposes one concrete raw-rule template and
@@ -446,7 +446,7 @@ Inductive raw_rule_parameters (cs : list context) (gs : list (list formula))
     (os : list (option formula)) (tss : list (list tree)) (trees : list tree)
     (Phi : list formula) : raw_instance -> Prop :=
 | parameters_id : forall c Gamma children p,
-    In (c) cs -> In (Gamma) gs -> In (children) tss -> In (Atom p) Phi ->
+    In (c) cs -> In (Gamma) gs -> In (children) tss -> In (# p) Phi ->
     raw_rule_parameters cs gs os tss trees Phi (template_id c Gamma children p)
 | parameters_bot : forall c Gamma o children,
     In (c) cs -> In (Gamma) gs -> In (o) os -> In (children) tss ->
@@ -482,7 +482,7 @@ Inductive raw_rule_parameters (cs : list context) (gs : list (list formula))
     In (outer) cs -> In (path) cs -> In (t) trees -> In (A) Phi -> reflexive_context path -> output_free (fill outer (fill path t)) ->
     raw_rule_parameters cs gs os tss trees Phi (template_prop_diamond outer path t A)
 | parameters_prop_box : forall outer path t A,
-    In (outer) cs -> In (path) cs -> In (t) trees -> In (A) Phi -> reflexive_context path -> root_has (Box A) (fill path t) ->
+    In (outer) cs -> In (path) cs -> In (t) trees -> In (A) Phi -> reflexive_context path -> root_has (□ A) (fill path t) ->
     raw_rule_parameters cs gs os tss trees Phi (template_prop_box outer path t A).
 
 Theorem raw_rule_templates_complete : forall cs gs os tss trees Phi I,
@@ -519,8 +519,8 @@ Proof.
 Qed.
 
 Example enumerate_reflexive_box : forall A,
-  In (template_prop_box Hole Hole (Node [Box A] (Some A) []) A)
-    (raw_rule_templates [Hole] [] [] [] [Node [Box A] (Some A) []] [A]).
+  In (template_prop_box Hole Hole (Node [□ A] (Some A) []) A)
+    (raw_rule_templates [Hole] [] [] [] [Node [□ A] (Some A) []] [A]).
 Proof.
   intro A. apply template_prop_box_in;
     simpl; auto using reflexive_context_all.
