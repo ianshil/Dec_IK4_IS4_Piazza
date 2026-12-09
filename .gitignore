@@ -43,3 +43,10 @@ time-of-build-after.log
 time-of-build-before.log
 time-of-build-both.log
 time-of-build-pretty.log
+
+# Generated build configuration and OS metadata
+Makefile.rocq
+Makefile.rocq.conf
+.DS_Store
+/Makefile.rocq.*
+/_opam/
