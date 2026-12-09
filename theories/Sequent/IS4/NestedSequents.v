@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
+From IS4 Require Import Foundations.Syntax.
 Import ListNotations.
 Scheme All for list.
 

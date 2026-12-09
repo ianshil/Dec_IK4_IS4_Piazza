@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.FormulaTranslation.HilbertTools
-  IS4.FormulaTranslation.Interpretation IS4.FormulaTranslation.Propositional.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents.
+From IS4 Require Import FormulaTranslation.HilbertTools
+  FormulaTranslation.Interpretation FormulaTranslation.Propositional.
+From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** A replacement has two directions: its input requirement grows, while

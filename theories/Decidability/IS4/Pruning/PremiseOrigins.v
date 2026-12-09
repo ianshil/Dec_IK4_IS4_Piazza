@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.PruningContexts IS4.Decidability.Pruning.RulePruning.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.MarkedPruning Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning.
 Import ListNotations.
 
 (** None identifies a newly generated modal node. Every inherited node

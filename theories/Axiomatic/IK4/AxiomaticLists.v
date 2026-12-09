@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Axiomatic.Consequence.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Axiomatic.Consequence.
 Import ListNotations.
 
 (** Finite conjunctions used by the nested-sequent formula interpretation. *)

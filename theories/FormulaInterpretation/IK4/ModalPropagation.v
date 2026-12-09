@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import IK4.FormulaTranslation.InterpretationProperties
-  IK4.FormulaTranslation.Propositional IK4.Nested.NestedSequents IK4.Nested.Calculus.
+From IK4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.Propositional Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Box guards are propagated using 4 before the endpoint input is inserted.

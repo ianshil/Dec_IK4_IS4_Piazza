@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool.
 From KruskalTrees Require Import ltree.
 From KruskalAfProp Require Import almost_full.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Subformula IK4.Kruskal.KruskalEncoding.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Subformula Kruskal.KruskalEncoding.
 Import ListNotations.
 
 (** A canonical set presentation relative to a finite vocabulary.  Neither

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula
-  IK4.Kruskal.FiniteKruskalLabels IK4.Decidability.Enumeration.BoundedTrees.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula
+  Kruskal.FiniteKruskalLabels Decidability.Enumeration.BoundedTrees.
 Import ListNotations.
 
 Fixpoint normalized_context (Phi : list formula) (c : context) : context :=

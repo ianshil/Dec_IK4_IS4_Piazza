@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Embedding.TreeAddresses
-  IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.PruningContexts IK4.Decidability.Pruning.RulePruning IK4.Decidability.Pruning.RuleRestrictionTrace IK4.Decidability.Pruning.PremiseOrigins
-  IK4.Decidability.Pruning.ModalPruningOrigins.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Embedding.TreeAddresses
+  Decidability.Pruning.MarkedPruning Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning Decidability.Pruning.RuleRestrictionTrace Decidability.Pruning.PremiseOrigins
+  Decidability.Pruning.ModalPruningOrigins.
 Import ListNotations.
 
 Lemma trace_inputs_all : forall c Gamma,

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedProofInduction IS4.Nested.CutReduction IS4.Nested.NestedBottom
-  IS4.Nested.NestedCutAlignment IS4.Nested.NestedRetainedCalculus.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedProofInduction Nested.CutReduction Nested.NestedBottom
+  Nested.NestedCutAlignment Nested.NestedRetainedCalculus.
 Import ListNotations.
 
 Definition AlignedCut A h k := forall L R C,

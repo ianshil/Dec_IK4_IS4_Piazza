@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Decidability.FiniteBases
-  IK4.Decidability.PredecessorBases IK4.Decidability.PredecessorSoundness.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.FiniteBases
+  Decidability.PredecessorBases Decidability.PredecessorSoundness.
 Import ListNotations.
 
 (** A saturation step retains the represented upward closure and adds every

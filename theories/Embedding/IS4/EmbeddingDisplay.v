@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Arith.PeanoNat Arith.Compare_dec Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Embedding.Embedding
-  IS4.Embedding.EmbeddingDecision IS4.Embedding.EmbeddingComposition.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding
+  Embedding.EmbeddingDecision Embedding.EmbeddingComposition.
 Import ListNotations.
 
 Definition lookup_equiv (s t : option tree) : Prop :=

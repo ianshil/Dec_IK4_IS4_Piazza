@@ -1,6 +1,6 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Axiomatic.Consequence IK4.Axiomatic.ModalConsequence.
-From IK4V2 Require Import IS4.Translation.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Axiomatic.Consequence Axiomatic.ModalConsequence.
+From IS4Translation Require Import Translation.
 
 (** The reflexive modalities satisfy every IK4 modal axiom already in
     IK4. These are purely axiomatic derivations; necessitation is applied

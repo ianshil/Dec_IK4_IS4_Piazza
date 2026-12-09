@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula
-  IS4.Decidability.Pruning.MarkedPruning IS4.Kruskal.FiniteKruskalLabels IS4.Decidability.Enumeration.BoundedTrees IS4.Decidability.Enumeration.ContextEnumeration
-  IS4.Decidability.Enumeration.RuleNormalization IS4.Decidability.Enumeration.BoundedContexts IS4.Decidability.Enumeration.RuleTemplateEnumeration.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula
+  Decidability.Pruning.MarkedPruning Kruskal.FiniteKruskalLabels Decidability.Enumeration.BoundedTrees Decidability.Enumeration.ContextEnumeration
+  Decidability.Enumeration.RuleNormalization Decidability.Enumeration.BoundedContexts Decidability.Enumeration.RuleTemplateEnumeration.
 Import ListNotations.
 
 Definition bounded_template_pool (Phi : list formula) (n : nat) : list raw_instance :=

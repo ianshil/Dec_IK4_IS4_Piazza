@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia Classes.RelationClasses.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding IK4.Embedding.EmbeddingDecision.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Embedding.EmbeddingDecision.
 Import ListNotations.
 
 Lemma prefix_nil : forall a, address_prefix [] a.

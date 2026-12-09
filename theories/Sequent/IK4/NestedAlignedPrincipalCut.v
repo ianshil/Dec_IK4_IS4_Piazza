@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedIdentity
-  IK4.Nested.NestedStructural IK4.Nested.NestedProofInduction IK4.Nested.NestedOutputViews IK4.Nested.CutReduction IK4.Nested.NestedCutAlignment
-  IK4.Nested.NestedAlignedCut IK4.Nested.NestedPrincipalCut IK4.Nested.NestedCutRightInput.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity
+  Nested.NestedStructural Nested.NestedProofInduction Nested.NestedOutputViews Nested.CutReduction Nested.NestedCutAlignment
+  Nested.NestedAlignedCut Nested.NestedPrincipalCut Nested.NestedCutRightInput.
 Import ListNotations.
 
 Lemma aligned_principal_focus_displays : forall X lc rc cc Gamma Delta Xi ls rs cs,

@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Bool.Bool Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Decidability.Enumeration.RuleSize
-  IK4.Decidability.Enumeration.RuleNormalization IK4.Decidability.Enumeration.RuleTemplateEnumeration IK4.Decidability.Enumeration.NormalizedTemplateCoverage
-  IK4.Embedding.Embedding IK4.Embedding.EmbeddingDisplay IK4.Decidability.Pruning.FiniteSupport.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.Enumeration.RuleSize
+  Decidability.Enumeration.RuleNormalization Decidability.Enumeration.RuleTemplateEnumeration Decidability.Enumeration.NormalizedTemplateCoverage
+  Embedding.Embedding Embedding.EmbeddingDisplay Decidability.Pruning.FiniteSupport.
 Import ListNotations.
 
 (** A finite list of actual inferences. The conclusion bound is checked

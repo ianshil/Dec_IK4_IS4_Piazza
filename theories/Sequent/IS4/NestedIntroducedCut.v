@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedIdentity
-  IS4.Nested.NestedStructural IS4.Nested.NestedProofInduction IS4.Nested.NestedRetainedCalculus IS4.Nested.NestedAlignedCut
-  IS4.Nested.NestedCutAlignment IS4.Nested.NestedCutFormula IS4.Nested.NestedCutLeft IS4.Nested.NestedCutRightOutput IS4.Nested.NestedCutRightInput
-  IS4.Nested.NestedOutputViews IS4.Nested.NestedPrincipalView IS4.Nested.NestedAlignedPrincipalCut IS4.Nested.NestedPrincipalModalCut.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity
+  Nested.NestedStructural Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedAlignedCut
+  Nested.NestedCutAlignment Nested.NestedCutFormula Nested.NestedCutLeft Nested.NestedCutRightOutput Nested.NestedCutRightInput
+  Nested.NestedOutputViews Nested.NestedPrincipalView Nested.NestedAlignedPrincipalCut Nested.NestedPrincipalModalCut.
 Import ListNotations.
 
 Lemma introduced_cut_for_right : forall R k,

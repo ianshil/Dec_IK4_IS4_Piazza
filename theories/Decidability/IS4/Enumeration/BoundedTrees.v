@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Decidability.Pruning.MarkedPruning IS4.Kruskal.FiniteKruskalLabels.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Decidability.Pruning.MarkedPruning Kruskal.FiniteKruskalLabels.
 Import ListNotations.
 
 (** Only input sets are normalized. Child order, repeated children, and

@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Arith.Wf_nat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus
-  IK4.Nested.NestedIdentity IK4.Nested.NestedProofInduction IK4.Nested.NestedRetainedCalculus IK4.Nested.NestedCutAlignment
-  IK4.Nested.NestedAlignedCut IK4.Nested.NestedCutFormula IK4.Nested.NestedCutLeft IK4.Nested.NestedPrincipalView
-  IK4.Nested.NestedIntroducedCut IK4.Nested.CutReduction.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedCutAlignment
+  Nested.NestedAlignedCut Nested.NestedCutFormula Nested.NestedCutLeft Nested.NestedPrincipalView
+  Nested.NestedIntroducedCut Nested.CutReduction.
 Import ListNotations.
 
 (** The left side of the lexicographic cut induction. Once the last left

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation.
-From IK4V2 Require Export Foundations.Syntax.
-From IK4V2 Require Export IK4.Axiomatic.Consequence
-  IK4.Axiomatic.AxiomaticLists IK4.Axiomatic.ModalConsequence.
+From IK4 Require Export Foundations.Syntax.
+From IK4 Require Export Axiomatic.Consequence
+  Axiomatic.AxiomaticLists Axiomatic.ModalConsequence.
 Import ListNotations.
 
 (** A syntactic implication calculus.  Every modal lifting below applies

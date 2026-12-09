@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import Foundations.Syntax IS4.Axiomatic.AxiomaticLists.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents.
+From IS4 Require Import Foundations.Syntax Axiomatic.AxiomaticLists.
+From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** Every node contributes its input requirements.  The output is deliberately

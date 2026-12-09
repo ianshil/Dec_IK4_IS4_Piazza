@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.NestedCutAlignment.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.NestedCutAlignment.
 Import ListNotations.
 
 Lemma ca_left_output_formula : forall A c Gamma F ts R C,

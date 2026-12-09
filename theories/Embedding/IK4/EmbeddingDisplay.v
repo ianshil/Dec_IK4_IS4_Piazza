@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Arith.PeanoNat Arith.Compare_dec Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding
-  IK4.Embedding.EmbeddingDecision IK4.Embedding.EmbeddingComposition.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding
+  Embedding.EmbeddingDecision Embedding.EmbeddingComposition.
 Import ListNotations.
 
 Definition lookup_equiv (s t : option tree) : Prop :=

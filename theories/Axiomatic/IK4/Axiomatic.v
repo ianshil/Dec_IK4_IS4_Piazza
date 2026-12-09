@@ -1,4 +1,4 @@
-From IK4V2 Require Import Foundations.Syntax.
+From IK4 Require Import Foundations.Syntax.
 
 (** The intuitionistic normal modal axiomatization of IK4.  Necessitation
     applies only to theorems, never to open assumptions. *)

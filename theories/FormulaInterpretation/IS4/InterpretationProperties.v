@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From PiazzaIS4 Require Export IS4.FormulaTranslation.HilbertTools
-  IS4.FormulaTranslation.Interpretation.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents.
+From IS4 Require Export FormulaTranslation.HilbertTools
+  FormulaTranslation.Interpretation.
+From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 Lemma formula_reading_output_free : forall t,

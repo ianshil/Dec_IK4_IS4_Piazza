@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedIdentity IS4.Nested.NestedProofInduction IS4.Nested.CutReduction.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity Nested.NestedProofInduction Nested.CutReduction.
 Import ListNotations.
 
 (** Retaining a principal input is an instance of the existing set-based

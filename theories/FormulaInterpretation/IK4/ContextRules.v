@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.FormulaTranslation.InterpretationProperties
-  IK4.FormulaTranslation.Propositional IK4.Nested.NestedSequents.
+From IK4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.Propositional Nested.NestedSequents.
 Import ListNotations.
 
 Lemma c_conj_replace_fact : forall G xs A B ys,

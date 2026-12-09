@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.MarkedPruningSets
-  IK4.Decidability.Pruning.MarkedPruningFactorisation IK4.Decidability.Pruning.PremiseOrigins IK4.Decidability.Pruning.FiniteSupportMarks.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningSets
+  Decidability.Pruning.MarkedPruningFactorisation Decidability.Pruning.PremiseOrigins Decidability.Pruning.FiniteSupportMarks.
 Import ListNotations.
 
 (** Each premise has its own origin map and its own chosen embedding.

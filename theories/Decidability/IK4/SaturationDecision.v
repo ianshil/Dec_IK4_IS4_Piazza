@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Decidability.FiniteBases IK4.Decidability.Saturation
-  IK4.Decidability.SaturationCompleteness.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.FiniteBases Decidability.Saturation
+  Decidability.SaturationCompleteness.
 Import ListNotations.
 
 Lemma saturated_basis_full : forall Phi, Forall full (saturated_basis Phi).

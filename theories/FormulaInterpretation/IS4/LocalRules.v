@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import IS4.FormulaTranslation.InterpretationProperties
-  IS4.FormulaTranslation.Propositional IS4.Nested.NestedSequents.
+From IS4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.Propositional Nested.NestedSequents.
 Import ListNotations.
 
 Lemma reading_and_input : forall Gamma o ts A B,

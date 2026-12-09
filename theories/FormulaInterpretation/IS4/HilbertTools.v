@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation.
-From PiazzaIS4 Require Export Foundations.Syntax.
-From PiazzaIS4 Require Export IS4.Axiomatic.Consequence
-  IS4.Axiomatic.AxiomaticLists IS4.Axiomatic.ModalConsequence.
+From IS4 Require Export Foundations.Syntax.
+From IS4 Require Export Axiomatic.Consequence
+  Axiomatic.AxiomaticLists Axiomatic.ModalConsequence.
 Import ListNotations.
 
 (** A syntactic implication calculus.  Every modal lifting below applies

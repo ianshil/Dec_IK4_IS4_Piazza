@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List.
 From KruskalAfProp Require Import almost_full.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.Embedding IS4.Kruskal.Kruskal IS4.Decidability.FiniteBases.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.Embedding Kruskal.Kruskal Decidability.FiniteBases.
 
 (** The first argument is the larger represented upward closure, hence
     the recursive successor of the second argument. Its strictness has

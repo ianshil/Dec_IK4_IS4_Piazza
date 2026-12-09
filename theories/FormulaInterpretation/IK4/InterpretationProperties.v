@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Export IK4.FormulaTranslation.HilbertTools
-  IK4.FormulaTranslation.Interpretation.
-From IK4V2 Require Import IK4.Nested.NestedSequents.
+From IK4 Require Export FormulaTranslation.HilbertTools
+  FormulaTranslation.Interpretation.
+From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 Lemma formula_reading_output_free : forall t,

@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Decidability.Pruning.PruningContexts IK4.Decidability.Pruning.RulePruning IK4.Nested.Subformula.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning Nested.Subformula.
 Import ListNotations.
 
 (** Executable zippers at every vertex, retaining sibling occurrences. *)

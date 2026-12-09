@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Embedding.Embedding IK4.Decidability.FiniteBases
-  IK4.Decidability.PredecessorBases IK4.Decidability.PredecessorSoundness IK4.Decidability.SaturationStep.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Embedding.Embedding Decidability.FiniteBases
+  Decidability.PredecessorBases Decidability.PredecessorSoundness Decidability.SaturationStep.
 Import ListNotations.
 
 (** Closure under rules refers to each ordered premise independently. In

@@ -1,5 +1,5 @@
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Export IS4.Axiomatic.Axiomatic.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Export Axiomatic.Axiomatic.
 
 (** Auxiliary syntactic derivability from temporary assumptions.  Closed
     Hilbert theorems may be used under assumptions, but necessitation is

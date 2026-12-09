@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Axiomatic.Consequence IS4.Axiomatic.AxiomaticLists.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Axiomatic.Consequence Axiomatic.AxiomaticLists.
 Import ListNotations.
 
 (** Modal lifting only boxes discharged proofs or already boxed assumptions. *)

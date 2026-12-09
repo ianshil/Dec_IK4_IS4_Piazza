@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Arith.Wf_nat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus
-  IS4.Nested.NestedIdentity IS4.Nested.NestedProofInduction IS4.Nested.NestedRetainedCalculus IS4.Nested.NestedCutAlignment
-  IS4.Nested.NestedAlignedCut IS4.Nested.NestedCutFormula IS4.Nested.NestedCutLeft IS4.Nested.NestedPrincipalView
-  IS4.Nested.NestedIntroducedCut IS4.Nested.CutReduction.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedCutAlignment
+  Nested.NestedAlignedCut Nested.NestedCutFormula Nested.NestedCutLeft Nested.NestedPrincipalView
+  Nested.NestedIntroducedCut Nested.CutReduction.
 Import ListNotations.
 
 (** The left side of the lexicographic cut induction. Once the last left

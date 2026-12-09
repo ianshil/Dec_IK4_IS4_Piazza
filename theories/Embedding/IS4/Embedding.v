@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses.
 Import ListNotations.
 
 Definition shared_endpoint_image (f : address -> address)

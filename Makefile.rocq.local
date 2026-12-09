@@ -1,0 +1,2 @@
+# A load-path change can rename a compiled library even when its source is unchanged.
+$(VFILES:.v=.vo) $(VFILES:.v=.vos) $(VFILES:.v=.vok): _CoqProject

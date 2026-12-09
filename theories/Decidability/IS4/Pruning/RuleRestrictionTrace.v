@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Embedding.TreeAddresses
-  IS4.Embedding.Embedding IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.MarkedPruningSets IS4.Decidability.Pruning.MarkedPruningEmbedding
-  IS4.Decidability.Pruning.PruningContexts IS4.Decidability.Pruning.RulePruning.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Embedding.TreeAddresses
+  Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningSets Decidability.Pruning.MarkedPruningEmbedding
+  Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning.
 Import ListNotations.
 
 Definition trace_context c mark keep := prune_context mark (select_inputs keep) c.

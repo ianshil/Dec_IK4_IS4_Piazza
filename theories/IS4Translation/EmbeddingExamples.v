@@ -1,6 +1,6 @@
-From IK4V2 Require Import Foundations.Syntax IK4.Axiomatic.Axiomatic.
-From IK4V2 Require Import IS4.Axiomatic IS4.Translation
-  IS4.Embedding IS4.Decidability.
+From IK4 Require Import Foundations.Syntax Axiomatic.Axiomatic.
+From IS4Translation Require Import Axiomatic Translation
+  Embedding Decidability.
 
 (** This small computation checks recursive translation under implications
     and mixed modalities. The decision examples below use the proved

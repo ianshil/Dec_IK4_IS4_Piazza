@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Decidability.Pruning.PruningContexts IS4.Decidability.Pruning.RulePruning IS4.Nested.Subformula.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning Nested.Subformula.
 Import ListNotations.
 
 (** Executable zippers at every vertex, retaining sibling occurrences. *)

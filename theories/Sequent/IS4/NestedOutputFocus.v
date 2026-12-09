@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 Lemma outputs_list_unique_split : forall before s after before' t after',

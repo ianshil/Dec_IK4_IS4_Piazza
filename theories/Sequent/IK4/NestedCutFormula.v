@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.NestedCutAlignment.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.NestedCutAlignment.
 Import ListNotations.
 
 Lemma ca_left_output_formula : forall A c Gamma F ts R C,

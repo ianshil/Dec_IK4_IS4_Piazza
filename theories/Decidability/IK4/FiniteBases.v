@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool Sorting.Sorted Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Subformula IK4.Embedding.Embedding IK4.Embedding.EmbeddingDecision IK4.Embedding.EmbeddingComposition.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Subformula Embedding.Embedding Embedding.EmbeddingDecision Embedding.EmbeddingComposition.
 Import ListNotations.
 
 Definition sequent_embeddingb (S T : tree) : bool :=

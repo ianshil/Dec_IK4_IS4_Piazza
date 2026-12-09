@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedStructural IK4.Embedding.TreeAddresses IK4.Embedding.Embedding
-  IK4.Embedding.EmbeddingComposition IK4.Embedding.EmbeddingDisplay IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.MarkedPruningEmbedding
-  IK4.Decidability.Pruning.MarkedPruningSets IK4.Decidability.Pruning.PruningContexts.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedStructural Embedding.TreeAddresses Embedding.Embedding
+  Embedding.EmbeddingComposition Embedding.EmbeddingDisplay Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningEmbedding
+  Decidability.Pruning.MarkedPruningSets Decidability.Pruning.PruningContexts.
 Import ListNotations.
 
 (** Filtering occurrences, rather than subtracting a principal formula,

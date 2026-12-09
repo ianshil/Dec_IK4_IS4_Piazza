@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Embedding.Embedding IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.MarkedPruningEmbedding
-  IS4.Embedding.EmbeddingFactorisation.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningEmbedding
+  Embedding.EmbeddingFactorisation.
 Import ListNotations.
 
 (** Protecting an embedding's image and the inputs it needs lets it factor

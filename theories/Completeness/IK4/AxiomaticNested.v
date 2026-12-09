@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Axiomatic.Axiomatic
-  IK4.Nested.NestedIdentity IK4.Nested.NestedStructural IK4.Nested.NestedWeakening IK4.Nested.NestedRetaining IK4.Nested.CutReduction
-  IK4.Nested.NestedCutAdmissibility.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Axiomatic.Axiomatic
+  Nested.NestedIdentity Nested.NestedStructural Nested.NestedWeakening Nested.NestedRetaining Nested.CutReduction
+  Nested.NestedCutAdmissibility.
 Import ListNotations.
 
 Lemma nested_root_cut : forall Gamma A B,

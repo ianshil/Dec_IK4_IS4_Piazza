@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Embedding.TreeAddresses
-  IK4.Embedding.Embedding IK4.Nested.NestedSimulation IK4.Nested.NestedSimulationProof.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Embedding.TreeAddresses
+  Embedding.Embedding Nested.NestedSimulation Nested.NestedSimulationProof.
 Import ListNotations.
 
 (** Convert concrete address lookup into the context presentation used by

@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Bool.Bool Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula IS4.Decidability.Enumeration.RuleSize
-  IS4.Decidability.Enumeration.RuleNormalization IS4.Decidability.Enumeration.RuleTemplateEnumeration IS4.Decidability.Enumeration.NormalizedTemplateCoverage
-  IS4.Embedding.Embedding IS4.Embedding.EmbeddingDisplay IS4.Decidability.Pruning.FiniteSupport.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.Enumeration.RuleSize
+  Decidability.Enumeration.RuleNormalization Decidability.Enumeration.RuleTemplateEnumeration Decidability.Enumeration.NormalizedTemplateCoverage
+  Embedding.Embedding Embedding.EmbeddingDisplay Decidability.Pruning.FiniteSupport.
 Import ListNotations.
 
 (** A finite list of actual inferences. The conclusion bound is checked

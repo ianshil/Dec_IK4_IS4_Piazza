@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia Classes.RelationClasses.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Embedding.Embedding IS4.Embedding.EmbeddingDecision.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Embedding.EmbeddingDecision.
 Import ListNotations.
 
 Lemma prefix_nil : forall a, address_prefix [] a.

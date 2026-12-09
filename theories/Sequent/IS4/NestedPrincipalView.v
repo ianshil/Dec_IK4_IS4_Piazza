@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus
-  IS4.Nested.NestedIdentity IS4.Nested.NestedProofInduction IS4.Nested.NestedRetainedCalculus IS4.Nested.NestedOutputViews.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedOutputViews.
 Import ListNotations.
 
 Definition DiamondIntroduced B n L := exists outer path t,

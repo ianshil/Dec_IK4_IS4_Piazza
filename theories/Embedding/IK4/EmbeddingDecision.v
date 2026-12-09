@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding.
 Import ListNotations.
 
 Definition dec_and (P Q : Prop) (p : {P}+{~P}) (q : {Q}+{~Q}) :

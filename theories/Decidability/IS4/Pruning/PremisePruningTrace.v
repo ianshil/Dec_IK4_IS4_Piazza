@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Embedding.TreeAddresses
-  IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.PruningContexts IS4.Decidability.Pruning.RulePruning IS4.Decidability.Pruning.RuleRestrictionTrace IS4.Decidability.Pruning.PremiseOrigins
-  IS4.Decidability.Pruning.ModalPruningOrigins.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Embedding.TreeAddresses
+  Decidability.Pruning.MarkedPruning Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning Decidability.Pruning.RuleRestrictionTrace Decidability.Pruning.PremiseOrigins
+  Decidability.Pruning.ModalPruningOrigins.
 Import ListNotations.
 
 Lemma trace_inputs_all : forall c Gamma,

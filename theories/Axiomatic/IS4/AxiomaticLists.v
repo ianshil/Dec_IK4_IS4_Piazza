@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Axiomatic.Consequence.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Axiomatic.Consequence.
 Import ListNotations.
 
 (** Finite conjunctions used by the nested-sequent formula interpretation. *)

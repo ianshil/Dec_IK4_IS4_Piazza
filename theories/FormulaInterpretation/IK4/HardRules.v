@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.FormulaTranslation.HilbertTools
-  IK4.FormulaTranslation.Interpretation IK4.FormulaTranslation.Propositional.
-From IK4V2 Require Import IK4.Nested.NestedSequents.
+From IK4 Require Import FormulaTranslation.HilbertTools
+  FormulaTranslation.Interpretation FormulaTranslation.Propositional.
+From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** A replacement has two directions: its input requirement grows, while

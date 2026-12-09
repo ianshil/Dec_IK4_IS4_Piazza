@@ -1,6 +1,6 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Axiomatic.Axiomatic IK4.Nested.Calculus
-  IK4.Completeness.AxiomaticNested IK4.FormulaTranslation.Rules.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Axiomatic.Axiomatic Nested.Calculus
+  Completeness.AxiomaticNested FormulaTranslation.Rules.
 
 (** Equivalence of theoremhood is entirely proof-theoretic.  The forward
     direction represents the Hilbert axioms and inference rules in the

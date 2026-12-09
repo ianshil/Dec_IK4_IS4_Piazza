@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Introduction lemmas for proofs of the existing calculus. *)

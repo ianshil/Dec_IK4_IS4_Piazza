@@ -49,4 +49,5 @@ Makefile.rocq
 Makefile.rocq.conf
 .DS_Store
 /Makefile.rocq.*
+!/Makefile.rocq.local
 /_opam/

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Kruskal.FiniteKruskalLabels IS4.Decidability.Enumeration.BoundedTrees
-  IS4.Decidability.Enumeration.RuleNormalization IS4.Decidability.Enumeration.ContextEnumeration.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Kruskal.FiniteKruskalLabels Decidability.Enumeration.BoundedTrees
+  Decidability.Enumeration.RuleNormalization Decidability.Enumeration.ContextEnumeration.
 Import ListNotations.
 
 Definition contexts_at_most (Phi : list formula) (n : nat) : list context :=

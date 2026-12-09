@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus
-  IK4.Nested.NestedIdentity IK4.Nested.NestedStructural IK4.Nested.NestedWeakening IK4.Nested.NestedRetaining IK4.Nested.NestedProofInduction
-  IK4.Nested.NestedCutAlignment IK4.Nested.NestedAlignedCut IK4.Nested.NestedCutLeft IK4.Nested.NestedCutRightOutput IK4.Nested.CutReduction.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedStructural Nested.NestedWeakening Nested.NestedRetaining Nested.NestedProofInduction
+  Nested.NestedCutAlignment Nested.NestedAlignedCut Nested.NestedCutLeft Nested.NestedCutRightOutput Nested.CutReduction.
 Import ListNotations.
 
 (** A right input rule commutes with cut when its principal input is present

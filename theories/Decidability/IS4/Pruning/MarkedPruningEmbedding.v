@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses
-  IS4.Embedding.Embedding IS4.Embedding.EmbeddingComposition IS4.Embedding.OrderedEmbedding IS4.Decidability.Pruning.MarkedPruning.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses
+  Embedding.Embedding Embedding.EmbeddingComposition Embedding.OrderedEmbedding Decidability.Pruning.MarkedPruning.
 Import ListNotations.
 
 Definition marked_coverage (mark : address -> bool)

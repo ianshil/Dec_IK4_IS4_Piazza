@@ -1,5 +1,5 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Export IK4.Axiomatic.Consequence.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Export Axiomatic.Consequence.
 
 (** IS4 is IK4 with the two reflexivity schemes.  The schemes below are
     constructors of the object logic, not additional assumptions of Rocq. *)

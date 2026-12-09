@@ -2,7 +2,7 @@
 # Recursive builds share Rocq's dependency file. Each can still compile with -j.
 .NOTPARALLEL:
 
-PROJECTS := Version2 Piazza_IS4
+PROJECTS := ik4 is4
 CHECKS := $(addprefix check-,$(PROJECTS))
 CLEANS := $(addprefix clean-,$(PROJECTS))
 
@@ -18,11 +18,11 @@ check: Makefile.rocq
 	+$(MAKE) -f $< validate
 
 # The optional per-development targets use the same manifest and build rules.
-Version2_namespace := IK4V2
-Piazza_IS4_namespace := PiazzaIS4
+ik4_namespaces := IK4|IS4Translation
+is4_namespaces := IS4
 sources := $(shell sed -n '/\.v$$/p' _CoqProject)
-project_patterns = $(shell awk -v ns='$($*_namespace)' \
-	'$$1 == "-Q" && ($$3 == ns || index($$3, ns ".") == 1) {print $$2 "/%"}' _CoqProject)
+project_patterns = $(shell awk \
+	'$$1 == "-Q" && $$3 ~ /^($($*_namespaces))([.]|$$)/ {print $$2 "/%"}' _CoqProject)
 project_sources = $(filter $(project_patterns),$(sources))
 
 $(PROJECTS): %: Makefile.rocq

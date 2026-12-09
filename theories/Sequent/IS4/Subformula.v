@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** All input and output occurrences, including those in modal children.

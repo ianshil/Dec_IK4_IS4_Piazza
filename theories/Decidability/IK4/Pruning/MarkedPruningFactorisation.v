@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.MarkedPruningEmbedding
-  IK4.Embedding.EmbeddingFactorisation.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningEmbedding
+  Embedding.EmbeddingFactorisation.
 Import ListNotations.
 
 (** Protecting an embedding's image and the inputs it needs lets it factor

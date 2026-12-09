@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Embedding.TreeAddresses IS4.Embedding.Embedding.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Embedding.TreeAddresses Embedding.Embedding.
 Import ListNotations.
 
 Lemma tree_within_subtree : forall Phi a C D,

@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Work directly with raw rule instances while treating changes of display

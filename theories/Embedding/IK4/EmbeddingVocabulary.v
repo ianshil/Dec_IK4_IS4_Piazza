@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Subformula IK4.Embedding.TreeAddresses IK4.Embedding.Embedding.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Subformula Embedding.TreeAddresses Embedding.Embedding.
 Import ListNotations.
 
 Lemma tree_within_subtree : forall Phi a C D,

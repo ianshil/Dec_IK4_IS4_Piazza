@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula IS4.Embedding.Embedding IS4.Decidability.FiniteBases IS4.Kruskal.Kruskal
-  IS4.Decidability.CertifiedIteration IS4.Decidability.BasisTermination IS4.Decidability.SaturationStep.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Embedding.Embedding Decidability.FiniteBases Kruskal.Kruskal
+  Decidability.CertifiedIteration Decidability.BasisTermination Decidability.SaturationStep.
 Import ListNotations.
 
 Definition saturation_valid (Phi : list formula) (K : list tree) : Prop :=

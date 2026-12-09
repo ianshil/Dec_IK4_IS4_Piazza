@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.FormulaTranslation.InterpretationProperties
-  IS4.FormulaTranslation.LocalRules IS4.FormulaTranslation.ContextRules
-  IS4.FormulaTranslation.HardRules IS4.FormulaTranslation.ModalPropagation
-  IS4.FormulaTranslation.DiamondPropagation.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus.
+From IS4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.LocalRules FormulaTranslation.ContextRules
+  FormulaTranslation.HardRules FormulaTranslation.ModalPropagation
+  FormulaTranslation.DiamondPropagation.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 Lemma reading_positive_context_theorem : forall c t,

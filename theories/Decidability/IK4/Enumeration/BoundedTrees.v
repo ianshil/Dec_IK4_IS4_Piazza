@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Subformula IK4.Decidability.Pruning.MarkedPruning IK4.Kruskal.FiniteKruskalLabels.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Subformula Decidability.Pruning.MarkedPruning Kruskal.FiniteKruskalLabels.
 Import ListNotations.
 
 (** Only input sets are normalized. Child order, repeated children, and

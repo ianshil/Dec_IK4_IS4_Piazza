@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Decidability.Pruning.MarkedPruning.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.MarkedPruning.
 Import ListNotations.
 
 (** A finite list describes a set of protected occurrences. Repeated

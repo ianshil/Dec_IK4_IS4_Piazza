@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedSimulation IK4.Nested.NestedSimulationProof.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedSimulation Nested.NestedSimulationProof.
 Import ListNotations.
 
 Lemma shift_forall2_member : forall ts us,

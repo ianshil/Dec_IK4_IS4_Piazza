@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Axiomatic.Consequence IK4.Axiomatic.AxiomaticLists.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Axiomatic.Consequence Axiomatic.AxiomaticLists.
 Import ListNotations.
 
 (** Modal lifting only boxes discharged proofs or already boxed assumptions. *)

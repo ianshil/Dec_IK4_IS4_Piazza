@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus
-  IK4.Nested.NestedIdentity IK4.Nested.NestedProofInduction IK4.Nested.NestedRetainedCalculus IK4.Nested.NestedOutputViews.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedOutputViews.
 Import ListNotations.
 
 Definition DiamondIntroduced B n L := exists outer path t,

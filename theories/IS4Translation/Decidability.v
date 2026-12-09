@@ -1,7 +1,7 @@
 From Stdlib Require Import Bool.Bool.
-From IK4V2 Require Import Foundations.Syntax IK4.Axiomatic.Axiomatic
-  IK4.Decidability.AxiomaticDecision.
-From IK4V2 Require Import IS4.Translation IS4.Axiomatic IS4.Embedding.
+From IK4 Require Import Foundations.Syntax Axiomatic.Axiomatic
+  Decidability.AxiomaticDecision.
+From IS4Translation Require Import Translation Axiomatic Embedding.
 
 (** The embedding transfers any decision procedure for axiomatic IK4 to
     axiomatic IS4. Both the positive and the negative answers are certified. *)
@@ -14,7 +14,7 @@ Proof.
   - right. intro H. apply HN. now apply is4_derivation_translation.
 Defined.
 
-(** Version2 supplies a purely syntactic, axiom-free IK4 Hilbert decider. *)
+(** The IK4 Hilbert decider follows from the syntactic equivalence. *)
 Definition is4_hilbert_dec (A : formula) :
     {is4_hilbert A} + {~ is4_hilbert A} :=
   is4_dec_from_ik4 ik4_hilbert_dec A.

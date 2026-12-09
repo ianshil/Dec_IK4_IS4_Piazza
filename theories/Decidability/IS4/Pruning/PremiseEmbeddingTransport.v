@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Embedding.Embedding IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.MarkedPruningSets
-  IS4.Decidability.Pruning.MarkedPruningFactorisation IS4.Decidability.Pruning.PremiseOrigins IS4.Decidability.Pruning.FiniteSupportMarks.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningSets
+  Decidability.Pruning.MarkedPruningFactorisation Decidability.Pruning.PremiseOrigins Decidability.Pruning.FiniteSupportMarks.
 Import ListNotations.
 
 (** Each premise has its own origin map and its own chosen embedding.

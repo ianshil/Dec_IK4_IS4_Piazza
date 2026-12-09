@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Embedding.Embedding IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.MarkedPruningSets.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningSets.
 Import ListNotations.
 
 (** Only inherited premise vertices contribute a conclusion origin. Fresh

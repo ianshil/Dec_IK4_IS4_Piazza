@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses
-  IK4.Embedding.Embedding IK4.Embedding.EmbeddingComposition IK4.Embedding.OrderedEmbedding.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses
+  Embedding.Embedding Embedding.EmbeddingComposition Embedding.OrderedEmbedding.
 Import ListNotations.
 
 (** If an embedding's vertices survive in an embedded restriction, its

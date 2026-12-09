@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses
-  IS4.Embedding.Embedding IS4.Embedding.EmbeddingComposition.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses
+  Embedding.Embedding Embedding.EmbeddingComposition.
 Import ListNotations.
 
 (** An auxiliary unrooted map. Prefix reflection and separation of sibling

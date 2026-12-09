@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.PruningContexts IK4.Decidability.Pruning.RulePruning
-  IK4.Decidability.Pruning.PremiseOrigins.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.MarkedPruning Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning
+  Decidability.Pruning.PremiseOrigins.
 Import ListNotations.
 
 (** Remove the new first child at the distinguished rule node. Addresses

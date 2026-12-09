@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula IS4.Decidability.FiniteBases IS4.Decidability.Saturation
-  IS4.Decidability.SaturationCompleteness.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.FiniteBases Decidability.Saturation
+  Decidability.SaturationCompleteness.
 Import ListNotations.
 
 Lemma saturated_basis_full : forall Phi, Forall full (saturated_basis Phi).

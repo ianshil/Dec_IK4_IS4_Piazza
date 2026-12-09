@@ -1,6 +1,6 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Axiomatic.Axiomatic.
-From IK4V2 Require Import IS4.Translation IS4.Axiomatic IS4.TranslatedModalAxioms IS4.TranslationIdentity.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Axiomatic.Axiomatic.
+From IS4Translation Require Import Translation Axiomatic TranslatedModalAxioms TranslationIdentity.
 
 (** Each IK4 axiom remains derivable after translating its modalities. *)
 Theorem translated_ik4_axiom : forall A,

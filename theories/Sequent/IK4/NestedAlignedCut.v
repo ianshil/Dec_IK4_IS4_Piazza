@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedProofInduction IK4.Nested.CutReduction IK4.Nested.NestedBottom
-  IK4.Nested.NestedCutAlignment IK4.Nested.NestedRetainedCalculus.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedProofInduction Nested.CutReduction Nested.NestedBottom
+  Nested.NestedCutAlignment Nested.NestedRetainedCalculus.
 Import ListNotations.
 
 Definition AlignedCut A h k := forall L R C,

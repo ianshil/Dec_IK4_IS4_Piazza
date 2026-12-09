@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses
-  IS4.Embedding.Embedding IS4.Embedding.EmbeddingComposition IS4.Embedding.OrderedEmbedding.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses
+  Embedding.Embedding Embedding.EmbeddingComposition Embedding.OrderedEmbedding.
 Import ListNotations.
 
 (** If an embedding's vertices survive in an embedded restriction, its

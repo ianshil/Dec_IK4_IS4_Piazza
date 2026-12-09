@@ -1,10 +1,10 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedIdentity IS4.Nested.NestedStructural IS4.Nested.NestedWeakening
-  IS4.Nested.NestedProofInduction IS4.Nested.CutReduction IS4.Nested.NestedCutAlignment IS4.Nested.NestedAlignedCut
-  IS4.Nested.NestedOutputViews IS4.Nested.NestedCutRightOutput IS4.Nested.NestedCutRightInput IS4.Nested.NestedPrincipalCut
-  IS4.Nested.NestedAlignedPrincipalCut IS4.Nested.NestedSimulation IS4.Nested.NestedSimulationProof IS4.Nested.NestedShiftGeometry
-  IS4.Nested.NestedPrincipalView IS4.Nested.NestedOutputFocus IS4.Nested.NestedBottom.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity Nested.NestedStructural Nested.NestedWeakening
+  Nested.NestedProofInduction Nested.CutReduction Nested.NestedCutAlignment Nested.NestedAlignedCut
+  Nested.NestedOutputViews Nested.NestedCutRightOutput Nested.NestedCutRightInput Nested.NestedPrincipalCut
+  Nested.NestedAlignedPrincipalCut Nested.NestedSimulation Nested.NestedSimulationProof Nested.NestedShiftGeometry
+  Nested.NestedPrincipalView Nested.NestedOutputFocus Nested.NestedBottom.
 Import ListNotations.
 
 Lemma modal_ca_add_all : forall A B L R C,

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Subformula IK4.Kruskal.FiniteKruskalLabels IK4.Decidability.Enumeration.BoundedTrees
-  IK4.Decidability.Enumeration.RuleNormalization IK4.Decidability.Enumeration.ContextEnumeration.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Subformula Kruskal.FiniteKruskalLabels Decidability.Enumeration.BoundedTrees
+  Decidability.Enumeration.RuleNormalization Decidability.Enumeration.ContextEnumeration.
 Import ListNotations.
 
 Definition contexts_at_most (Phi : list formula) (n : nat) : list context :=

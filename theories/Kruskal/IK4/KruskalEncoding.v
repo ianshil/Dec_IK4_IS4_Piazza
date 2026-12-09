@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
 From KruskalTrees Require Import ltree.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** The Boolean marks the root of a complete encoding. Every child is

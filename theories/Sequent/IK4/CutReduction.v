@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedIdentity IK4.Nested.NestedStructural IK4.Nested.NestedOccurrences.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity Nested.NestedStructural Nested.NestedOccurrences.
 Import ListNotations.
 
 (** The cut schema of Lyon, Theorem 4.6, specialised to Piazza's calculus.

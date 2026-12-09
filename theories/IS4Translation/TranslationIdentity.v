@@ -1,5 +1,5 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IS4.Axiomatic IS4.Translation.
+From IK4 Require Import Foundations.Syntax.
+From IS4Translation Require Import Axiomatic Translation.
 
 (** Propositional congruence inside the IS4 Hilbert calculus. *)
 Lemma s4_and_mono : forall A A' B B',

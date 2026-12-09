@@ -1,12 +1,12 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import Foundations.Syntax
-  IS4.Nested.NestedSequents IS4.Nested.Calculus
-  IS4.Nested.NestedIdentity IS4.Nested.NestedShiftGeometry
-  IS4.Embedding.EmbeddingDecision
-  IS4.Decidability.Enumeration.RuleTemplateEnumeration
-  IS4.Completeness.AxiomaticNested
-  IS4.Completeness.SyntacticEquivalence
-  IS4.Decidability.AxiomaticDecision IS4.Decidability.SaturationDecision.
+From IS4 Require Import Foundations.Syntax
+  Nested.NestedSequents Nested.Calculus
+  Nested.NestedIdentity Nested.NestedShiftGeometry
+  Embedding.EmbeddingDecision
+  Decidability.Enumeration.RuleTemplateEnumeration
+  Completeness.AxiomaticNested
+  Completeness.SyntacticEquivalence
+  Decidability.AxiomaticDecision Decidability.SaturationDecision.
 Import ListNotations.
 
 (** Reflexivity is present in the raw calculus on a single node. *)

@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedIdentity IK4.Nested.NestedStructural IK4.Nested.NestedOccurrences
-  IK4.Nested.MultisetTranslation IK4.Nested.CutReduction.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity Nested.NestedStructural Nested.NestedOccurrences
+  Nested.MultisetTranslation Nested.CutReduction.
 Import ListNotations.
 
 Definition aligned_inputs A o Gamma Delta Xi :=

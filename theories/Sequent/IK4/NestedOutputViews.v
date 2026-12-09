@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedStructural IK4.Nested.NestedOccurrences.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedStructural Nested.NestedOccurrences.
 Import ListNotations.
 
 (** These operations act at every output marker. On the full sequents of

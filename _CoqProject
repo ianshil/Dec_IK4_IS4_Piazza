@@ -1,21 +1,21 @@
--Q theories/Axiomatic/IK4 IK4V2.IK4.Axiomatic
--Q theories/Axiomatic/IS4 PiazzaIS4.IS4.Axiomatic
--Q theories/Completeness/IK4 IK4V2.IK4.Completeness
--Q theories/Completeness/IS4 PiazzaIS4.IS4.Completeness
--Q theories/Decidability/IK4 IK4V2.IK4.Decidability
--Q theories/Decidability/IS4 PiazzaIS4.IS4.Decidability
--Q theories/Embedding/IK4 IK4V2.IK4.Embedding
--Q theories/Embedding/IS4 PiazzaIS4.IS4.Embedding
--Q theories/FormulaInterpretation/IK4 IK4V2.IK4.FormulaTranslation
--Q theories/FormulaInterpretation/IS4 PiazzaIS4.IS4.FormulaTranslation
--Q theories/IS4Translation IK4V2.IS4
--Q theories/Kruskal/IK4 IK4V2.IK4.Kruskal
--Q theories/Kruskal/IS4 PiazzaIS4.IS4.Kruskal
--Q theories/Sequent/IK4 IK4V2.IK4.Nested
--Q theories/Sequent/IS4 PiazzaIS4.IS4.Nested
--Q theories/Syntax/IK4 IK4V2.Foundations
--Q theories/Syntax/IS4 PiazzaIS4.Foundations
--Q theories/Validation/IS4 PiazzaIS4
+-Q theories/Axiomatic/IK4 IK4.Axiomatic
+-Q theories/Axiomatic/IS4 IS4.Axiomatic
+-Q theories/Completeness/IK4 IK4.Completeness
+-Q theories/Completeness/IS4 IS4.Completeness
+-Q theories/Decidability/IK4 IK4.Decidability
+-Q theories/Decidability/IS4 IS4.Decidability
+-Q theories/Embedding/IK4 IK4.Embedding
+-Q theories/Embedding/IS4 IS4.Embedding
+-Q theories/FormulaInterpretation/IK4 IK4.FormulaTranslation
+-Q theories/FormulaInterpretation/IS4 IS4.FormulaTranslation
+-Q theories/IS4Translation IS4Translation
+-Q theories/Kruskal/IK4 IK4.Kruskal
+-Q theories/Kruskal/IS4 IS4.Kruskal
+-Q theories/Sequent/IK4 IK4.Nested
+-Q theories/Sequent/IS4 IS4.Nested
+-Q theories/Syntax/IK4 IK4.Foundations
+-Q theories/Syntax/IS4 IS4.Foundations
+-Q theories/Validation/IS4 IS4
 
 theories/Syntax/IK4/Syntax.v
 theories/Sequent/IK4/NestedSequents.v

@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Embedding.TreeAddresses IS4.Embedding.Embedding.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Embedding.TreeAddresses Embedding.Embedding.
 Import ListNotations.
 
 Definition dec_and (P Q : Prop) (p : {P}+{~P}) (q : {Q}+{~Q}) :

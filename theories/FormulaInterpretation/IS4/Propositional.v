@@ -1,4 +1,4 @@
-From PiazzaIS4 Require Export IS4.FormulaTranslation.HilbertTools.
+From IS4 Require Export FormulaTranslation.HilbertTools.
 
 (** Small proof-producing automation for the intuitionistic propositional
     steps in the interpretation. Modal formulas are treated as atoms. *)

@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedIdentity IS4.Nested.NestedStructural IS4.Nested.NestedOccurrences IS4.Nested.CutReduction.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity Nested.NestedStructural Nested.NestedOccurrences Nested.CutReduction.
 Import ListNotations.
 
 (** Output reassignment changes neither inputs nor the underlying tree. *)

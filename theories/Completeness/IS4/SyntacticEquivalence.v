@@ -1,6 +1,6 @@
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Axiomatic.Axiomatic IS4.Nested.Calculus
-  IS4.Completeness.AxiomaticNested IS4.FormulaTranslation.Rules.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Axiomatic.Axiomatic Nested.Calculus
+  Completeness.AxiomaticNested FormulaTranslation.Rules.
 
 (** Equivalence of theoremhood is entirely proof-theoretic.  The forward
     direction represents the Hilbert axioms and inference rules in the

@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.PruningContexts IK4.Decidability.Pruning.RulePruning.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses Decidability.Pruning.MarkedPruning Decidability.Pruning.PruningContexts Decidability.Pruning.RulePruning.
 Import ListNotations.
 
 (** None identifies a newly generated modal node. Every inherited node

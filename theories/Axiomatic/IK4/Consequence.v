@@ -1,5 +1,5 @@
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Export IK4.Axiomatic.Axiomatic.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Export Axiomatic.Axiomatic.
 
 (** Auxiliary syntactic derivability from temporary assumptions.  Closed
     Hilbert theorems may be used under assumptions, but necessitation is

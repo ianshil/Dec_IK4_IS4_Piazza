@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Import Foundations.Syntax.
+From IK4 Require Import Foundations.Syntax.
 Import ListNotations.
 Scheme All for list.
 

@@ -1,10 +1,10 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Embedding.TreeAddresses IK4.Embedding.Embedding
-  IK4.Embedding.EmbeddingComposition IK4.Embedding.EmbeddingDisplay IK4.Embedding.EmbeddingVocabulary
-  IK4.Decidability.Pruning.MarkedPruning IK4.Decidability.Pruning.MarkedPruningSets IK4.Decidability.Pruning.MarkedPruningEmbedding IK4.Decidability.Pruning.RulePruning
-  IK4.Decidability.Pruning.RuleRestrictionTrace IK4.Decidability.Pruning.PremiseOrigins IK4.Decidability.Pruning.FiniteSupportMarks
-  IK4.Decidability.Pruning.PremisePruningTrace IK4.Decidability.Pruning.PremiseEmbeddingTransport.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Embedding.TreeAddresses Embedding.Embedding
+  Embedding.EmbeddingComposition Embedding.EmbeddingDisplay Embedding.EmbeddingVocabulary
+  Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningSets Decidability.Pruning.MarkedPruningEmbedding Decidability.Pruning.RulePruning
+  Decidability.Pruning.RuleRestrictionTrace Decidability.Pruning.PremiseOrigins Decidability.Pruning.FiniteSupportMarks
+  Decidability.Pruning.PremisePruningTrace Decidability.Pruning.PremiseEmbeddingTransport.
 Import ListNotations.
 
 Definition basis_nodes (Bs : list tree) : nat :=

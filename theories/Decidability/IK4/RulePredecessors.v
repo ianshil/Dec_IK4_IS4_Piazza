@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Bool.Bool Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula
-  IK4.Embedding.Embedding IK4.Embedding.EmbeddingDecision IK4.Decidability.Enumeration.RuleTemplateEnumeration IK4.Decidability.Pruning.FiniteSupport
-  IK4.Decidability.Enumeration.BoundedRuleEnumeration.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula
+  Embedding.Embedding Embedding.EmbeddingDecision Decidability.Enumeration.RuleTemplateEnumeration Decidability.Pruning.FiniteSupport
+  Decidability.Enumeration.BoundedRuleEnumeration.
 Import ListNotations.
 
 Definition rule_name_eq_dec : forall r s : rule_name, {r=s}+{r<>s}.

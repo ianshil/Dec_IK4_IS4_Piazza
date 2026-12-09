@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.Subformula IK4.Embedding.Embedding IK4.Embedding.EmbeddingComposition
-  IK4.Decidability.FiniteBases IK4.Decidability.RulePredecessors.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Embedding.Embedding Embedding.EmbeddingComposition
+  Decidability.FiniteBases Decidability.RulePredecessors.
 Import ListNotations.
 
 (** Direct predecessors stay in the vocabulary. Their upward closure is

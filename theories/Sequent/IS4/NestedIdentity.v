@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Introduction lemmas for proofs of the existing calculus. *)

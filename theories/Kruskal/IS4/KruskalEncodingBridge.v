@@ -2,8 +2,8 @@ From Stdlib Require Import Lists.List Bool.Bool.
 From KruskalTrees Require Import ltree.
 From KruskalHigmanProp Require Import list_embed.
 From KruskalThmProp Require Import ltree_embed.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Embedding.Embedding IS4.Embedding.OrderedEmbedding IS4.Kruskal.KruskalEncoding.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Embedding.Embedding Embedding.OrderedEmbedding Kruskal.KruskalEncoding.
 Import ListNotations.
 
 Section EncodingBridge.

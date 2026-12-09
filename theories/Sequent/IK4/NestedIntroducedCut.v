@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List Sorting.Permutation Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus IK4.Nested.NestedIdentity
-  IK4.Nested.NestedStructural IK4.Nested.NestedProofInduction IK4.Nested.NestedRetainedCalculus IK4.Nested.NestedAlignedCut
-  IK4.Nested.NestedCutAlignment IK4.Nested.NestedCutFormula IK4.Nested.NestedCutLeft IK4.Nested.NestedCutRightOutput IK4.Nested.NestedCutRightInput
-  IK4.Nested.NestedOutputViews IK4.Nested.NestedPrincipalView IK4.Nested.NestedAlignedPrincipalCut IK4.Nested.NestedPrincipalModalCut.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedIdentity
+  Nested.NestedStructural Nested.NestedProofInduction Nested.NestedRetainedCalculus Nested.NestedAlignedCut
+  Nested.NestedCutAlignment Nested.NestedCutFormula Nested.NestedCutLeft Nested.NestedCutRightOutput Nested.NestedCutRightInput
+  Nested.NestedOutputViews Nested.NestedPrincipalView Nested.NestedAlignedPrincipalCut Nested.NestedPrincipalModalCut.
 Import ListNotations.
 
 Lemma introduced_cut_for_right : forall R k,

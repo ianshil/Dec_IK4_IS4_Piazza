@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula IS4.Decidability.FiniteBases
-  IS4.Decidability.PredecessorBases IS4.Decidability.PredecessorSoundness.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Decidability.FiniteBases
+  Decidability.PredecessorBases Decidability.PredecessorSoundness.
 Import ListNotations.
 
 (** A saturation step retains the represented upward closure and adds every

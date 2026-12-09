@@ -1,8 +1,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.NestedStructural IS4.Embedding.TreeAddresses IS4.Embedding.Embedding
-  IS4.Embedding.EmbeddingComposition IS4.Embedding.EmbeddingDisplay IS4.Decidability.Pruning.MarkedPruning IS4.Decidability.Pruning.MarkedPruningEmbedding
-  IS4.Decidability.Pruning.MarkedPruningSets IS4.Decidability.Pruning.PruningContexts.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.NestedStructural Embedding.TreeAddresses Embedding.Embedding
+  Embedding.EmbeddingComposition Embedding.EmbeddingDisplay Decidability.Pruning.MarkedPruning Decidability.Pruning.MarkedPruningEmbedding
+  Decidability.Pruning.MarkedPruningSets Decidability.Pruning.PruningContexts.
 Import ListNotations.
 
 (** Filtering occurrences, rather than subtracting a principal formula,

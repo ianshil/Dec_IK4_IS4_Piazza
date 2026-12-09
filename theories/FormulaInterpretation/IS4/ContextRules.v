@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List.
-From PiazzaIS4 Require Import IS4.FormulaTranslation.InterpretationProperties
-  IS4.FormulaTranslation.Propositional IS4.Nested.NestedSequents.
+From IS4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.Propositional Nested.NestedSequents.
 Import ListNotations.
 
 Lemma c_conj_replace_fact : forall G xs A B ys,

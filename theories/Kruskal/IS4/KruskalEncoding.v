@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Bool.Bool.
 From KruskalTrees Require Import ltree.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** The Boolean marks the root of a complete encoding. Every child is

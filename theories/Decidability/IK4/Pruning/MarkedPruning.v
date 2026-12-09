@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses.
 Import ListNotations.
 
 Definition shift_mark (mark : address -> bool) (i : nat) : address -> bool :=

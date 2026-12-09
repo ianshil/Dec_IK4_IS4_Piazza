@@ -1,4 +1,4 @@
-From IK4V2 Require Import Foundations.Syntax.
+From IK4 Require Import Foundations.Syntax.
 
 Definition reflexive_box (A : formula) : formula := A ∧ □ A.
 Definition reflexive_diamond (A : formula) : formula := A ∨ ◊ A.

@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 Lemma outputs_list_unique_split : forall before s after before' t after',

@@ -1,4 +1,4 @@
-From PiazzaIS4 Require Import Foundations.Syntax.
+From IS4 Require Import Foundations.Syntax.
 
 (** The intuitionistic normal modal axiomatization of IS4.  Necessitation
     applies only to theorems, never to open assumptions. *)

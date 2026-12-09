@@ -2,9 +2,9 @@ From Stdlib Require Import Lists.List Lia.
 From KruskalTrees Require Import ltree.
 From KruskalAfProp Require Export almost_full.
 From KruskalThmProp Require Import ltree_embed kruskal_theorems.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Embedding.Embedding IS4.Kruskal.KruskalEncoding IS4.Kruskal.FiniteKruskalLabels
-  IS4.Kruskal.KruskalEncodingBridge.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Embedding.Embedding Kruskal.KruskalEncoding Kruskal.FiniteKruskalLabels
+  Kruskal.KruskalEncodingBridge.
 Import ListNotations.
 
 (** Restricted almost-fullness is an inductive, constructive strengthening

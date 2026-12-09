@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From IK4V2 Require Import Foundations.Syntax IK4.Axiomatic.AxiomaticLists.
-From IK4V2 Require Import IK4.Nested.NestedSequents.
+From IK4 Require Import Foundations.Syntax Axiomatic.AxiomaticLists.
+From IK4 Require Import Nested.NestedSequents.
 Import ListNotations.
 
 (** Every node contributes its input requirements.  The output is deliberately

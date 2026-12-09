@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From IK4V2 Require Import Foundations.Syntax.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Embedding.TreeAddresses
-  IK4.Embedding.Embedding IK4.Embedding.EmbeddingComposition IK4.Embedding.OrderedEmbedding IK4.Decidability.Pruning.MarkedPruning.
+From IK4 Require Import Foundations.Syntax.
+From IK4 Require Import Nested.NestedSequents Embedding.TreeAddresses
+  Embedding.Embedding Embedding.EmbeddingComposition Embedding.OrderedEmbedding Decidability.Pruning.MarkedPruning.
 Import ListNotations.
 
 Definition marked_coverage (mark : address -> bool)

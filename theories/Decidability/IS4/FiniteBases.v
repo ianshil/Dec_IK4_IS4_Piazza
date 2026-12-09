@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Bool.Bool Sorting.Sorted Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Subformula IS4.Embedding.Embedding IS4.Embedding.EmbeddingDecision IS4.Embedding.EmbeddingComposition.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Subformula Embedding.Embedding Embedding.EmbeddingDecision Embedding.EmbeddingComposition.
 Import ListNotations.
 
 Definition sequent_embeddingb (S T : tree) : bool :=

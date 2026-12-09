@@ -1,9 +1,9 @@
 From Stdlib Require Import Lists.List.
-From IK4V2 Require Import IK4.FormulaTranslation.InterpretationProperties
-  IK4.FormulaTranslation.LocalRules IK4.FormulaTranslation.ContextRules
-  IK4.FormulaTranslation.HardRules IK4.FormulaTranslation.ModalPropagation
-  IK4.FormulaTranslation.DiamondPropagation.
-From IK4V2 Require Import IK4.Nested.NestedSequents IK4.Nested.Calculus.
+From IK4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.LocalRules FormulaTranslation.ContextRules
+  FormulaTranslation.HardRules FormulaTranslation.ModalPropagation
+  FormulaTranslation.DiamondPropagation.
+From IK4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 Lemma reading_positive_context_theorem : forall c t,

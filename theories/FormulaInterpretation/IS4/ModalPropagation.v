@@ -1,6 +1,6 @@
 From Stdlib Require Import Lists.List Lia.
-From PiazzaIS4 Require Import IS4.FormulaTranslation.InterpretationProperties
-  IS4.FormulaTranslation.Propositional IS4.Nested.NestedSequents IS4.Nested.Calculus.
+From IS4 Require Import FormulaTranslation.InterpretationProperties
+  FormulaTranslation.Propositional Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Box guards are propagated using 4 before the endpoint input is inserted.

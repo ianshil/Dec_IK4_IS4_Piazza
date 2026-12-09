@@ -1,7 +1,7 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import Foundations.Syntax.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus IS4.Nested.Subformula IS4.Embedding.Embedding IS4.Embedding.EmbeddingSimulation
-  IS4.Decidability.FiniteBases IS4.Decidability.PredecessorBases.
+From IS4 Require Import Foundations.Syntax.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus Nested.Subformula Embedding.Embedding Embedding.EmbeddingSimulation
+  Decidability.FiniteBases Decidability.PredecessorBases.
 Import ListNotations.
 
 Lemma provable_rule : forall r C Ps,

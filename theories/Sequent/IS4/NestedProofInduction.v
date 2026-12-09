@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PiazzaIS4 Require Import IS4.Nested.NestedSequents IS4.Nested.Calculus.
+From IS4 Require Import Nested.NestedSequents Nested.Calculus.
 Import ListNotations.
 
 (** Work directly with raw rule instances while treating changes of display
