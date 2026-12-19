@@ -17,6 +17,10 @@ Proof.
   destruct (in_dec formula_eq_dec A Gamma); simpl; intuition discriminate.
 Qed.
 
+(* DLW: some properties: 
+        Forall (fun A => In A Phi) Gamma <-> Gamma incl Phi
+        norm Phi Delta = Phi <-> forall x, In x Phi -> In x Delta 
+                             <-> Phi incl Delta *)
 Lemma normalize_inputs_sound : forall Phi Gamma Delta,
   Forall (fun A => In A Phi) Gamma ->
   normalize_inputs Phi Gamma = normalize_inputs Phi Delta -> incl Gamma Delta.
@@ -28,12 +32,23 @@ Proof.
   rewrite E in HN. now apply normalize_inputs_member in HN as [_ HN].
 Qed.
 
+(* DLW: 
+   is [3] = [[]]++[[3]] = [[];[3]]
+   is [2;3] = [[];[3]]++[[2];[2;3]] = [[];[3];[2];[2;3]]
+   is [1;2;3] = powerset is a sublist !!
+
+   is computes the list of sublists !! 
+   sublist can be defined as (list_embed eq) (see Kruskal-Higman)
+*)
 Fixpoint input_sublists (Phi : list formula) : list (list formula) :=
   match Phi with
   | [] => [[]]
   | A :: rest => input_sublists rest ++ map (cons A) (input_sublists rest)
   end.
 
+(* DLW: 
+     l sublist m <-> l in (is m)
+     filter _ l sublist l *)
 Lemma filter_in_input_sublists : forall Phi test,
   In (filter test Phi) (input_sublists Phi).
 Proof.
@@ -43,6 +58,7 @@ Proof.
   - left. apply IH.
 Qed.
 
+(* DLW: Need a characterization of what is in this list *)
 Definition kruskal_alphabet (Phi : list formula) : list kruskal_label :=
   flat_map (fun b =>
     flat_map (fun Gamma =>

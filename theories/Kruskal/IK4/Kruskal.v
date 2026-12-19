@@ -9,7 +9,11 @@ Import ListNotations.
 
 (** Restricted almost-fullness is an inductive, constructive strengthening
     of the infinite-sequence formulation. Keep it as the primary interface
-    so that subsequent termination proofs can use its induction principle. *)
+    so that subsequent termination proofs can use its induction principle. 
+
+    DLW: this is where homeomorphic_embedding_almost_full is applied via
+         a (relational) morphism, kruskal_encode
+    *)
 Theorem homeomorphic_embedding_almost_full : forall Phi,
   afs (tree_within Phi) homeomorphic_embedding.
 Proof.
@@ -41,39 +45,43 @@ Proof.
 Qed.
 
 (** No choice principle is needed to obtain an increasing pair of indices.
-    At a lift step, apply the induction hypothesis to the tail sequence. *)
+    At a lift step, apply the induction hypothesis to the tail sequence. 
+    
+    DLW: this is a direct consequence of af_recursion in KruskalAfProp.almost_full 
+         and called the sequential characterization in the paper 
+          "Constructive Substitutes for König's lemma" DLW 2024 *)
 Lemma almost_full_good_pair : forall (X : Type) (P : X -> Prop) R,
   afs P R -> forall s : nat -> X,
   (forall n, P (s n)) -> exists i j, i < j /\ R (s i) (s j).
 Proof.
-  intros X P R H. induction H as [R HR|R HR IH]; intros s Hs.
-  - exists 0, 1. split; [lia|auto].
-  - destruct (IH (s 0) (Hs 0) (fun n => s (S n)) (fun n => Hs (S n)))
-      as [i [j [Hij [HijR|H0i]]]].
-    + exists (S i), (S j). split; [lia|exact HijR].
-    + exists 0, (S i). split; [lia|exact H0i].
+  intros X P R HR%afs_af_sub_rel s Hs.
+  destruct af_recursion
+    with (1 := HR) (f := fun n => exist _ (s n) (Hs n))
+    as (? & ? & ? & [] & H); simpl in H; eauto.
 Qed.
+
+#[local] Hint Resolve homeomorphic_embedding_almost_full : core.
 
 (** Piazza's finite-vocabulary version of Kruskal, for the exact geometric
     relation (including its root, injectivity and disjointness requirements). *)
 Theorem finite_vocabulary_kruskal : forall Phi (s : nat -> tree),
   (forall n, tree_within Phi (s n)) ->
   exists i j, i < j /\ homeomorphic_embedding (s i) (s j).
-Proof.
-  intros Phi s Hs. eapply almost_full_good_pair;
-    [apply homeomorphic_embedding_almost_full|exact Hs].
-Qed.
+Proof. intros; eauto using almost_full_good_pair. Qed.
+
+#[local] Hint Resolve sequent_embedding_almost_full : core.
 
 Theorem finite_sequent_kruskal : forall Phi (s : nat -> tree),
   (forall n, tree_within Phi (s n)) -> (forall n, full (s n)) ->
   exists i j, i < j /\ sequent_embedding (s i) (s j).
 Proof.
-  intros Phi s Hs HF. eapply almost_full_good_pair;
-    [apply sequent_embedding_almost_full|intro n; split; auto].
+  intros.
+  eapply almost_full_good_pair; eauto.
+  now split.
 Qed.
 
 Corollary subformula_sequent_kruskal : forall A (s : nat -> tree),
   (forall n, tree_within (vocabulary A) (s n)) ->
   (forall n, full (s n)) ->
   exists i j, i < j /\ sequent_embedding (s i) (s j).
-Proof. intros A. apply finite_sequent_kruskal. Qed.
+Proof. intro; apply finite_sequent_kruskal. Qed.
